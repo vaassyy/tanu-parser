@@ -258,14 +258,19 @@ def extract_specs_from_container(container):
     if params:
         return params
 
-    # Вариант 4: Плоская CSS-сетка (парные <div>Ключ</div><div>Значение</div> подряд)
-    if 2 <= len(direct_children) <= 60 and len(direct_children) % 2 == 0:
+    # Вариант 4: Плоская CSS-сетка (только парные <div>Ключ</div><div>Значение</div>, не трогаем <ul>/<ol>)
+    if (
+        container.name not in ('ul', 'ol')
+        and 2 <= len(direct_children) <= 60
+        and len(direct_children) % 2 == 0
+        and all(c.name == 'div' for c in direct_children)
+    ):
         pair_params = []
         valid_pairs = True
         for i in range(0, len(direct_children), 2):
             k = direct_children[i].get_text(" ", strip=True).rstrip(':').strip()
             v = direct_children[i + 1].get_text(" ", strip=True).strip()
-            if not k or not v or len(k) > 80 or len(v) > 200:
+            if not k or not v or ':' in k or len(k) > 80 or len(v) > 200:
                 valid_pairs = False
                 break
             pair_params.append((k, v))
@@ -279,7 +284,6 @@ def extract_specs_from_container(container):
     for el in container.find_all(['li', 'p', 'div']):
         if el.find(['ul', 'ol', 'table', 'p', 'div']):
             continue
-        # Пропускаем элементы, которые целиком являются ссылкой-кнопкой
         direct_a = el.find('a', recursive=False)
         if direct_a and direct_a.get_text(strip=True) == el.get_text(strip=True):
             continue
@@ -327,6 +331,15 @@ def get_product_root(soup):
         return main_el
     body_el = soup.find('body')
     return body_el if body_el else soup
+
+def is_pure_specs_text(text):
+    t = text.strip().lower()
+    if re.match(r'^(?:основні\s+|додаткові\s+|технічні\s+)?характеристики(?:\s+товару)?\s*:?', t):
+        # Если в блоке есть явные абзацы описания или переваги — это смешанный блок, его оставляем
+        if re.search(r'(?:переваги|преимущества|опис\s+товару|описание\s+товара)', t):
+            return False
+        return True
+    return False
 
 def is_safe_desc_container(el):
     if not el or el.name in ('body', 'html', 'main', 'section'):
@@ -452,11 +465,14 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
                 if art_m:
                     details["vendor_code"] = art_m.group(1).strip()
 
-        # 3. Наличие в HTML
-        has_buy_btn = product_root.find(string=re.compile(r'^\s*(?:купити|купить|в\s*кошик|в\s*корзину)\s*$', re.I)) is not None
-        root_lower = product_root.get_text(" ", strip=True).lower()
-        if not has_buy_btn and any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
-            details["available"] = False
+        # 3. Наличие в HTML: если есть кнопка купить — товар доступен
+        has_buy_btn = product_root.find(string=re.compile(r'(?:купити|купить|в\s*кошик|в\s*корзину)', re.I)) is not None
+        if has_buy_btn:
+            details["available"] = True
+        else:
+            root_lower = product_root.get_text(" ", strip=True).lower()
+            if any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
+                details["available"] = False
 
         # 4. Все фотографии товара
         images = []
@@ -561,10 +577,10 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
 
         details["params"] = merged_params
 
-        # 6. Описание товара (включая "Переваги", "Комплектація" и вводный текст)
+        # 6. Описание товара (исключая чистые таблицы характеристик)
         desc_candidates = []
 
-        # Приоритет 1: контейнеры, содержащие маркеры "Переваги" / "Комплектація" / "Особливості"
+        # Приоритет 1: контейнеры с "Переваги" / "Комплектація" / "Особливості"
         for marker_node in product_root.find_all(string=re.compile(r'(?:переваги|преимущества|комплектація|комплектация|особливості|особенности)\s*:?', re.I)):
             if marker_node.parent and marker_node.parent.name in ('script', 'style', 'title'):
                 continue
@@ -572,13 +588,7 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             if wrapper and wrapper not in desc_candidates:
                 desc_candidates.append(wrapper)
 
-        # Приоритет 2: родительский контейнер найденного блока характеристик (когда характеристики вшиты в текст описания)
-        for sb in spec_boxes:
-            wrapper = climb_to_desc_wrapper(sb)
-            if wrapper and wrapper not in desc_candidates:
-                desc_candidates.append(wrapper)
-
-        # Приоритет 3: вкладки и заголовки "Опис" / "Опис товару"
+        # Приоритет 2: вкладки и заголовки "Опис" / "Опис товару"
         for text_node in product_root.find_all(string=re.compile(r'^\s*опис(?:\s+товару)?\s*:?\s*$', re.I)):
             h_el = text_node.parent
             if not h_el or h_el.name in ('script', 'style', 'title'):
@@ -603,7 +613,7 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             if h_el and h_el.parent and h_el.parent.find_next_sibling():
                 desc_candidates.append(h_el.parent.find_next_sibling())
 
-        # Приоритет 4: стандартные классы описания
+        # Приоритет 3: стандартные классы описания
         desc_candidates.extend(product_root.select(
             '[itemprop="description"], .product-description, .product__description, '
             '.product-about__description, .product-info__description, '
@@ -612,26 +622,31 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             '#description, [data-tab="description"], [data-tab-content="description"]'
         ))
 
+        # Приоритет 4: родительский блок над характеристиками (только если там есть реальный текст, а не только таблица)
+        for sb in spec_boxes:
+            wrapper = climb_to_desc_wrapper(sb)
+            if wrapper and wrapper not in desc_candidates:
+                desc_candidates.append(wrapper)
+
         for cand in desc_candidates:
-            if not cand:
+            if not cand or cand in spec_boxes:
                 continue
             cand_text = cand.get_text(" ", strip=True)
             if len(cand_text) < 40:
                 continue
             if cand_text.lower() == clean_prod_name:
                 continue
-            # Пропускаем чистую таблицу характеристик без вводного текста или блока переваг
-            if cand in spec_boxes and not re.search(r'(?:переваги|преимущества|комплектація|комплектация)', cand_text, re.I):
+            if is_pure_specs_text(cand_text):
                 continue
             formatted = format_clean_description(cand)
-            if len(formatted) >= 40 and formatted.lower() != clean_prod_name:
+            if len(formatted) >= 40 and formatted.lower() != clean_prod_name and not is_pure_specs_text(formatted):
                 details["description"] = formatted
                 break
 
         # Фолбэк описания из JSON-LD (только если это не дубль названия товара)
         if not details["description"] and ld_product and ld_product.get('description'):
             ld_desc = format_clean_description(BeautifulSoup(str(ld_product['description']), 'html.parser'))
-            if len(ld_desc) >= 40 and ld_desc.lower() != clean_prod_name:
+            if len(ld_desc) >= 40 and ld_desc.lower() != clean_prod_name and not is_pure_specs_text(ld_desc):
                 details["description"] = ld_desc
 
         # Диагностический дамп при TEST_LIMIT > 0, если описание или характеристики не нашлись
