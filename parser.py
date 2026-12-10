@@ -218,15 +218,22 @@ def extract_specs_from_container(container):
     if not container:
         return params
 
+    def add_pair(k, v):
+        k = re.sub(r'\s+', ' ', k).rstrip(':').strip()
+        v = re.sub(r'\s+', ' ', v).strip()
+        if not k or not v:
+            return
+        if k.lower() in ('артикул', 'код товару', 'код'):
+            return
+        if len(k) < 100 and len(v) < 250 and (k, v) not in seen:
+            seen.add((k, v))
+            params.append((k, v))
+
     # Вариант 1: Таблица <tr>
     for row in container.select('tr'):
         cells = row.find_all(['th', 'td'], recursive=False)
         if len(cells) >= 2:
-            k = cells[0].get_text(" ", strip=True).rstrip(':').strip()
-            v = cells[1].get_text(" ", strip=True).strip()
-            if k and v and len(k) < 100 and (k, v) not in seen:
-                seen.add((k, v))
-                params.append((k, v))
+            add_pair(cells[0].get_text(" ", strip=True), cells[1].get_text(" ", strip=True))
     if params:
         return params
 
@@ -235,24 +242,19 @@ def extract_specs_from_container(container):
     dds = container.find_all('dd')
     if dts and len(dts) == len(dds):
         for dt, dd in zip(dts, dds):
-            k = dt.get_text(" ", strip=True).rstrip(':').strip()
-            v = dd.get_text(" ", strip=True).strip()
-            if k and v and len(k) < 100 and (k, v) not in seen:
-                seen.add((k, v))
-                params.append((k, v))
+            add_pair(dt.get_text(" ", strip=True), dd.get_text(" ", strip=True))
         if params:
             return params
 
-    # Вариант 3: Блочные строки (<div> / <li>), внутри которых 2 дочерних элемента
+    # Вариант 3: Блочные строки (<div> / <li>), внутри которых 2 или 3 дочерних элемента (с разделителем посередине)
     direct_children = [c for c in container.find_all(recursive=False) if c.get_text(strip=True)]
     for row in direct_children:
-        cols = [c for c in row.find_all(recursive=False) if c.get_text(strip=True)]
-        if len(cols) == 2:
-            k = cols[0].get_text(" ", strip=True).rstrip(':').strip()
-            v = cols[1].get_text(" ", strip=True).strip()
-            if k and v and len(k) < 100 and len(v) < 250 and (k, v) not in seen:
-                seen.add((k, v))
-                params.append((k, v))
+        cols = [c for c in row.find_all(recursive=False)]
+        non_empty_cols = [c for c in cols if c.get_text(strip=True)]
+        if len(non_empty_cols) == 2:
+            add_pair(non_empty_cols[0].get_text(" ", strip=True), non_empty_cols[1].get_text(" ", strip=True))
+        elif len(cols) == 3 and re.fullmatch(r'[.\s\-_:•]*', cols[1].get_text(strip=True)):
+            add_pair(cols[0].get_text(" ", strip=True), cols[2].get_text(" ", strip=True))
     if params:
         return params
 
@@ -268,7 +270,23 @@ def extract_specs_from_container(container):
                 break
             pair_params.append((k, v))
         if valid_pairs and pair_params:
-            return pair_params
+            for k, v in pair_params:
+                add_pair(k, v)
+            if params:
+                return params
+
+    # Вариант 5: Текстовые строки формата "Ключ: Значение" внутри <li> или <p>
+    for el in container.find_all(['li', 'p']):
+        if el.find('a'):
+            continue
+        txt = el.get_text(" ", strip=True)
+        if ':' in txt and len(txt) < 220:
+            k, v = txt.split(':', 1)
+            if 2 <= len(k.strip()) <= 60 and 1 <= len(v.strip()) <= 160:
+                add_pair(k, v)
+    if len(params) >= 2:
+        return params
+    params.clear()
 
     return params
 
@@ -294,24 +312,15 @@ def format_clean_description(elem):
     return "\n".join(lines).strip()
 
 def get_product_root(soup):
-    # Ищем основной контейнер карточки товара, чтобы не цеплять "Схожі товари"
-    root = soup.select_one('[itemtype*="schema.org/Product"], .product-page, .product-card, .product__wrapper, #product')
-    if root:
-        return root
-    h1 = soup.find('h1')
-    if h1:
-        curr = h1.parent
-        while curr and curr.name not in ('body', 'html'):
-            txt = curr.get_text(" ", strip=True)
-            if '₴' in txt and len(curr.find_all('h1')) == 1:
-                if curr.parent and curr.parent.name in ('main', 'body'):
-                    return curr
-                if curr.find(string=re.compile(r'схожі\s+товари|похожие\s+товары|переглянуті', re.I)):
-                    break
-            curr = curr.parent
-    return soup.find('main') or soup
+    # Берём весь основной контент страницы (<main> или <body> без шапки и футера),
+    # чтобы не отрезать нижние вкладки с описанием и характеристиками
+    main_el = soup.find('main')
+    if main_el:
+        return main_el
+    body_el = soup.find('body')
+    return body_el if body_el else soup
 
-def parse_product_details(session, url, fallback_img="", debug_index=0):
+def parse_product_details(session, url, product_name="", fallback_img="", debug_index=0):
     details = {
         "description": "",
         "params": [],
@@ -334,6 +343,7 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
             return details
 
         soup = BeautifulSoup(res.text, 'html.parser')
+        clean_prod_name = re.sub(r'\s+', ' ', product_name).strip().lower()
 
         # 0. Микроразметка JSON-LD (Schema.org Product)
         ld_product = {}
@@ -366,16 +376,22 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
 
             offers_ld = ld_product.get('offers')
             if isinstance(offers_ld, list) and offers_ld:
-                offers_ld = offers_ld[0]
-            if isinstance(offers_ld, dict):
+                avail_values = [str(o.get('availability') or '') for o in offers_ld if isinstance(o, dict)]
+                if avail_values and not any('InStock' in a for a in avail_values):
+                    details["available"] = False
+            elif isinstance(offers_ld, dict):
                 avail_str = str(offers_ld.get('availability') or '')
                 if any(x in avail_str for x in ('OutOfStock', 'SoldOut', 'Discontinued')):
                     details["available"] = False
 
-        # Изолируем блок товара и вычищаем блоки похожих/просмотренных товаров из рабочей копии
+        # Рабочая копия контента страницы с удалением шапки, футера, меню и похожих товаров
         product_root = BeautifulSoup(str(get_product_root(soup)), 'html.parser')
-        for rel in product_root.select('[class*="related"], [class*="similar"], [class*="viewed"], [class*="recommend"], [class*="cross-sell"]'):
-            rel.decompose()
+        for junk in product_root.select(
+            'header, nav, footer, aside, '
+            '[class*="related"], [class*="similar"], [class*="viewed"], '
+            '[class*="recommend"], [class*="cross-sell"], [class*="review"], [class*="comment"]'
+        ):
+            junk.decompose()
 
         # 1. Хлебные крошки (категория)
         bc_box = soup.select_one('nav[aria-label*="breadcrumb"], .breadcrumbs, .breadcrumb, [itemtype*="BreadcrumbList"], [class*="breadcrumb"]')
@@ -394,7 +410,7 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
                     crumbs.append(t)
             details["category_path"] = crumbs
 
-        # 2. Артикул / Код товара из HTML (если не было в JSON-LD)
+        # 2. Артикул / Код товара из HTML
         if not details["vendor_code"]:
             art_node = product_root.find(string=re.compile(r'(?:Артикул|Код\s*товару|Код)\s*:', re.I))
             if art_node and art_node.parent:
@@ -403,12 +419,13 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
                 if art_m:
                     details["vendor_code"] = art_m.group(1).strip()
 
-        # 3. Наличие в HTML
+        # 3. Наличие в HTML (если нет кнопки купить)
+        has_buy_btn = product_root.find(string=re.compile(r'^\s*(?:купити|купить|в\s*кошик|в\s*корзину)\s*$', re.I)) is not None
         root_lower = product_root.get_text(" ", strip=True).lower()
-        if any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
+        if not has_buy_btn and any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
             details["available"] = False
 
-        # 4. Все фотографии товара (JSON-LD + галерея карточки)
+        # 4. Все фотографии товара
         images = []
         seen_imgs = set()
 
@@ -429,13 +446,11 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
                     elif isinstance(item_i, dict):
                         add_img(item_i.get('url') or item_i.get('contentUrl') or '')
 
-        # Полноразмерные ссылки в галерее (<a href="...jpg" data-fancybox...>)
         for a in product_root.select('a[href]'):
             href = a.get('href', '').strip()
             if re.search(r'\.(?:jpe?g|png|webp)(?:\?.*)?$', href, re.I) or a.has_attr('data-fancybox') or a.has_attr('data-gallery'):
                 add_img(href)
 
-        # Картинки внутри слайдера / галереи товара
         gallery_imgs = product_root.select(
             '[class*="gallery"] img, [class*="slider"] img, [class*="swiper"] img, '
             '[class*="photo"] img, [class*="image"] img, [class*="thumb"] img, [itemprop="image"]'
@@ -454,7 +469,7 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
             images.append(fallback_img)
         details["images"] = images
 
-        # 5. Характеристики (по заголовкам, ID табов и классам)
+        # 5. Характеристики
         spec_box = None
         for text_node in product_root.find_all(string=re.compile(r'^\s*(?:основні\s+|додаткові\s+)?характеристики(?:\s+товару)?\s*:?\s*$', re.I)):
             heading_el = text_node.parent
@@ -462,7 +477,6 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
                 continue
 
             candidates = []
-            # Проверка таб-ссылки (href="#tab-..." / data-tab / aria-controls)
             tab_trigger = heading_el if heading_el.name in ('a', 'button') else heading_el.find_parent(['a', 'button', 'li'])
             if tab_trigger:
                 href_target = (tab_trigger.get('href') or '').strip()
@@ -495,7 +509,6 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
             if details["params"]:
                 break
 
-        # Резервный поиск контейнеров характеристик по классам
         if not details["params"]:
             for cand in product_root.select(
                 '[class*="feature"], [class*="spec"], [class*="char"], '
@@ -509,6 +522,30 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
 
         # 6. Описание товара
         desc_candidates = []
+        for text_node in product_root.find_all(string=re.compile(r'^\s*опис(?:\s+товару)?\s*:?\s*$', re.I)):
+            h_el = text_node.parent
+            if not h_el or h_el.name in ('script', 'style', 'title'):
+                continue
+            tab_tr = h_el if h_el.name in ('a', 'button') else h_el.find_parent(['a', 'button', 'li'])
+            if tab_tr:
+                href_t = (tab_tr.get('href') or '').strip()
+                if href_t.startswith('#') and len(href_t) > 1:
+                    t_el = product_root.select_one(href_t)
+                    if t_el:
+                        desc_candidates.append(t_el)
+                for attr_name in ('data-tab', 'data-target', 'aria-controls'):
+                    t_val = (tab_tr.get(attr_name) or '').strip().lstrip('#')
+                    if t_val:
+                        t_el = product_root.find(id=t_val) or product_root.select_one(f'[data-tab-content="{t_val}"]')
+                        if t_el:
+                            desc_candidates.append(t_el)
+            if h_el.name in ('span', 'strong', 'b', 'em') and not h_el.find_next_sibling():
+                h_el = h_el.parent
+            if h_el and h_el.find_next_sibling():
+                desc_candidates.append(h_el.find_next_sibling())
+            if h_el and h_el.parent and h_el.parent.find_next_sibling():
+                desc_candidates.append(h_el.parent.find_next_sibling())
+
         if spec_box:
             if spec_box.find_next_sibling():
                 desc_candidates.append(spec_box.find_next_sibling())
@@ -529,28 +566,31 @@ def parse_product_details(session, url, fallback_img="", debug_index=0):
             cand_text = cand.get_text(" ", strip=True)
             if len(cand_text) < 40:
                 continue
+            if cand_text.lower() == clean_prod_name:
+                continue
             if details["params"] and cand_text.startswith(details["params"][0][0]):
                 continue
             formatted = format_clean_description(cand)
-            if len(formatted) >= 40:
+            if len(formatted) >= 40 and formatted.lower() != clean_prod_name:
                 details["description"] = formatted
                 break
 
-        # Фолбэк описания из JSON-LD
+        # Фолбэк описания из JSON-LD (только если это не дубль названия товара)
         if not details["description"] and ld_product and ld_product.get('description'):
             ld_desc = format_clean_description(BeautifulSoup(str(ld_product['description']), 'html.parser'))
-            if len(ld_desc) >= 20:
+            if len(ld_desc) >= 40 and ld_desc.lower() != clean_prod_name:
                 details["description"] = ld_desc
 
         # Диагностический дамп при TEST_LIMIT > 0, если описание или характеристики не нашлись
-        if debug_index and (not details["description"] or not details["params"]):
+        if debug_index and (not details["description"] or len(details["params"]) < 2):
             dbg_file = f"debug_product_{debug_index}.html"
             dbg_soup = BeautifulSoup(str(product_root), 'html.parser')
             for g in dbg_soup.select('script:not([type="application/ld+json"]), style, svg, iframe, noscript'):
                 g.decompose()
+            clean_dump = re.sub(r'\s+', ' ', str(dbg_soup))
             with open(dbg_file, "w", encoding="utf-8") as df:
-                df.write(str(dbg_soup))
-            print(f"      🛠️ Сохранен дамп карточки для проверки разметки: {dbg_file}")
+                df.write(clean_dump)
+            print(f"      🛠️ Сохранен дамп карточки ({len(clean_dump)} симв.): {dbg_file}")
 
     except Exception as e:
         print(f"      ⚠️ Не удалось спарсить детали {url}: {e}")
@@ -665,9 +705,11 @@ for page in range(1, MAX_PAGES + 1):
                 continue
 
             if price != "0" and name:
-                # 5. Заходим на страницу товара за всеми фото, описанием, характеристиками, артикулом и категорией
+                # 5. Заходим на страницу товара
                 dbg_idx = (total_collected + 1) if TEST_LIMIT else 0
-                details = parse_product_details(session, link, fallback_img=img_src, debug_index=dbg_idx)
+                details = parse_product_details(
+                    session, link, product_name=name, fallback_img=img_src, debug_index=dbg_idx
+                )
                 time.sleep(0.3)
 
                 description = details["description"]
