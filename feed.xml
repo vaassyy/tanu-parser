@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10 11:33">
+<yml_catalog date="2026-12-10 11:37">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -8,6 +8,78 @@
             <currency id="UAH" rate="1"/>
         </currencies>
         <offers>
+        <offer id="8696317" available="true">
+            <url>#</url>
+            <price>250.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8693138" available="true">
+            <url>#</url>
+            <price>399.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8686478" available="true">
+            <url>#</url>
+            <price>245.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8460088" available="true">
+            <url>#</url>
+            <price>265.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696892" available="true">
+            <url>#</url>
+            <price>1800.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696876" available="true">
+            <url>#</url>
+            <price>2899.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696867" available="true">
+            <url>#</url>
+            <price>99.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696832" available="true">
+            <url>#</url>
+            <price>499.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696824" available="true">
+            <url>#</url>
+            <price>399.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696820" available="true">
+            <url>#</url>
+            <price>145.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696808" available="true">
+            <url>#</url>
+            <price>499.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
+        <offer id="8696834" available="true">
+            <url>#</url>
+            <price>68.00</price>
+            <picture>https://100grn.com.ua/Templates/Template_000011/Images/heart.svg</picture>
+            <name>Додати в обране</name>
+        </offer>
         </offers>
     </shop>
 </yml_catalog>
