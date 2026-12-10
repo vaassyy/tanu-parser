@@ -473,16 +473,28 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             root_lower = product_root.get_text(" ", strip=True).lower()
             if any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
                 details["available"] = False
-
-        # 4. Все фотографии товара
+# 4. Все фотографии товара (без дублей за именем самого файла)
         images = []
         seen_imgs = set()
+        seen_filenames = set()
+
+        def img_filename_key(norm_u):
+            path_part = urlsplit(norm_u).path
+            fname = path_part.rsplit('/', 1)[-1].lower()
+            fname = re.sub(r'\s*\(\d+\)(?=\.[^.]+$)', '', fname)
+            return fname
 
         def add_img(raw_u):
             norm = normalize_img_url(raw_u)
-            if norm and norm not in seen_imgs:
-                seen_imgs.add(norm)
-                images.append(norm)
+            if not norm or norm in seen_imgs:
+                return
+            fkey = img_filename_key(norm)
+            if fkey and fkey in seen_filenames:
+                return
+            seen_imgs.add(norm)
+            if fkey:
+                seen_filenames.add(fkey)
+            images.append(norm)
 
         if ld_product and ld_product.get('image'):
             ld_imgs = ld_product['image']
@@ -517,7 +529,6 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
         if not images and fallback_img:
             images.append(fallback_img)
         details["images"] = images
-
         # 5. Характеристики (собираем из всех блоков/таблиц характеристик на странице)
         merged_params = []
         seen_param_keys = set()
