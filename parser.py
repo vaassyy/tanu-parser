@@ -78,27 +78,55 @@ def fetch_page(session, url, retries=2):
                 raise e
 
 def find_cards(soup):
-    # Ищем любую картинку товара из /Media/ и поднимаемся до контейнера всей сетки (всех 12 карточек)
-    media_imgs = soup.select('img[src*="/Media/"], img[data-src*="/Media/"], img[data-lazy-src*="/Media/"]')
-    for img in media_imgs:
-        curr = img.parent
+    # 1. Стандартные классы карточек
+    items = soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
+    if items:
+        return items
+
+    # 2. Поиск сетки через маркеры товара ([data-product-id] или .product-modifications)
+    # Поднимаемся до общего родителя сетки, чтобы собрать все 12 карточек (с вариантами и без)
+    markers = soup.select('[data-product-id], .product-modifications')
+    best_siblings = []
+    for m in markers:
+        curr = m.parent
         while curr and curr.name not in ['body', 'html', 'section', 'main']:
             txt = curr.get_text(" ", strip=True)
-            has_price = re.search(r'(?:₴|грн)', txt, re.I) is not None
+            has_img = curr.find('img') is not None
+            has_price = re.search(r'\d[\d\s]*(?:[.,]\d+)?\s*₴', txt) is not None
             has_link = curr.find('a', href=True) is not None
-            if has_price and has_link and curr.parent:
+            if has_img and has_price and has_link and curr.parent:
                 siblings = [
                     child for child in curr.parent.find_all(recursive=False)
                     if child.find('img') is not None
                     and child.find('a', href=True) is not None
-                    and re.search(r'(?:₴|грн)', child.get_text(" ", strip=True), re.I) is not None
+                    and re.search(r'\d[\d\s]*(?:[.,]\d+)?\s*₴', child.get_text(" ", strip=True)) is not None
                 ]
-                if len(siblings) >= 1:
-                    return siblings
+                if len(siblings) > len(best_siblings):
+                    best_siblings = siblings
+                break
             curr = curr.parent
 
-    # Резервный поиск
-    return soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
+    if best_siblings:
+        return best_siblings
+
+    # 3. Резервный поиск по цене со знаком '₴' (исключает пункты меню вроде "Товари по 100 грн")
+    price_nodes = soup.find_all(string=re.compile(r'\d[\d\s]*(?:[.,]\d+)?\s*₴'))
+    for pn in price_nodes:
+        curr = pn.parent
+        while curr and curr.name not in ['body', 'html', 'section', 'main']:
+            if curr.find('img') is not None and curr.find('a', href=True) is not None and curr.parent:
+                siblings = [
+                    child for child in curr.parent.find_all(recursive=False)
+                    if child.find('img') is not None
+                    and child.find('a', href=True) is not None
+                    and re.search(r'\d[\d\s]*(?:[.,]\d+)?\s*₴', child.get_text(" ", strip=True)) is not None
+                ]
+                if len(siblings) > len(best_siblings):
+                    best_siblings = siblings
+                break
+            curr = curr.parent
+
+    return best_siblings
 
 session = requests.Session()
 session.headers.update(HEADERS)
@@ -187,7 +215,7 @@ for page in range(1, MAX_PAGES + 1):
             # 4. Цена
             price_elem = item.select_one('.catalogCard-price, .catalog-grid__price, [class*="price"], [class*="cost"]')
             price_text = price_elem.get_text(" ", strip=True) if price_elem else item.get_text(" ", strip=True)
-            price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)\s*(?:₴|грн\.?)', price_text, re.I)
+            price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)\s*₴', price_text)
             if not price_match and price_elem:
                 price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
             price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
