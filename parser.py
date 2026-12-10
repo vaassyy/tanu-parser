@@ -7,7 +7,7 @@ import html
 import hashlib
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 2  # Лимит страниц для теста (потом поменяем на 300 для полного каталога)
+MAX_PAGES = 2  # Лимит для теста (для полного каталога поменяем на 300)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -28,6 +28,28 @@ def is_service_text(text):
         return True
     return any(word in t for word in STOP_WORDS)
 
+def find_cards(soup):
+    items = soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
+    if not items:
+        markers = soup.select('[data-product-id], .product-modifications')
+        candidates = []
+        for m in markers:
+            curr = m.parent
+            while curr and curr.name not in ['body', 'html', 'ul', 'section']:
+                has_img = curr.find('img') is not None
+                has_price = re.search(r'(?:₴|грн)', curr.get_text(" ", strip=True), re.I) is not None
+                if has_img and has_price:
+                    if curr not in candidates:
+                        candidates.append(curr)
+                    break
+                curr = curr.parent
+        items = candidates
+    return items
+
+# Используем единую сессию для сохранения cookies между страницами
+session = requests.Session()
+session.headers.update(HEADERS)
+
 offers_xml = ""
 seen_ids = set()
 total_collected = 0
@@ -41,34 +63,29 @@ for page in range(1, MAX_PAGES + 1):
 
     try:
         print(f"\n⏳ Страница {page}: {current_url}")
-        res = requests.get(current_url, headers=HEADERS, timeout=30)
-        print(f"   📡 Статус ответа: {res.status_code}")
+        res = session.get(current_url, timeout=30)
+        print(f"   📡 Статус: {res.status_code} | Итоговый URL: {res.url}")
 
         if res.status_code != 200:
             print(f"   ❌ Страница недоступна (код {res.status_code})")
             break
 
         soup = BeautifulSoup(res.text, 'html.parser')
+        items = find_cards(soup)
 
-        items = soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
-
-        if not items:
-            markers = soup.select('[data-product-id], .product-modifications')
-            candidates = []
-            for m in markers:
-                curr = m.parent
-                while curr and curr.name not in ['body', 'html', 'ul', 'section']:
-                    has_img = curr.find('img') is not None
-                    has_price = re.search(r'(?:₴|грн)', curr.get_text(" ", strip=True), re.I) is not None
-                    if has_img and has_price:
-                        if curr not in candidates:
-                            candidates.append(curr)
-                        break
-                    curr = curr.parent
-            items = candidates
+        # Если на странице > 1 карточки не найдены по /page-2/, пробуем формат ?page=2
+        if not items and page > 1 and 'page-' in current_url:
+            alt_url = f"{BASE_URL}?page={page}"
+            print(f"   🔄 Пробуем альтернативный URL: {alt_url}")
+            res = session.get(alt_url, timeout=30)
+            soup = BeautifulSoup(res.text, 'html.parser')
+            items = find_cards(soup)
 
         print(f"   ✅ Найдено карточек на странице: {len(items)}")
         if not items:
+            title = soup.title.string.strip() if soup.title and soup.title.string else "Без заголовка"
+            print(f"   ⚠️ Заголовок пустой страницы: {title}")
+            print(f"   🔍 Фрагмент HTML: {res.text[:500]}")
             break
 
         page_added = 0
@@ -88,7 +105,7 @@ for page in range(1, MAX_PAGES + 1):
                     src = "https://100grn.com.ua" + src
                 img_src = src
                 img_alt = (img.get('alt') or img.get('title') or "").strip()
-                if '/content/images/' in src:
+                if '/Media/' in src or '/content/images/' in src:
                     break
 
             # 2. Название и ссылка
@@ -132,11 +149,9 @@ for page in range(1, MAX_PAGES + 1):
                 price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
             price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
 
-            # Выводим 1-й товар с каждой страницы для проверки
             if idx == 0:
                 print(f"   🔎 Пример 1-го товара стр. {page}: id='{prod_id}' | name='{name}' | price='{price}'")
                 print(f"   🖼️ Фото: {img_src}")
-                print(f"   🔗 Ссылка: {link}")
 
             if not prod_id or prod_id in seen_ids:
                 continue
@@ -155,29 +170,25 @@ for page in range(1, MAX_PAGES + 1):
 
         print(f"   📦 Добавлено уникальных товаров со стр. {page}: {page_added}")
 
-        # Поиск ссылки на следующую страницу (для пагинации Хорошопа)
+        # Поиск ссылки на следующую страницу
         if page < MAX_PAGES:
             next_page_num = page + 1
+            page_links = [a.get('href') for a in soup.select('a[href*="page"]') if a.get('href')]
+            if page == 1:
+                print(f"   🔗 Ссылки пагинации на стр. 1: {list(dict.fromkeys(page_links))[:6]}")
+
             next_link = (
-                soup.select_one('link[rel="next"], a[rel="next"], .pager__item--next a, a.pager__link--next') or
-                soup.find('a', href=re.compile(rf'(?:page[=/]{next_page_num})(?:[/?&;#]|$)', re.I))
+                soup.find('a', href=re.compile(rf'(?:page[=-]{next_page_num})(?:[/?&;#]|$)', re.I)) or
+                soup.select_one('link[rel="next"], a[rel="next"]')
             )
-            if not next_link:
-                for a in soup.select('.pager a, .pagination a, [class*="pager"] a, [class*="pagination"] a'):
-                    if a.get_text(strip=True) == str(next_page_num) and a.get('href'):
-                        next_link = a
-                        break
 
             if next_link and next_link.get('href'):
                 next_href = next_link['href'].strip()
                 current_url = "https://100grn.com.ua" + next_href if next_href.startswith('/') else next_href
             else:
-                print(f"   ⚠️ Ссылка на страницу {next_page_num} не найдена.")
-                pager = soup.select_one('.pager, .pagination, [class*="pager"], [class*="pagination"]')
-                if pager:
-                    print(f"   🔍 HTML блока пагинации: {str(pager)[:600]}")
                 current_url = ""
 
+            session.headers.update({'Referer': res.url})
             time.sleep(2)
 
     except Exception as e:
