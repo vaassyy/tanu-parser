@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10 16:07">
+<yml_catalog date="2026-12-10 18:19">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -35,6 +35,13 @@
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct3/5366613/010-1.png</picture>
             <name>Органайзер для солодощів Flower shap 2 яруси з підставкою для телефону</name>
             <description>Органайзер для солодощів Flower shap 2 яруси з підставкою для телефону — 100 грн інтернет-магазин</description>
+        </offer>
+        <offer id="8696924" available="true">
+            <url>https://100grn.com.ua/shop/valiza-dlya-podorozhey-ta-vidryadzhen-z-zhorstkim-korpusom-na-kolesah-360-dorozhnya-valiza-37-l-vipadkovi-model-ta-kolir-bot/</url>
+            <price>499.00</price>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523382/100.png</picture>
+            <name>Валіза для подорожей та відряджень з жорстким корпусом на колесах 360° дорожня валіза 37 л (випадкові модель та колір) (BOT)</name>
+            <description>Валіза для подорожей та відряджень з жорстким корпусом на колесах 360° дорожня валіза 37 л (випадкові модель та колір) (BOT) — 100 грн інтернет-магазин</description>
         </offer>
         <offer id="8696892" available="true">
             <url>https://100grn.com.ua/shop/zimoviy-turistichniy-spalnik-z-kapyushonom-ta-podushkoyu-flisoviy-spalniy-mishok-batal-30c-22090-sm-sintepon-350-gm-br/</url>
@@ -5767,21 +5774,18 @@
             <price>400.00</price>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct92/5519983/002.jpg</picture>
             <name>Капельний тестер AquaDoctor Basic Cl/pH контроль якості води у  басейні</name>
-            <description>Капельний тестер AquaDoctor Basic Cl/pH контроль якості води у басейні — 100 грн інтернет-магазин</description>
         </offer>
         <offer id="8689787" available="true">
             <url>https://100grn.com.ua/shop/dityachiy-gorschik-stilets-iz-krishkoyu-lapka-drkd/</url>
             <price>290.00</price>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct92/5519981/%D0%A4%D1%96%D0%BE%D0%BB%D0%B5%D1%82%D0%BE%D0%B2%D0%B8%D0%B9/001-8.jpg</picture>
             <name>Дитячий горщик-стілець із кришкою Лапка (DRKD)</name>
-            <description>Дитячий горщик-стілець із кришкою Лапка (DRKD) — 100 грн інтернет-магазин</description>
         </offer>
         <offer id="8689785" available="true">
             <url>https://100grn.com.ua/shop/tonkiy-antikovzniy-silikonoviy-konditerskiy-kilimok-dlya-rozkochuvannya-tista-30h40sm--1693/</url>
             <price>90.00</price>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct92/5519980/%D0%91%D0%B5%D0%B7_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8-464.jpg</picture>
             <name>Тонкий антиковзний силіконовий кондитерський килимок для розкочування тіста 30х40см / 1693 (205)</name>
-            <description>Тонкий антиковзний силіконовий кондитерський килимок для розкочування тіста 30х40см / 1693 (205) — 100 грн інтернет-магазин</description>
         </offer>
         <offer id="8689779" available="true">
             <url>https://100grn.com.ua/shop/bagatofunktsionalna-politsya-organayzer-f02-126-4-na-kolesikah-4-sektsiyna-biliy-1142/</url>
