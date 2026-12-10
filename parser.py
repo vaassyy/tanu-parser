@@ -7,7 +7,7 @@ import html
 import hashlib
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 2  # Лимит для теста (потом поменяем на 300)
+MAX_PAGES = 2  # Лимит для теста (для полного каталога поменяем на 300)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -28,6 +28,24 @@ def is_service_text(text):
         return True
     return any(word in t for word in STOP_WORDS)
 
+def fetch_page(session, url):
+    res = session.get(url, timeout=30)
+    if res.status_code == 200 and 'Please wait' in res.text and 'document.cookie' in res.text:
+        cookie_match = re.search(r'document\.cookie\s*=\s*["\']([^="\']+)=', res.text)
+        hash_match = re.search(r'(?:defaultHash|hash|token)\s*=\s*["\']([a-f0-9]{16,128})["\']', res.text, re.I)
+        if cookie_match and hash_match:
+            c_name = cookie_match.group(1).strip()
+            c_val = hash_match.group(1).strip()
+            print(f"   🛡️ Обход защиты 'Please wait': устанавливаем cookie {c_name}...")
+            session.cookies.set(c_name, c_val, path='/')
+            time.sleep(1.5)
+            res = session.get(url, timeout=30)
+        if 'Please wait' in res.text and 'document.cookie' in res.text:
+            script_match = re.search(r'<script[^>]*>(.*?)</script>', res.text, re.S | re.I)
+            script_code = script_match.group(1).strip() if script_match else res.text[:800]
+            print(f"   ⚠️ Защита не пройдена. Код скрипта: {script_code}")
+    return res
+
 def find_cards(soup):
     items = soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
     if not items:
@@ -46,21 +64,6 @@ def find_cards(soup):
         items = candidates
     return items
 
-def extract_html_from_json(obj):
-    if isinstance(obj, str) and ('<' in obj and '>' in obj):
-        return obj
-    if isinstance(obj, dict):
-        for v in obj.values():
-            res = extract_html_from_json(v)
-            if res:
-                return res
-    if isinstance(obj, list):
-        for v in obj:
-            res = extract_html_from_json(v)
-            if res:
-                return res
-    return ""
-
 session = requests.Session()
 session.headers.update(HEADERS)
 
@@ -77,7 +80,7 @@ for page in range(1, MAX_PAGES + 1):
 
     try:
         print(f"\n⏳ Страница {page}: {current_url}")
-        res = session.get(current_url, timeout=30)
+        res = fetch_page(session, current_url)
         print(f"   📡 Статус: {res.status_code} | Длина ответа: {len(res.text)} симв.")
 
         if res.status_code != 200:
@@ -86,36 +89,6 @@ for page in range(1, MAX_PAGES + 1):
 
         soup = BeautifulSoup(res.text, 'html.parser')
         items = find_cards(soup)
-
-        # Если на 2-й странице пусто — проверяем AJAX-запрос
-        if not items and page > 1:
-            title = soup.title.string.strip() if soup.title and soup.title.string else "Без заголовка"
-            print(f"   ⚠️ Обычный GET вернул 0 карточек (Title: '{title}')")
-
-            xhr_headers = {
-                'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json, text/javascript, */*; q=0.01'
-            }
-            res_xhr = session.get(current_url, headers=xhr_headers, timeout=30)
-            print(f"   🔄 AJAX-запрос: статус {res_xhr.status_code} | длина {len(res_xhr.text)} симв.")
-
-            raw_xhr = res_xhr.text.strip()
-            if raw_xhr.startswith('{'):
-                data = res_xhr.json()
-                print(f"   📦 JSON ключи ответа: {list(data.keys())}")
-                html_chunk = extract_html_from_json(data)
-                if html_chunk:
-                    soup = BeautifulSoup(html_chunk, 'html.parser')
-                    items = find_cards(soup)
-            else:
-                soup_xhr = BeautifulSoup(raw_xhr, 'html.parser')
-                items = find_cards(soup_xhr)
-                if items:
-                    soup = soup_xhr
-
-            if not items:
-                clean_preview = re.sub(r'\s+', ' ', res.text)[:450]
-                print(f"   🔍 Фрагмент обычного ответа стр. 2: {clean_preview}")
 
         print(f"   ✅ Найдено карточек на странице: {len(items)}")
         if not items:
@@ -184,6 +157,7 @@ for page in range(1, MAX_PAGES + 1):
 
             if idx == 0:
                 print(f"   🔎 Пример 1-го товара стр. {page}: id='{prod_id}' | name='{name}' | price='{price}'")
+                print(f"   🖼️ Фото: {img_src}")
 
             if not prod_id or prod_id in seen_ids:
                 continue
@@ -220,16 +194,6 @@ for page in range(1, MAX_PAGES + 1):
     except Exception as e:
         print(f"   ❌ Ошибка на странице {page}: {e}")
         break
-
-# Проверка наличия sitemap.xml как резервного источника всех ссылок
-try:
-    sm = session.get("https://100grn.com.ua/sitemap.xml", timeout=15)
-    print(f"\n🗺️ Проверка sitemap.xml: статус {sm.status_code} | длина {len(sm.text)} симв.")
-    if sm.status_code == 200:
-        sm_preview = re.sub(r'\s+', ' ', sm.text)[:300]
-        print(f"   Начало sitemap.xml: {sm_preview}")
-except Exception as e:
-    print(f"\n🗺️ Sitemap недоступен: {e}")
 
 current_time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
 final_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
