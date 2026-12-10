@@ -5,9 +5,10 @@ import time
 import re
 import html
 import hashlib
+import struct
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 2  # Лимит для теста (потом поменяем на 300)
+MAX_PAGES = 2  # Лимит для теста (для полного каталога поменяем на 300)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -28,28 +29,39 @@ def is_service_text(text):
         return True
     return any(word in t for word in STOP_WORDS)
 
+def solve_eco_pow(html_text):
+    solve_m = re.search(r"solve\(\s*['\"]([^'\"]+)['\"]\s*,\s*(\d+)", html_text)
+    loc_m = re.search(r"location\.replace\(\s*['\"]([^'\"]+)['\"]\s*\+\s*n", html_text)
+    if not solve_m or not loc_m:
+        return None, None
+
+    seed = solve_m.group(1)
+    difficulty = int(solve_m.group(2))
+    raw_path = loc_m.group(1).replace('\\u0026', '&').replace('&amp;', '&')
+
+    n = 0
+    prefix = seed.encode('latin1') + b':'
+    shift = 32 - difficulty
+    while True:
+        digest = hashlib.sha256(prefix + str(n).encode('latin1')).digest()
+        word0 = struct.unpack('>I', digest[:4])[0]
+        if difficulty <= 0 or (word0 >> shift) == 0:
+            break
+        n += 1
+
+    redirect_url = "https://100grn.com.ua" + raw_path + str(n) if raw_path.startswith('/') else raw_path + str(n)
+    return redirect_url, n
+
 def fetch_page(session, url):
     res = session.get(url, timeout=30)
-    if res.status_code == 200 and ('Please wait' in res.text or len(res.text) < 10000):
-        print("   🛡️ Обнаружена страница проверки ('Please wait'). Пробуем получить cookie...")
-        cookie_match = re.search(r'["\']([a-zA-Z0-9_-]{4,30})["\']\s*\+\s*["\']=["\']', res.text)
-        if not cookie_match:
-            cookie_match = re.search(r'cookie\s*=\s*["\']([^="\']+)=', res.text)
-        hash_match = re.search(r'["\']([a-f0-9]{32,128})["\']', res.text, re.I)
-
-        if cookie_match and hash_match:
-            c_name = cookie_match.group(1).strip()
-            c_val = hash_match.group(1).strip()
-            print(f"   🔑 Найдена пара: {c_name}={c_val[:16]}...")
-            session.cookies.set(c_name, c_val, path='/')
-            time.sleep(1.5)
-            res = session.get(url, timeout=30)
-
-        if 'Please wait' in res.text or len(res.text) < 10000:
-            print("   ⚠️ Автообход не сработал. Полный код заглушки (2827 симв.):")
-            print("--- START HTML ---")
-            print(res.text)
-            print("--- END HTML ---")
+    if res.status_code == 200 and '__eco_catalog_challenge' in res.text:
+        redirect_url, pow_n = solve_eco_pow(res.text)
+        if redirect_url:
+            print(f"   🔓 Защита PoW решена (n={pow_n}). Переходим по проверочной ссылке...")
+            time.sleep(0.6)  # Обязательная пауза 350+ мс по условию скрипта защиты
+            res = session.get(redirect_url, timeout=30)
+        else:
+            print("   ⚠️ Не удалось разобрать параметры PoW из страницы проверки.")
     return res
 
 def find_cards(soup):
@@ -195,7 +207,7 @@ for page in range(1, MAX_PAGES + 1):
                 current_url = ""
 
             session.headers.update({'Referer': res.url})
-            time.sleep(2)
+            time.sleep(1.5)
 
     except Exception as e:
         print(f"   ❌ Ошибка на странице {page}: {e}")
