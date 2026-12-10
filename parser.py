@@ -87,7 +87,7 @@ for page in range(1, MAX_PAGES + 1):
         soup = BeautifulSoup(res.text, 'html.parser')
         items = find_cards(soup)
 
-        # Если на 2-й странице пусто — проверяем AJAX-запрос (стандарт для Shop-Express)
+        # Если на 2-й странице пусто — проверяем AJAX-запрос
         if not items and page > 1:
             title = soup.title.string.strip() if soup.title and soup.title.string else "Без заголовка"
             print(f"   ⚠️ Обычный GET вернул 0 карточек (Title: '{title}')")
@@ -226,7 +226,8 @@ try:
     sm = session.get("https://100grn.com.ua/sitemap.xml", timeout=15)
     print(f"\n🗺️ Проверка sitemap.xml: статус {sm.status_code} | длина {len(sm.text)} симв.")
     if sm.status_code == 200:
-        print(f"   Начало sitemap.xml: {re.sub(r'\s+', ' ', sm.text)[:300]}")
+        sm_preview = re.sub(r'\s+', ' ', sm.text)[:300]
+        print(f"   Начало sitemap.xml: {sm_preview}")
 except Exception as e:
     print(f"\n🗺️ Sitemap недоступен: {e}")
 
