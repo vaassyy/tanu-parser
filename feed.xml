@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10 20:55">
+<yml_catalog date="2026-12-10 21:47">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -7,19 +7,46 @@
         <currencies>
             <currency id="UAH" rate="1"/>
         </currencies>
+        <categories>
+            <category id="1">Всі товари</category>
+            <category id="2" parentId="1">Каталог товарів</category>
+            <category id="3" parentId="2">Подарунки та сувеніри</category>
+            <category id="4" parentId="3">Новорічний декор</category>
+        </categories>
         <offers>
-        <offer id="8696317" available="true">
+        <offer id="8696317" available="false">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-shtora-rosa-zavisa-ma742--33-m-z-300-led-usb-pult-arsh/</url>
             <price>250.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>4</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%9C%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%BE%D0%BB%D1%96%D1%80/%D0%9F%D1%8F%D1%82%D0%B02.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%9C%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%BE%D0%BB%D1%96%D1%80/01_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/%D0%9F%D1%8F%D1%82%D0%B03.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/02_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/01_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/03_bilyi_fon_pult_usb.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/03_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/07_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/06_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/04_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
             <name>Світлодіодна гірлянда-штора роса “Завіса” MA742 , 3×3 м з 300 LED, USB, пульт</name>
+            <vendorCode>12k01p175v2</vendorCode>
+            <description>Світлодіодна гірлянда-штора роса “Завіса” MA742 , 3×3 м з 300 LED, USB, пульт</description>
             <param name="Артикул">12k01p175v3</param>
         </offer>
         <offer id="8693138" available="true">
             <url>https://100grn.com.ua/shop/lihtar-perenosniy-svitlodiodniy-almina--z-poverbankom-220v/</url>
             <price>399.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>2</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5298230/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/shablon-1003-alena-kostenko-2%20(1).jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5298230/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/shablon-1003-alena-kostenko-1%20(1).jpg</picture>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5298230/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9/fonar-perenosnoy-svetodiodnyy-almina-2606l-s-poverbankom-220v-belyy-30-2.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5298230/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9/fonar-perenosnoy-svetodiodnyy-almina-2606l-s-poverbankom-220v-belyy-30-1.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct14/5298230-1/004.png</picture>
             <name>Ліхтар переносний світлодіодний ALMINA  з повербанком 220V</name>
+            <vendorCode>02k11p147v4</vendorCode>
+            <description>Ліхтар переносний світлодіодний ALMINA з повербанком 220V</description>
             <param name="Артикул">02k11p147v1</param>
         </offer>
         </offers>
