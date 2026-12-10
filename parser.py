@@ -18,96 +18,134 @@ HEADERS = {
 offers_xml = ""
 seen_ids = set()
 total_collected = 0
+current_url = BASE_URL
 
-print("🚀 Старт парсингу 100grn.com.ua...")
+print("🚀 Старт парсингу 100grn.com.ua (Хорошоп)...")
 
-# Тестовий прогін: перші 2 сторінки каталогу
+# Тестовий прогін: перші 2 сторінки
 for page in range(1, 3):
-    page_url = BASE_URL if page == 1 else f"{BASE_URL}page/{page}/"
-    
+    if not current_url:
+        break
+
     try:
-        print(f"\n⏳ Завантаження сторінки {page}: {page_url}")
-        res = requests.get(page_url, headers=HEADERS, timeout=30)
-        print(f"   📡 Статус відповіді сервера: {res.status_code}")
-        
+        print(f"\n⏳ Завантаження сторінки {page}: {current_url}")
+        res = requests.get(current_url, headers=HEADERS, timeout=30)
+        print(f"   📡 Статус відповіді: {res.status_code}")
+
         if res.status_code != 200:
-            print(f"   ❌ Сторінка недоступна (код {res.status_code}). Початок відповіді:")
-            print(res.text[:300])
+            print(f"   ❌ Сторінка недоступна (код {res.status_code})")
             break
-            
+
         soup = BeautifulSoup(res.text, 'html.parser')
-        page_title = soup.title.string.strip() if soup.title and soup.title.string else "Без заголовка"
-        print(f"   📄 Заголовок сторінки: {page_title}")
-        
-        # Селектори під WooCommerce (/shop/) + запасні варіанти
-        items = soup.select('ul.products li.product, .products .product, .product-grid-item, .catalogCard')
-        
+
+        # Селектори карток товарів для Хорошопу
+        items = soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard, [data-product-id]')
+
+        # Резервний пошук: піднімаємося від блоку модифікацій або ціни до батьківської картки
         if not items:
-            print("   ⚠️ Товари не знайдено за стандартними селекторами.")
-            classes = []
-            for tag in soup.find_all(['li', 'div'], class_=True):
-                classes.extend(tag.get('class', []))
-            top_classes = sorted(set(classes), key=classes.count, reverse=True)[:15]
-            print(f"   🔍 Класи на сторінці: {top_classes}")
+            markers = soup.select('.product-modifications')
+            if markers:
+                candidates = []
+                for m in markers:
+                    parent = m.find_parent(['li', 'article']) or m.find_parent('div', class_=True)
+                    if parent and parent not in candidates:
+                        candidates.append(parent)
+                items = candidates
+
+        if not items:
+            print("   ⚠️ Картки товарів не знайдено. Діагностика структури біля символу '₴':")
+            price_node = soup.find(string=re.compile(r'₴'))
+            if price_node and price_node.parent:
+                box = price_node.parent
+                for _ in range(4):
+                    if box.parent:
+                        box = box.parent
+                print(str(box)[:700])
             break
-            
+
         print(f"   ✅ Знайдено карток товарів: {len(items)}")
-        
+
         for item in items:
-            # 1. Назва
-            name_elem = item.select_one('.woocommerce-loop-product__title, .wd-entities-title, h2, h3, .product-title, .title')
-            name = name_elem.get_text(strip=True) if name_elem else ""
-            
-            # 2. Посилання
-            link_elem = item.select_one('a.woocommerce-LoopProduct-link, a[href*="/product/"], a')
-            link = link_elem['href'].strip() if link_elem and link_elem.has_attr('href') else ""
-            if link.startswith('/'):
-                link = "https://100grn.com.ua" + link
-                
-            # 3. Стабільний ID товару (щоб не з'їжджав в AI_Cache при додаванні новинок)
-            prod_id = ""
-            btn = item.select_one('[data-product_id]')
-            if btn and btn.has_attr('data-product_id'):
-                prod_id = str(btn['data-product_id']).strip()
-            elif link:
+            # 1. Назва та посилання
+            title_link = item.select_one('.catalogCard-title a, .catalog-grid__title a, a[title][href]')
+            if not title_link:
+                for a in item.select('a[href]'):
+                    txt = a.get_text(strip=True)
+                    if len(txt) > 5 and '₴' not in txt:
+                        title_link = a
+                        break
+
+            name = ""
+            link = ""
+            if title_link:
+                name = (title_link.get('title') or title_link.get_text(strip=True)).strip()
+                link = title_link.get('href', '').strip()
+                if link.startswith('/'):
+                    link = "https://100grn.com.ua" + link
+
+            # 2. Стабільний ID товару
+            prod_id = (
+                item.get('data-product-id') or
+                item.get('data-id') or ""
+            ).strip()
+            if not prod_id:
+                id_holder = item.select_one('[data-product-id], [data-id]')
+                if id_holder:
+                    prod_id = (id_holder.get('data-product-id') or id_holder.get('data-id') or "").strip()
+            if not prod_id and link:
                 prod_id = hashlib.md5(link.encode('utf-8')).hexdigest()[:10]
-            
+
             if not prod_id or prod_id in seen_ids:
                 continue
             seen_ids.add(prod_id)
-            
-            # 4. Ціна (якщо є акція, беремо актуальну з тегу <ins>)
-            price_elem = item.select_one('.price ins .amount, .price .amount, .price, [class*="price"]')
-            price_text = price_elem.get_text(strip=True) if price_elem else "0"
-            price_clean = re.sub(r'\s+', '', price_text).replace(',', '.')
-            price_match = re.search(r'\d+(?:\.\d+)?', price_clean)
-            price = price_match.group(0) if price_match else "0"
-            
-            # 5. Фото (обхід lazy-load + видалення суфікса мініатюри -300x300 для повного розміру)
-            img_elem = item.select_one('img')
+
+            # 3. Артикул (для майбутньої звірки з фідом od.tanu.ua)
+            vendor_code = ""
+            code_elem = item.select_one('.catalogCard-code, [class*="code"], [class*="sku"], [class*="article"]')
+            if code_elem:
+                vendor_code = re.sub(r'^(Артикул|Код)[:\s]*', '', code_elem.get_text(strip=True), flags=re.I).strip()
+
+            # 4. Ціна
+            price_elem = item.select_one('.catalogCard-price, .catalog-grid__price, [class*="price"]')
+            price_text = price_elem.get_text(" ", strip=True) if price_elem else item.get_text(" ", strip=True)
+            price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)\s*₴', price_text)
+            if not price_match and price_elem:
+                price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
+            price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
+
+            # 5. Фото (без підміни шляху, щоб уникнути 404 у кеші Хорошопу)
+            img_elem = item.select_one('img.catalogCard-img, img')
             img_src = ""
             if img_elem:
                 img_src = (
-                    img_elem.get('data-src') or 
-                    img_elem.get('data-lazy-src') or 
+                    img_elem.get('data-src') or
+                    img_elem.get('data-lazy-src') or
                     img_elem.get('src') or ""
                 ).strip()
                 if img_src.startswith('/'):
                     img_src = "https://100grn.com.ua" + img_src
-                img_src = re.sub(r'-\d+x\d+(?=\.[a-zA-Z]{3,4}$)', '', img_src)
-            
+
             if price != "0" and name:
+                vendor_tag = f"\n            <vendorCode>{html.escape(vendor_code)}</vendorCode>" if vendor_code else ""
                 offers_xml += f"""
-        <offer id="{prod_id}" available="true">
+        <offer id="{html.escape(prod_id)}" available="true">
             <url>{html.escape(link)}</url>
             <price>{price}</price>
             <picture>{html.escape(img_src)}</picture>
-            <name>{html.escape(name)}</name>
+            <name>{html.escape(name)}</name>{vendor_tag}
         </offer>"""
                 total_collected += 1
-                
+
+        # Пошук посилання на наступну сторінку Хорошопу
+        next_link = soup.select_one('link[rel="next"], .pager__item--next a, a.pager__link--next, .pagination a[href*="page="]')
+        if next_link and next_link.get('href'):
+            next_href = next_link['href'].strip()
+            current_url = "https://100grn.com.ua" + next_href if next_href.startswith('/') else next_href
+        else:
+            current_url = ""
+
         time.sleep(2)
-        
+
     except Exception as e:
         print(f"   ❌ Помилка на сторінці {page}: {e}")
         break
