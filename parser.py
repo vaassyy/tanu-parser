@@ -7,7 +7,7 @@ import html
 import hashlib
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 2  # Лимит для теста (для полного каталога поменяем на 300)
+MAX_PAGES = 2  # Лимит для теста (потом поменяем на 300)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -46,7 +46,21 @@ def find_cards(soup):
         items = candidates
     return items
 
-# Используем единую сессию для сохранения cookies между страницами
+def extract_html_from_json(obj):
+    if isinstance(obj, str) and ('<' in obj and '>' in obj):
+        return obj
+    if isinstance(obj, dict):
+        for v in obj.values():
+            res = extract_html_from_json(v)
+            if res:
+                return res
+    if isinstance(obj, list):
+        for v in obj:
+            res = extract_html_from_json(v)
+            if res:
+                return res
+    return ""
+
 session = requests.Session()
 session.headers.update(HEADERS)
 
@@ -64,7 +78,7 @@ for page in range(1, MAX_PAGES + 1):
     try:
         print(f"\n⏳ Страница {page}: {current_url}")
         res = session.get(current_url, timeout=30)
-        print(f"   📡 Статус: {res.status_code} | Итоговый URL: {res.url}")
+        print(f"   📡 Статус: {res.status_code} | Длина ответа: {len(res.text)} симв.")
 
         if res.status_code != 200:
             print(f"   ❌ Страница недоступна (код {res.status_code})")
@@ -73,19 +87,38 @@ for page in range(1, MAX_PAGES + 1):
         soup = BeautifulSoup(res.text, 'html.parser')
         items = find_cards(soup)
 
-        # Если на странице > 1 карточки не найдены по /page-2/, пробуем формат ?page=2
-        if not items and page > 1 and 'page-' in current_url:
-            alt_url = f"{BASE_URL}?page={page}"
-            print(f"   🔄 Пробуем альтернативный URL: {alt_url}")
-            res = session.get(alt_url, timeout=30)
-            soup = BeautifulSoup(res.text, 'html.parser')
-            items = find_cards(soup)
+        # Если на 2-й странице пусто — проверяем AJAX-запрос (стандарт для Shop-Express)
+        if not items and page > 1:
+            title = soup.title.string.strip() if soup.title and soup.title.string else "Без заголовка"
+            print(f"   ⚠️ Обычный GET вернул 0 карточек (Title: '{title}')")
+
+            xhr_headers = {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json, text/javascript, */*; q=0.01'
+            }
+            res_xhr = session.get(current_url, headers=xhr_headers, timeout=30)
+            print(f"   🔄 AJAX-запрос: статус {res_xhr.status_code} | длина {len(res_xhr.text)} симв.")
+
+            raw_xhr = res_xhr.text.strip()
+            if raw_xhr.startswith('{'):
+                data = res_xhr.json()
+                print(f"   📦 JSON ключи ответа: {list(data.keys())}")
+                html_chunk = extract_html_from_json(data)
+                if html_chunk:
+                    soup = BeautifulSoup(html_chunk, 'html.parser')
+                    items = find_cards(soup)
+            else:
+                soup_xhr = BeautifulSoup(raw_xhr, 'html.parser')
+                items = find_cards(soup_xhr)
+                if items:
+                    soup = soup_xhr
+
+            if not items:
+                clean_preview = re.sub(r'\s+', ' ', res.text)[:450]
+                print(f"   🔍 Фрагмент обычного ответа стр. 2: {clean_preview}")
 
         print(f"   ✅ Найдено карточек на странице: {len(items)}")
         if not items:
-            title = soup.title.string.strip() if soup.title and soup.title.string else "Без заголовка"
-            print(f"   ⚠️ Заголовок пустой страницы: {title}")
-            print(f"   🔍 Фрагмент HTML: {res.text[:500]}")
             break
 
         page_added = 0
@@ -151,7 +184,6 @@ for page in range(1, MAX_PAGES + 1):
 
             if idx == 0:
                 print(f"   🔎 Пример 1-го товара стр. {page}: id='{prod_id}' | name='{name}' | price='{price}'")
-                print(f"   🖼️ Фото: {img_src}")
 
             if not prod_id or prod_id in seen_ids:
                 continue
@@ -170,18 +202,12 @@ for page in range(1, MAX_PAGES + 1):
 
         print(f"   📦 Добавлено уникальных товаров со стр. {page}: {page_added}")
 
-        # Поиск ссылки на следующую страницу
         if page < MAX_PAGES:
             next_page_num = page + 1
-            page_links = [a.get('href') for a in soup.select('a[href*="page"]') if a.get('href')]
-            if page == 1:
-                print(f"   🔗 Ссылки пагинации на стр. 1: {list(dict.fromkeys(page_links))[:6]}")
-
             next_link = (
                 soup.find('a', href=re.compile(rf'(?:page[=-]{next_page_num})(?:[/?&;#]|$)', re.I)) or
                 soup.select_one('link[rel="next"], a[rel="next"]')
             )
-
             if next_link and next_link.get('href'):
                 next_href = next_link['href'].strip()
                 current_url = "https://100grn.com.ua" + next_href if next_href.startswith('/') else next_href
@@ -194,6 +220,15 @@ for page in range(1, MAX_PAGES + 1):
     except Exception as e:
         print(f"   ❌ Ошибка на странице {page}: {e}")
         break
+
+# Проверка наличия sitemap.xml как резервного источника всех ссылок
+try:
+    sm = session.get("https://100grn.com.ua/sitemap.xml", timeout=15)
+    print(f"\n🗺️ Проверка sitemap.xml: статус {sm.status_code} | длина {len(sm.text)} симв.")
+    if sm.status_code == 200:
+        print(f"   Начало sitemap.xml: {re.sub(r'\s+', ' ', sm.text)[:300]}")
+except Exception as e:
+    print(f"\n🗺️ Sitemap недоступен: {e}")
 
 current_time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
 final_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
