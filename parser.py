@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
+from urllib.parse import quote, urlsplit, urlunsplit
 import datetime
 import time
 import re
@@ -8,7 +9,7 @@ import hashlib
 import struct
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 2  # Лимит для теста (для полного каталога поменяем на 300)
+MAX_PAGES = 300  # Полный обход каталога (остановится сам на последней странице)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -28,6 +29,13 @@ def is_service_text(text):
     if len(t) < 4:
         return True
     return any(word in t for word in STOP_WORDS)
+
+def encode_url(url):
+    if not url:
+        return ""
+    parts = urlsplit(url)
+    encoded_path = quote(parts.path, safe='/%:@!$&\'()*+,;=')
+    return urlunsplit((parts.scheme, parts.netloc, encoded_path, parts.query, parts.fragment))
 
 def solve_eco_pow(html_text):
     solve_m = re.search(r"solve\(\s*['\"]([^'\"]+)['\"]\s*,\s*(\d+)", html_text)
@@ -52,35 +60,45 @@ def solve_eco_pow(html_text):
     redirect_url = "https://100grn.com.ua" + raw_path + str(n) if raw_path.startswith('/') else raw_path + str(n)
     return redirect_url, n
 
-def fetch_page(session, url):
-    res = session.get(url, timeout=30)
-    if res.status_code == 200 and '__eco_catalog_challenge' in res.text:
-        redirect_url, pow_n = solve_eco_pow(res.text)
-        if redirect_url:
-            print(f"   🔓 Защита PoW решена (n={pow_n}). Переходим по проверочной ссылке...")
-            time.sleep(0.6)  # Обязательная пауза 350+ мс по условию скрипта защиты
-            res = session.get(redirect_url, timeout=30)
-        else:
-            print("   ⚠️ Не удалось разобрать параметры PoW из страницы проверки.")
-    return res
+def fetch_page(session, url, retries=2):
+    for attempt in range(retries + 1):
+        try:
+            res = session.get(url, timeout=30)
+            if res.status_code == 200 and '__eco_catalog_challenge' in res.text:
+                redirect_url, pow_n = solve_eco_pow(res.text)
+                if redirect_url:
+                    print(f"   🔓 Защита PoW решена (n={pow_n}). Переходим по проверочной ссылке...")
+                    time.sleep(0.6)
+                    res = session.get(redirect_url, timeout=30)
+            return res
+        except Exception as e:
+            if attempt < retries:
+                time.sleep(3)
+            else:
+                raise e
 
 def find_cards(soup):
-    items = soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
-    if not items:
-        markers = soup.select('[data-product-id], .product-modifications')
-        candidates = []
-        for m in markers:
-            curr = m.parent
-            while curr and curr.name not in ['body', 'html', 'ul', 'section']:
-                has_img = curr.find('img') is not None
-                has_price = re.search(r'(?:₴|грн)', curr.get_text(" ", strip=True), re.I) is not None
-                if has_img and has_price:
-                    if curr not in candidates:
-                        candidates.append(curr)
-                    break
-                curr = curr.parent
-        items = candidates
-    return items
+    # Ищем любую картинку товара из /Media/ и поднимаемся до контейнера всей сетки (всех 12 карточек)
+    media_imgs = soup.select('img[src*="/Media/"], img[data-src*="/Media/"], img[data-lazy-src*="/Media/"]')
+    for img in media_imgs:
+        curr = img.parent
+        while curr and curr.name not in ['body', 'html', 'section', 'main']:
+            txt = curr.get_text(" ", strip=True)
+            has_price = re.search(r'(?:₴|грн)', txt, re.I) is not None
+            has_link = curr.find('a', href=True) is not None
+            if has_price and has_link and curr.parent:
+                siblings = [
+                    child for child in curr.parent.find_all(recursive=False)
+                    if child.find('img') is not None
+                    and child.find('a', href=True) is not None
+                    and re.search(r'(?:₴|грн)', child.get_text(" ", strip=True), re.I) is not None
+                ]
+                if len(siblings) >= 1:
+                    return siblings
+            curr = curr.parent
+
+    # Резервный поиск
+    return soup.select('li.catalog-grid__item, .catalog-grid__item, .catalogCard-view, .catalogCard')
 
 session = requests.Session()
 session.headers.update(HEADERS)
@@ -90,7 +108,7 @@ seen_ids = set()
 total_collected = 0
 current_url = BASE_URL
 
-print(f"🚀 Старт тестового парсинга 100grn.com.ua (лимит: {MAX_PAGES} стр.)...")
+print(f"🚀 Старт полного парсинга 100grn.com.ua (макс. страниц: {MAX_PAGES})...")
 
 for page in range(1, MAX_PAGES + 1):
     if not current_url:
@@ -99,17 +117,17 @@ for page in range(1, MAX_PAGES + 1):
     try:
         print(f"\n⏳ Страница {page}: {current_url}")
         res = fetch_page(session, current_url)
-        print(f"   📡 Статус: {res.status_code} | Длина ответа: {len(res.text)} симв.")
 
         if res.status_code != 200:
-            print(f"   ❌ Страница недоступна (код {res.status_code})")
+            print(f"   ❌ Страница недоступна (код {res.status_code}). Останавливаем обход.")
             break
 
         soup = BeautifulSoup(res.text, 'html.parser')
         items = find_cards(soup)
 
-        print(f"   ✅ Найдено карточек на странице: {len(items)}")
+        print(f"   📡 Статус: {res.status_code} | Карточек на странице: {len(items)}")
         if not items:
+            print("   🏁 Товары закончились.")
             break
 
         page_added = 0
@@ -127,7 +145,7 @@ for page in range(1, MAX_PAGES + 1):
                     continue
                 if src.startswith('/'):
                     src = "https://100grn.com.ua" + src
-                img_src = src
+                img_src = encode_url(src)
                 img_alt = (img.get('alt') or img.get('title') or "").strip()
                 if '/Media/' in src or '/content/images/' in src:
                     break
@@ -148,15 +166,16 @@ for page in range(1, MAX_PAGES + 1):
 
                 if not is_service_text(cand_name):
                     name = cand_name
-                    link = "https://100grn.com.ua" + href if href.startswith('/') else href
+                    full_link = "https://100grn.com.ua" + href if href.startswith('/') else href
+                    link = encode_url(full_link)
                     break
                 elif not link and href.startswith('/'):
-                    link = "https://100grn.com.ua" + href
+                    link = encode_url("https://100grn.com.ua" + href)
 
             if not name and img_alt and not is_service_text(img_alt):
                 name = img_alt
 
-            # 3. ID товара
+            # 3. Стабильный ID товара
             prod_id = (item.get('data-product-id') or item.get('data-id') or "").strip()
             if not prod_id:
                 id_holder = item.select_one('[data-product-id], [data-id]')
@@ -173,9 +192,8 @@ for page in range(1, MAX_PAGES + 1):
                 price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
             price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
 
-            if idx == 0:
-                print(f"   🔎 Пример 1-го товара стр. {page}: id='{prod_id}' | name='{name}' | price='{price}'")
-                print(f"   🖼️ Фото: {img_src}")
+            if idx == 0 and page in (1, 2):
+                print(f"   🔎 Пример стр. {page}: id='{prod_id}' | name='{name}' | price='{price}'")
 
             if not prod_id or prod_id in seen_ids:
                 continue
@@ -192,7 +210,7 @@ for page in range(1, MAX_PAGES + 1):
                 total_collected += 1
                 page_added += 1
 
-        print(f"   📦 Добавлено уникальных товаров со стр. {page}: {page_added}")
+        print(f"   📦 Добавлено уникальных со стр. {page}: {page_added} (Всего: {total_collected})")
 
         if page < MAX_PAGES:
             next_page_num = page + 1
@@ -204,7 +222,7 @@ for page in range(1, MAX_PAGES + 1):
                 next_href = next_link['href'].strip()
                 current_url = "https://100grn.com.ua" + next_href if next_href.startswith('/') else next_href
             else:
-                current_url = ""
+                current_url = f"https://100grn.com.ua/shop/page-{next_page_num}/"
 
             session.headers.update({'Referer': res.url})
             time.sleep(1.5)
@@ -232,4 +250,4 @@ final_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 with open("feed.xml", "w", encoding="utf-8") as f:
     f.write(final_xml)
 
-print(f"\n🎉 Тест завершен! Всего собрано уникальных товаров: {total_collected}")
+print(f"\n🎉 Парсинг завершен! Всего собрано уникальных товаров: {total_collected}")
