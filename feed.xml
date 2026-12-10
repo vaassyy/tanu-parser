@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10 12:25">
+<yml_catalog date="2026-12-10 12:39">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -8,113 +8,11 @@
             <currency id="UAH" rate="1"/>
         </currencies>
         <offers>
-        <offer id="8696317" available="true">
-            <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-shtora-rosa-zavisa-ma742--33-m-z-300-led-usb-pult-arsh/</url>
-            <price>250.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/Теплий%20білий/Пята3.png</picture>
-            <name>Світлодіодна гірлянда-штора роса “Завіса” MA742 , 3×3 м з 300 LED, USB, пульт</name>
-        </offer>
-        <offer id="8693138" available="true">
-            <url>https://100grn.com.ua/shop/lihtar-perenosniy-svitlodiodniy-almina--z-poverbankom-220v/</url>
-            <price>399.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5298230/Червоний/fonar-perenosnoy-svetodiodnyy-almina-2606l-s-poverbankom-220v-belyy-30-2.jpg</picture>
-            <name>Ліхтар переносний світлодіодний ALMINA  з повербанком 220V</name>
-        </offer>
-        <offer id="8686478" available="true">
-            <url>https://100grn.com.ua/shop/myaka-plyusheva-igrashka-podushka-obiymashka-gusak/</url>
-            <price>245.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct56/5517543/1.jpg</picture>
-            <name>М&#x27;яка плюшева іграшка-подушка обіймашка «Гусак»</name>
-        </offer>
-        <offer id="8460088" available="true">
-            <url>https://100grn.com.ua/shop/organayzer-dlya-solodoschiv-flower-shap-3-yarusi-z-pidstavkoyu-dlya-telefonu/</url>
-            <price>265.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct3/5366613/010-1.png</picture>
-            <name>Органайзер для солодощів Flower shap 2 яруси з підставкою для телефону</name>
-        </offer>
-        <offer id="8696892" available="true">
-            <url>https://100grn.com.ua/shop/zimoviy-turistichniy-spalnik-z-kapyushonom-ta-podushkoyu-flisoviy-spalniy-mishok-batal-30c-22090-sm-sintepon-350-gm-br/</url>
-            <price>1800.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523378/Олива/100_1.png</picture>
-            <name>Зимовий туристичний спальник з капюшоном та подушкою, флісовий спальний мішок Батал -30°C 220×90 см синтепон 350 г/м² (BR)</name>
-        </offer>
-        <offer id="8696876" available="true">
-            <url>https://100grn.com.ua/shop/utepleniy-spalniy-mishok-vid-power-bank-spalnik-zimoviy-z-usb-pidigrivom-na-flisi-220h90-sm-haki-br/</url>
-            <price>2899.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523375/Хакі/100_1.png</picture>
-            <name>Утеплений спальний мішок від Power Bank Спальник зимовий з USB-підігрівом на флісі 220х90 см (BR)</name>
-        </offer>
-        <offer id="8696867" available="true">
-            <url>https://100grn.com.ua/shop/nabir-novorichnih-kul-dlya-yalinki-12-sht-3-sm-3-vidi-v-korobtsi-dlya-svyatkovogo-dekoru-x730/</url>
-            <price>99.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523374/Червоний/пятаГ.png</picture>
-            <name>Набір новорічних куль для ялинки 12 шт ⌀ 3 см 3 види в коробці для святкового декору (X730)</name>
-        </offer>
-        <offer id="8696832" available="true">
-            <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-56-sht-diametr-36-sm-3-vidi-oformlennya-u-tubusi-x730/</url>
-            <price>499.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523372/Сріблястий/Праздничные_серебряные_шары_в_тёплом_интерьере.png</picture>
-            <name>Набір ялинкових куль 56 шт., діаметр 3–6 см, 3 види оформлення, у тубусі (X730)</name>
-        </offer>
-        <offer id="8696824" available="true">
-            <url>https://100grn.com.ua/shop/yalinkovi-kuli-nabir-12-sht-8-sm-3-vidi-u-korobtsi-dlya-novorichnogo-oformlennya-yalinki-x730/</url>
-            <price>399.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523371/Червоний/пятаГ.png</picture>
-            <name>Ялинкові кулі набір 12 шт ⌀ 8 см 3 види у коробці для новорічного оформлення ялинки (X730)</name>
-        </offer>
-        <offer id="8696820" available="true">
-            <url>https://100grn.com.ua/shop/yalinkovi-prikrasi-novorichniy-dekor-igrashki-na-yalinku-nabir-kul-3-vidi-12-sht-o5-sm-x730/</url>
-            <price>145.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523370/Золотистий/100_2.png</picture>
-            <name>Ялинкові прикраси новорічний декор іграшки на ялинку набір куль 3 види 12 шт Ø5 см (X730)</name>
-        </offer>
-        <offer id="8696808" available="true">
-            <url>https://100grn.com.ua/shop/novorichni-prikrasi-na-yalinku-matovi-glyantsevi-nabir-yalinkovih-kul-36-sht-o-6-sm-6-vidiv-x730/</url>
-            <price>499.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/Червоний/100_1.png</picture>
-            <name>Новорічні прикраси на ялинку матові глянцеві набір ялинкових куль 36 шт Ø 6 см 6 видів (X730)</name>
-        </offer>
-        <offer id="8696834" available="true">
-            <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-dlya-svyatkovogo-dekoru-12-sht-o-3-sm-3-vidi-pokrittya-myaka-upakovka-x730/</url>
-            <price>68.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523367/Червоний/002.png</picture>
-            <name>Набір ялинкових куль для святкового декору 12 шт. Ø 3 см, 3 види покриття, м&#x27;яка упаковка (X730)</name>
-        </offer>
-        <offer id="8696789" available="true">
-            <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-bite-sklo-4-sht-o-8-sm-bliskuchi-prikrasi-dlya-yalinki-x730/</url>
-            <price>160.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523366/Червоний/001-пята_(2).png</picture>
-            <name>Набір ялинкових куль «Бите скло», 4 шт., Ø 8 см блискучі прикраси для ялинки (X730)</name>
-        </offer>
-        <offer id="8696785" available="true">
-            <url>https://100grn.com.ua/shop/yalinkovi-kuli-z-dribnim-fakturnim-dekorom-10-sm-nabir-3-sht-chervoniy-x730/</url>
-            <price>180.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523363/Червоний/Рубиновые_блестящие_шары_на_каминной_полке-1.png</picture>
-            <name>Ялинкові кулі Блиск з дрібним фактурним декором 10 см, набір 3 шт. (X730)</name>
-        </offer>
-        <offer id="8696843" available="true">
-            <url>https://100grn.com.ua/shop/nabir-yalinkovih-igrashok-biser-3-sht-o-10-sm-dekorativni-kuli-z-fakturnim-pokrittyam-dlya-prikrashannya-yalinki-x730/</url>
-            <price>180.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523360/Червоний/002_(2).png</picture>
-            <name>Набір ялинкових іграшок «Бісер» 3 шт Ø 10 см, декоративні кулі з фактурним покриттям для прикрашання ялинки (X730)</name>
-        </offer>
-        <offer id="8696762" available="true">
-            <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-z-bliskitkami-o-8-sm-4-sht-prikrasi-dlya-yalinki-vinka-ta-svyatkovogo-dekoru-x730/</url>
-            <price>199.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523359/Червоний/Рубиновые_шары_на_еловой_ветке-4.png</picture>
-            <name>Набір ялинкових куль з блискітками Ø 8 см, 4 шт. прикраси для ялинки, вінка та святкового декору (X730)</name>
-        </offer>
-        <offer id="8696758" available="true">
-            <url>https://100grn.com.ua/shop/nabir-dekorativnih-yalinkovih-kul-z-biserom-3-sht-diametr-10-sm-chervoniy-x730/</url>
-            <price>180.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523358/Червоний/пята.png</picture>
-            <name>Набір декоративних ялинкових куль з бісером, 3 шт., діаметр 10 см (X730)</name>
-        </offer>
-        <offer id="8696749" available="true">
-            <url>https://100grn.com.ua/shop/nabir-yalinkovih-igrashok-novorichni-prikrasi-na-yalinku-kuli-z-biserom-4-sht-o-8-sm-u-korobtsi-x730/</url>
-            <price>179.00</price>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523357/Рождественские_украшения_в_руках.png</picture>
-            <name>Набір ялинкових іграшок новорічні прикраси на ялинку кулі з бісером 4 шт Ø 8 см у коробці (X730)</name>
+        <offer id="e14d1e4434" available="true">
+            <url>https://100grn.com.ua/shop/tov/</url>
+            <price>100</price>
+            <picture></picture>
+            <name>Товари по 100 грн</name>
         </offer>
         </offers>
     </shop>
