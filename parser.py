@@ -7,7 +7,7 @@ import html
 import hashlib
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 2  # Лимит для теста (для полного каталога поменяем на 300)
+MAX_PAGES = 2  # Лимит для теста (потом поменяем на 300)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -30,20 +30,26 @@ def is_service_text(text):
 
 def fetch_page(session, url):
     res = session.get(url, timeout=30)
-    if res.status_code == 200 and 'Please wait' in res.text and 'document.cookie' in res.text:
-        cookie_match = re.search(r'document\.cookie\s*=\s*["\']([^="\']+)=', res.text)
-        hash_match = re.search(r'(?:defaultHash|hash|token)\s*=\s*["\']([a-f0-9]{16,128})["\']', res.text, re.I)
+    if res.status_code == 200 and ('Please wait' in res.text or len(res.text) < 10000):
+        print("   🛡️ Обнаружена страница проверки ('Please wait'). Пробуем получить cookie...")
+        cookie_match = re.search(r'["\']([a-zA-Z0-9_-]{4,30})["\']\s*\+\s*["\']=["\']', res.text)
+        if not cookie_match:
+            cookie_match = re.search(r'cookie\s*=\s*["\']([^="\']+)=', res.text)
+        hash_match = re.search(r'["\']([a-f0-9]{32,128})["\']', res.text, re.I)
+
         if cookie_match and hash_match:
             c_name = cookie_match.group(1).strip()
             c_val = hash_match.group(1).strip()
-            print(f"   🛡️ Обход защиты 'Please wait': устанавливаем cookie {c_name}...")
+            print(f"   🔑 Найдена пара: {c_name}={c_val[:16]}...")
             session.cookies.set(c_name, c_val, path='/')
             time.sleep(1.5)
             res = session.get(url, timeout=30)
-        if 'Please wait' in res.text and 'document.cookie' in res.text:
-            script_match = re.search(r'<script[^>]*>(.*?)</script>', res.text, re.S | re.I)
-            script_code = script_match.group(1).strip() if script_match else res.text[:800]
-            print(f"   ⚠️ Защита не пройдена. Код скрипта: {script_code}")
+
+        if 'Please wait' in res.text or len(res.text) < 10000:
+            print("   ⚠️ Автообход не сработал. Полный код заглушки (2827 симв.):")
+            print("--- START HTML ---")
+            print(res.text)
+            print("--- END HTML ---")
     return res
 
 def find_cards(soup):
