@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10 21:47">
+<yml_catalog date="2026-12-10 21:54">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -31,8 +31,13 @@
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/04_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
             <name>Світлодіодна гірлянда-штора роса “Завіса” MA742 , 3×3 м з 300 LED, USB, пульт</name>
             <vendorCode>12k01p175v2</vendorCode>
-            <description>Світлодіодна гірлянда-штора роса “Завіса” MA742 , 3×3 м з 300 LED, USB, пульт</description>
-            <param name="Артикул">12k01p175v3</param>
+            <param name="Тип">гірлянда-штора “Завіса”</param>
+            <param name="Розмір">3×3 м</param>
+            <param name="Кількість LED">300 шт</param>
+            <param name="Живлення">USB</param>
+            <param name="Керування">пульт дистанційний</param>
+            <param name="Світло">синє (blue), мультиколір</param>
+            <param name="Модель">MA742</param>
         </offer>
         <offer id="8693138" available="true">
             <url>https://100grn.com.ua/shop/lihtar-perenosniy-svitlodiodniy-almina--z-poverbankom-220v/</url>
@@ -46,8 +51,11 @@
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct14/5298230-1/004.png</picture>
             <name>Ліхтар переносний світлодіодний ALMINA  з повербанком 220V</name>
             <vendorCode>02k11p147v4</vendorCode>
-            <description>Ліхтар переносний світлодіодний ALMINA з повербанком 220V</description>
-            <param name="Артикул">02k11p147v1</param>
+            <description>ВАЖНО: при зарядке устройства не включать его и не подключать к нему посторонние устройства!</description>
+            <param name="Тип: ліхтар на акумуляторі;">Живлення: акумулятор 6v 4.2ah;</param>
+            <param name="Кількість світлодіодів: 24">Колір світіння: яскраве біле світло;</param>
+            <param name="Кількість режимів роботи: 2;">Час роботи від акумулятора: до 80 годин;</param>
+            <param name="Матеріал: пластик;">Можливість використання як PowerBank.</param>
         </offer>
         </offers>
     </shop>
