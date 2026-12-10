@@ -27,6 +27,7 @@ STOP_WORDS = (
 EXCLUDE_WORDS = (
     # Общие категории
     'одяг', 'одежда', 'взуття', 'обувь', 'гардероб', 'спецодяг', 'спецодежда',
+    'термобілизна', 'термобелье', 'дощовик', 'дождевик',
     # Обувь
     'кросівки', 'кроссовки', 'кеди', 'кеды', 'черевики', 'ботинки',
     'напівчеревики', 'полуботинки', 'туфлі', 'туфли', 'мокасини', 'мокасины',
@@ -195,6 +196,80 @@ def find_cards(soup):
 
     return best_siblings
 
+def parse_product_details(session, url):
+    description = ""
+    params = []
+    if not url:
+        return description, params
+
+    try:
+        res = fetch_page(session, url)
+        if res.status_code != 200:
+            return description, params
+
+        soup = BeautifulSoup(res.text, 'html.parser')
+
+        # 1. Характеристики товара (таблицы и списки Хорошопа)
+        seen_params = set()
+        spec_containers = soup.select(
+            '.product-features, .product-characteristics, .product-params, '
+            '[class*="feature"], [class*="characteristic"], [class*="param"], '
+            '#characteristics, [data-tab="characteristics"]'
+        )
+        for container in spec_containers:
+            for row in container.select('tr'):
+                cells = row.find_all(['th', 'td'], recursive=False)
+                if len(cells) >= 2:
+                    k = cells[0].get_text(" ", strip=True).rstrip(':').strip()
+                    v = cells[1].get_text(" ", strip=True).strip()
+                    if k and v and len(k) < 100 and (k, v) not in seen_params:
+                        seen_params.add((k, v))
+                        params.append((k, v))
+
+            if not params:
+                for dt, dd in zip(container.find_all('dt'), container.find_all('dd')):
+                    k = dt.get_text(" ", strip=True).rstrip(':').strip()
+                    v = dd.get_text(" ", strip=True).strip()
+                    if k and v and len(k) < 100 and (k, v) not in seen_params:
+                        seen_params.add((k, v))
+                        params.append((k, v))
+
+        # Резервный поиск по таблицам характеристик на странице товара
+        if not params:
+            for table in soup.select('table'):
+                for row in table.select('tr'):
+                    cells = row.find_all(['th', 'td'], recursive=False)
+                    if len(cells) == 2:
+                        k = cells[0].get_text(" ", strip=True).rstrip(':').strip()
+                        v = cells[1].get_text(" ", strip=True).strip()
+                        if k and v and len(k) < 80 and (k, v) not in seen_params:
+                            seen_params.add((k, v))
+                            params.append((k, v))
+
+        # 2. Описание товара
+        desc_elem = soup.select_one(
+            '[itemprop="description"], .product-description, .product__description, '
+            '.product-about__description, .product-info__description, '
+            '.j-product-description, #description, [data-tab="description"]'
+        )
+        if desc_elem:
+            for garbage in desc_elem.select('table, script, style, .product-features, .product-characteristics'):
+                garbage.decompose()
+            lines = [line.strip() for line in desc_elem.get_text("\n").splitlines() if line.strip()]
+            if lines and lines[0].lower() in ('опис', 'описание', 'опис товару', 'описание товара'):
+                lines = lines[1:]
+            description = "\n".join(lines).strip()
+
+        if not description:
+            meta_desc = soup.find('meta', attrs={'name': re.compile(r'^description$', re.I)})
+            if meta_desc and meta_desc.get('content'):
+                description = meta_desc['content'].strip()
+
+    except Exception as e:
+        print(f"      ⚠️ Не удалось спарсить детали {url}: {e}")
+
+    return description, params
+
 session = requests.Session()
 session.headers.update(HEADERS)
 
@@ -271,7 +346,7 @@ for page in range(1, MAX_PAGES + 1):
             if not name and img_alt and not is_service_text(img_alt):
                 name = img_alt
 
-            # Фильтр: отсекаем одежду и обувь до добавления в XML
+            # Фильтр: отсекаем одежду и обувь до захода на страницу товара
             if is_excluded_item(name, link):
                 total_skipped += 1
                 continue
@@ -293,20 +368,29 @@ for page in range(1, MAX_PAGES + 1):
                 price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
             price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
 
-            if idx == 0 and page in (1, 2):
-                print(f"   🔎 Пример стр. {page}: id='{prod_id}' | name='{name}' | price='{price}'")
-
             if not prod_id or prod_id in seen_ids:
                 continue
 
             if price != "0" and name:
+                # 5. Заходим на страницу товара за описанием и характеристиками
+                description, params = parse_product_details(session, link)
+                time.sleep(0.3)
+
+                if idx == 0 and page in (1, 2):
+                    print(f"   🔎 Пример стр. {page}: id='{prod_id}' | name='{name}' | price='{price}' | опис={len(description)} симв. | хар-к={len(params)}")
+
+                desc_xml = f"\n            <description>{html.escape(description)}</description>" if description else ""
+                params_xml = ""
+                for p_name, p_val in params:
+                    params_xml += f'\n            <param name="{html.escape(p_name)}">{html.escape(p_val)}</param>'
+
                 seen_ids.add(prod_id)
                 offers_xml += f"""
         <offer id="{html.escape(prod_id)}" available="true">
             <url>{html.escape(link)}</url>
             <price>{price}</price>
             <picture>{html.escape(img_src)}</picture>
-            <name>{html.escape(name)}</name>
+            <name>{html.escape(name)}</name>{desc_xml}{params_xml}
         </offer>"""
                 total_collected += 1
                 page_added += 1
