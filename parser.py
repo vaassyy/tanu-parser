@@ -10,8 +10,9 @@ import struct
 import json
 
 BASE_URL = "https://100grn.com.ua/shop/"
-MAX_PAGES = 300  # Полный обход каталога (остановится сам на последней странице)
-TEST_LIMIT = 2   # Тестовый лимит товаров (поставь 0, когда проверишь и запустишь полный парсинг)
+MAX_PAGES = 500  # Полный обход каталога (остановится сам на последней странице)
+TEST_LIMIT = 0   # 0 = полный парсинг всех товаров
+SAVE_EVERY_PAGES = 15  # Промежуточное сохранение feed.xml каждые N страниц
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -335,7 +336,6 @@ def get_product_root(soup):
 def is_pure_specs_text(text):
     t = text.strip().lower()
     if re.match(r'^(?:основні\s+|додаткові\s+|технічні\s+)?характеристики(?:\s+товару)?\s*:?', t):
-        # Если в блоке есть явные абзацы описания или переваги — это смешанный блок, его оставляем
         if re.search(r'(?:переваги|преимущества|опис\s+товару|описание\s+товара)', t):
             return False
         return True
@@ -473,7 +473,8 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             root_lower = product_root.get_text(" ", strip=True).lower()
             if any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
                 details["available"] = False
-# 4. Все фотографии товара (без дублей за именем самого файла)
+
+        # 4. Все фотографии товара (без дублей за именем самого файла)
         images = []
         seen_imgs = set()
         seen_filenames = set()
@@ -529,6 +530,7 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
         if not images and fallback_img:
             images.append(fallback_img)
         details["images"] = images
+
         # 5. Характеристики (собираем из всех блоков/таблиц характеристик на странице)
         merged_params = []
         seen_param_keys = set()
@@ -591,7 +593,6 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
         # 6. Описание товара (исключая чистые таблицы характеристик)
         desc_candidates = []
 
-        # Приоритет 1: контейнеры с "Переваги" / "Комплектація" / "Особливості"
         for marker_node in product_root.find_all(string=re.compile(r'(?:переваги|преимущества|комплектація|комплектация|особливості|особенности)\s*:?', re.I)):
             if marker_node.parent and marker_node.parent.name in ('script', 'style', 'title'):
                 continue
@@ -599,7 +600,6 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             if wrapper and wrapper not in desc_candidates:
                 desc_candidates.append(wrapper)
 
-        # Приоритет 2: вкладки и заголовки "Опис" / "Опис товару"
         for text_node in product_root.find_all(string=re.compile(r'^\s*опис(?:\s+товару)?\s*:?\s*$', re.I)):
             h_el = text_node.parent
             if not h_el or h_el.name in ('script', 'style', 'title'):
@@ -624,7 +624,6 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             if h_el and h_el.parent and h_el.parent.find_next_sibling():
                 desc_candidates.append(h_el.parent.find_next_sibling())
 
-        # Приоритет 3: стандартные классы описания
         desc_candidates.extend(product_root.select(
             '[itemprop="description"], .product-description, .product__description, '
             '.product-about__description, .product-info__description, '
@@ -633,7 +632,6 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             '#description, [data-tab="description"], [data-tab-content="description"]'
         ))
 
-        # Приоритет 4: родительский блок над характеристиками (только если там есть реальный текст, а не только таблица)
         for sb in spec_boxes:
             wrapper = climb_to_desc_wrapper(sb)
             if wrapper and wrapper not in desc_candidates:
@@ -654,13 +652,11 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
                 details["description"] = formatted
                 break
 
-        # Фолбэк описания из JSON-LD (только если это не дубль названия товара)
         if not details["description"] and ld_product and ld_product.get('description'):
             ld_desc = format_clean_description(BeautifulSoup(str(ld_product['description']), 'html.parser'))
             if len(ld_desc) >= 40 and ld_desc.lower() != clean_prod_name and not is_pure_specs_text(ld_desc):
                 details["description"] = ld_desc
 
-        # Диагностический дамп при TEST_LIMIT > 0, если описание или характеристики не нашлись
         if debug_index and (not details["description"] or len(details["params"]) < 2):
             dbg_file = f"debug_product_{debug_index}.html"
             dbg_soup = BeautifulSoup(str(product_root), 'html.parser')
@@ -678,199 +674,18 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
 
     return details
 
-session = requests.Session()
-session.headers.update(HEADERS)
+def save_xml_feed(categories_map, offers_xml, filename="feed.xml"):
+    categories_xml = ""
+    if categories_map:
+        cat_lines = ["\n        <categories>"]
+        for (c_name, p_id), c_id in categories_map.items():
+            p_attr = f' parentId="{p_id}"' if p_id else ""
+            cat_lines.append(f'            <category id="{c_id}"{p_attr}>{html.escape(c_name)}</category>')
+        cat_lines.append("        </categories>")
+        categories_xml = "\n".join(cat_lines)
 
-offers_xml = ""
-seen_ids = set()
-categories_map = {}
-total_collected = 0
-total_skipped = 0
-current_url = BASE_URL
-
-mode_label = f"ТЕСТОВЫЙ РЕЖИМ (лимит: {TEST_LIMIT} шт.)" if TEST_LIMIT else f"ПОЛНЫЙ ПАРСИНГ (макс. страниц: {MAX_PAGES})"
-print(f"🚀 Старт 100grn.com.ua — {mode_label}...")
-
-for page in range(1, MAX_PAGES + 1):
-    if not current_url or (TEST_LIMIT and total_collected >= TEST_LIMIT):
-        break
-
-    try:
-        print(f"\n⏳ Страница {page}: {current_url}")
-        res = fetch_page(session, current_url)
-
-        if res.status_code != 200:
-            print(f"   ❌ Страница недоступна (код {res.status_code}). Останавливаем обход.")
-            break
-
-        soup = BeautifulSoup(res.text, 'html.parser')
-        items = find_cards(soup)
-
-        print(f"   📡 Статус: {res.status_code} | Карточек на странице: {len(items)}")
-        if not items:
-            print("   🏁 Товары закончились.")
-            break
-
-        page_added = 0
-        for idx, item in enumerate(items):
-            if TEST_LIMIT and total_collected >= TEST_LIMIT:
-                break
-
-            # 1. Превью-фото из каталога (резервное)
-            img_src = ""
-            img_alt = ""
-            for img in item.select('img'):
-                src = (
-                    img.get('data-src') or
-                    img.get('data-lazy-src') or
-                    img.get('src') or ""
-                ).strip()
-                norm = normalize_img_url(src)
-                if not norm:
-                    continue
-                img_src = norm
-                img_alt = (img.get('alt') or img.get('title') or "").strip()
-                if '/Media/' in src or '/content/images/' in src:
-                    break
-
-            # 2. Название и ссылка
-            name = ""
-            link = ""
-            for a in item.select('a[href]'):
-                href = a.get('href', '').strip()
-                if not href or href == '#' or href.startswith('javascript:'):
-                    continue
-                if any(x in href.lower() for x in ('wishlist', 'favorite', 'compare', 'cart', 'login')):
-                    continue
-
-                cand_title = (a.get('title') or "").strip()
-                cand_text = a.get_text(" ", strip=True)
-                cand_name = cand_title if (cand_title and not is_service_text(cand_title)) else cand_text
-
-                if not is_service_text(cand_name):
-                    name = cand_name
-                    full_link = "https://100grn.com.ua" + href if href.startswith('/') else href
-                    link = encode_url(full_link)
-                    break
-                elif not link and href.startswith('/'):
-                    link = encode_url("https://100grn.com.ua" + href)
-
-            if not name and img_alt and not is_service_text(img_alt):
-                name = img_alt
-
-            # Фильтр: отсекаем одежду и обувь до захода на страницу товара
-            if is_excluded_item(name, link):
-                total_skipped += 1
-                continue
-
-            # 3. Стабильный ID товара
-            prod_id = (item.get('data-product-id') or item.get('data-id') or "").strip()
-            if not prod_id:
-                id_holder = item.select_one('[data-product-id], [data-id]')
-                if id_holder:
-                    prod_id = (id_holder.get('data-product-id') or id_holder.get('data-id') or "").strip()
-            if not prod_id and link:
-                prod_id = hashlib.md5(link.encode('utf-8')).hexdigest()[:10]
-
-            # 4. Цена
-            price_elem = item.select_one('.catalogCard-price, .catalog-grid__price, [class*="price"], [class*="cost"]')
-            price_text = price_elem.get_text(" ", strip=True) if price_elem else item.get_text(" ", strip=True)
-            price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)\s*₴', price_text)
-            if not price_match and price_elem:
-                price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
-            price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
-
-            if not prod_id or prod_id in seen_ids:
-                continue
-
-            if price != "0" and name:
-                # 5. Заходим на страницу товара
-                dbg_idx = (total_collected + 1) if TEST_LIMIT else 0
-                details = parse_product_details(
-                    session, link, product_name=name, fallback_img=img_src, debug_index=dbg_idx
-                )
-                time.sleep(0.3)
-
-                description = details["description"]
-                params = details["params"]
-                vendor_code = details["vendor_code"]
-                brand = details["brand"]
-                images = details["images"]
-                available_str = "true" if details["available"] else "false"
-
-                # Регистрация категории из хлебных крошек
-                cat_xml = ""
-                if details["category_path"]:
-                    parent_cat_id = None
-                    for c_name in details["category_path"]:
-                        c_key = (c_name, parent_cat_id)
-                        if c_key not in categories_map:
-                            categories_map[c_key] = len(categories_map) + 1
-                        parent_cat_id = categories_map[c_key]
-                    if parent_cat_id:
-                        cat_xml = f"\n            <categoryId>{parent_cat_id}</categoryId>"
-
-                if TEST_LIMIT or (idx == 0 and page in (1, 2)):
-                    print(
-                        f"   🔎 Товар #{total_collected + 1}: id='{prod_id}' | арт='{vendor_code}' | "
-                        f"фото={len(images)} шт. | опис={len(description)} симв. | хар-к={len(params)} | avail={available_str}"
-                    )
-
-                pictures_xml = "".join(f"\n            <picture>{html.escape(u)}</picture>" for u in images)
-                vendor_xml = f"\n            <vendor>{html.escape(brand)}</vendor>" if brand else ""
-                code_xml = f"\n            <vendorCode>{html.escape(vendor_code)}</vendorCode>" if vendor_code else ""
-                desc_xml = f"\n            <description>{html.escape(description)}</description>" if description else ""
-                params_xml = ""
-                for p_name, p_val in params:
-                    params_xml += f'\n            <param name="{html.escape(p_name)}">{html.escape(p_val)}</param>'
-
-                seen_ids.add(prod_id)
-                offers_xml += f"""
-        <offer id="{html.escape(prod_id)}" available="{available_str}">
-            <url>{html.escape(link)}</url>
-            <price>{price}</price>
-            <currencyId>UAH</currencyId>{cat_xml}{pictures_xml}
-            <name>{html.escape(name)}</name>{vendor_xml}{code_xml}{desc_xml}{params_xml}
-        </offer>"""
-                total_collected += 1
-                page_added += 1
-
-        print(f"   📦 Добавлено уникальных со стр. {page}: {page_added} (Всего: {total_collected} | Отсеяно: {total_skipped})")
-
-        if TEST_LIMIT and total_collected >= TEST_LIMIT:
-            print(f"   🛑 Достигнут тестовый лимит ({TEST_LIMIT} шт.). Останавливаем обход.")
-            break
-
-        if page < MAX_PAGES:
-            next_page_num = page + 1
-            next_link = (
-                soup.find('a', href=re.compile(rf'(?:page[=-]{next_page_num})(?:[/?&;#]|$)', re.I)) or
-                soup.select_one('link[rel="next"], a[rel="next"]')
-            )
-            if next_link and next_link.get('href'):
-                next_href = next_link['href'].strip()
-                current_url = "https://100grn.com.ua" + next_href if next_href.startswith('/') else next_href
-            else:
-                current_url = f"https://100grn.com.ua/shop/page-{next_page_num}/"
-
-            session.headers.update({'Referer': res.url})
-            time.sleep(1.5)
-
-    except Exception as e:
-        print(f"   ❌ Ошибка на странице {page}: {e}")
-        break
-
-categories_xml = ""
-if categories_map:
-    cat_lines = ["\n        <categories>"]
-    for (c_name, p_id), c_id in categories_map.items():
-        p_attr = f' parentId="{p_id}"' if p_id else ""
-        cat_lines.append(f'            <category id="{c_id}"{p_attr}>{html.escape(c_name)}</category>')
-    cat_lines.append("        </categories>")
-    categories_xml = "\n".join(cat_lines)
-
-current_time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
-final_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+    current_time = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    final_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <yml_catalog date="{current_time}">
     <shop>
         <name>100GRN</name>
@@ -884,9 +699,199 @@ final_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
     </shop>
 </yml_catalog>
 """
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write(final_xml)
 
-with open("feed.xml", "w", encoding="utf-8") as f:
-    f.write(final_xml)
+session = requests.Session()
+session.headers.update(HEADERS)
+
+offers_xml = ""
+seen_ids = set()
+categories_map = {}
+total_collected = 0
+total_skipped = 0
+last_saved_collected = 0
+current_url = BASE_URL
+
+mode_label = f"ТЕСТОВЫЙ РЕЖИМ (лимит: {TEST_LIMIT} шт.)" if TEST_LIMIT else f"ПОЛНЫЙ ПАРСИНГ (макс. страниц: {MAX_PAGES})"
+print(f"🚀 Старт 100grn.com.ua — {mode_label}...")
+
+try:
+    for page in range(1, MAX_PAGES + 1):
+        if not current_url or (TEST_LIMIT and total_collected >= TEST_LIMIT):
+            break
+
+        try:
+            print(f"\n⏳ Страница {page}: {current_url}")
+            res = fetch_page(session, current_url)
+
+            if res.status_code != 200:
+                print(f"   ❌ Страница недоступна (код {res.status_code}). Останавливаем обход.")
+                break
+
+            soup = BeautifulSoup(res.text, 'html.parser')
+            items = find_cards(soup)
+
+            print(f"   📡 Статус: {res.status_code} | Карточек на странице: {len(items)}")
+            if not items:
+                print("   🏁 Товары закончились.")
+                break
+
+            page_added = 0
+            for idx, item in enumerate(items):
+                if TEST_LIMIT and total_collected >= TEST_LIMIT:
+                    break
+
+                # 1. Превью-фото из каталога (резервное)
+                img_src = ""
+                img_alt = ""
+                for img in item.select('img'):
+                    src = (
+                        img.get('data-src') or
+                        img.get('data-lazy-src') or
+                        img.get('src') or ""
+                    ).strip()
+                    norm = normalize_img_url(src)
+                    if not norm:
+                        continue
+                    img_src = norm
+                    img_alt = (img.get('alt') or img.get('title') or "").strip()
+                    if '/Media/' in src or '/content/images/' in src:
+                        break
+
+                # 2. Название и ссылка
+                name = ""
+                link = ""
+                for a in item.select('a[href]'):
+                    href = a.get('href', '').strip()
+                    if not href or href == '#' or href.startswith('javascript:'):
+                        continue
+                    if any(x in href.lower() for x in ('wishlist', 'favorite', 'compare', 'cart', 'login')):
+                        continue
+
+                    cand_title = (a.get('title') or "").strip()
+                    cand_text = a.get_text(" ", strip=True)
+                    cand_name = cand_title if (cand_title and not is_service_text(cand_title)) else cand_text
+
+                    if not is_service_text(cand_name):
+                        name = cand_name
+                        full_link = "https://100grn.com.ua" + href if href.startswith('/') else href
+                        link = encode_url(full_link)
+                        break
+                    elif not link and href.startswith('/'):
+                        link = encode_url("https://100grn.com.ua" + href)
+
+                if not name and img_alt and not is_service_text(img_alt):
+                    name = img_alt
+
+                # Фильтр: отсекаем одежду и обувь до захода на страницу товара
+                if is_excluded_item(name, link):
+                    total_skipped += 1
+                    continue
+
+                # 3. Стабильный ID товара
+                prod_id = (item.get('data-product-id') or item.get('data-id') or "").strip()
+                if not prod_id:
+                    id_holder = item.select_one('[data-product-id], [data-id]')
+                    if id_holder:
+                        prod_id = (id_holder.get('data-product-id') or id_holder.get('data-id') or "").strip()
+                if not prod_id and link:
+                    prod_id = hashlib.md5(link.encode('utf-8')).hexdigest()[:10]
+
+                # 4. Цена
+                price_elem = item.select_one('.catalogCard-price, .catalog-grid__price, [class*="price"], [class*="cost"]')
+                price_text = price_elem.get_text(" ", strip=True) if price_elem else item.get_text(" ", strip=True)
+                price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)\s*₴', price_text)
+                if not price_match and price_elem:
+                    price_match = re.search(r'(\d[\d\s]*(?:[.,]\d+)?)', price_text)
+                price = re.sub(r'\s+', '', price_match.group(1)).replace(',', '.') if price_match else "0"
+
+                if not prod_id or prod_id in seen_ids:
+                    continue
+
+                if price != "0" and name:
+                    # 5. Заходим на страницу товара
+                    dbg_idx = (total_collected + 1) if TEST_LIMIT else 0
+                    details = parse_product_details(
+                        session, link, product_name=name, fallback_img=img_src, debug_index=dbg_idx
+                    )
+                    time.sleep(0.3)
+
+                    description = details["description"]
+                    params = details["params"]
+                    vendor_code = details["vendor_code"]
+                    brand = details["brand"]
+                    images = details["images"]
+                    available_str = "true" if details["available"] else "false"
+
+                    # Регистрация категории из хлебных крошек
+                    cat_xml = ""
+                    if details["category_path"]:
+                        parent_cat_id = None
+                        for c_name in details["category_path"]:
+                            c_key = (c_name, parent_cat_id)
+                            if c_key not in categories_map:
+                                categories_map[c_key] = len(categories_map) + 1
+                            parent_cat_id = categories_map[c_key]
+                        if parent_cat_id:
+                            cat_xml = f"\n            <categoryId>{parent_cat_id}</categoryId>"
+
+                    if TEST_LIMIT or (idx == 0 and page in (1, 2)):
+                        print(
+                            f"   🔎 Товар #{total_collected + 1}: id='{prod_id}' | арт='{vendor_code}' | "
+                            f"фото={len(images)} шт. | опис={len(description)} симв. | хар-к={len(params)} | avail={available_str}"
+                        )
+
+                    pictures_xml = "".join(f"\n            <picture>{html.escape(u)}</picture>" for u in images)
+                    vendor_xml = f"\n            <vendor>{html.escape(brand)}</vendor>" if brand else ""
+                    code_xml = f"\n            <vendorCode>{html.escape(vendor_code)}</vendorCode>" if vendor_code else ""
+                    desc_xml = f"\n            <description>{html.escape(description)}</description>" if description else ""
+                    params_xml = ""
+                    for p_name, p_val in params:
+                        params_xml += f'\n            <param name="{html.escape(p_name)}">{html.escape(p_val)}</param>'
+
+                    seen_ids.add(prod_id)
+                    offers_xml += f"""
+        <offer id="{html.escape(prod_id)}" available="{available_str}">
+            <url>{html.escape(link)}</url>
+            <price>{price}</price>
+            <currencyId>UAH</currencyId>{cat_xml}{pictures_xml}
+            <name>{html.escape(name)}</name>{vendor_xml}{code_xml}{desc_xml}{params_xml}
+        </offer>"""
+                    total_collected += 1
+                    page_added += 1
+
+            print(f"   📦 Добавлено уникальных со стр. {page}: {page_added} (Всего: {total_collected} | Отсеяно: {total_skipped})")
+
+            if (not TEST_LIMIT and SAVE_EVERY_PAGES and page % SAVE_EVERY_PAGES == 0 and total_collected > last_saved_collected):
+                save_xml_feed(categories_map, offers_xml, "feed.xml")
+                last_saved_collected = total_collected
+                print(f"   💾 Промежуточное сохранение feed.xml ({total_collected} товаров)")
+
+            if TEST_LIMIT and total_collected >= TEST_LIMIT:
+                print(f"   🛑 Достигнут тестовый лимит ({TEST_LIMIT} шт.). Останавливаем обход.")
+                break
+
+            if page < MAX_PAGES:
+                next_page_num = page + 1
+                next_link = (
+                    soup.find('a', href=re.compile(rf'(?:page[=-]{next_page_num})(?:[/?&;#]|$)', re.I)) or
+                    soup.select_one('link[rel="next"], a[rel="next"]')
+                )
+                if next_link and next_link.get('href'):
+                    next_href = next_link['href'].strip()
+                    current_url = "https://100grn.com.ua" + next_href if next_href.startswith('/') else next_href
+                else:
+                    current_url = f"https://100grn.com.ua/shop/page-{next_page_num}/"
+
+                session.headers.update({'Referer': res.url})
+                time.sleep(1.5)
+
+        except Exception as e:
+            print(f"   ❌ Ошибка на странице {page}: {e}")
+            break
+finally:
+    save_xml_feed(categories_map, offers_xml, "feed.xml")
 
 print(f"\n🎉 Парсинг завершен! Собрано товаров: {total_collected} | Отсеяно (одежда/обувь): {total_skipped}")
 
