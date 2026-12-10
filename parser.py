@@ -10,6 +10,7 @@ import struct
 
 BASE_URL = "https://100grn.com.ua/shop/"
 MAX_PAGES = 300  # Полный обход каталога (остановится сам на последней странице)
+TEST_LIMIT = 2   # Тестовый лимит товаров (поставь 0, когда проверишь и запустишь полный парсинг)
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
@@ -196,79 +197,173 @@ def find_cards(soup):
 
     return best_siblings
 
+def extract_specs_from_container(container):
+    params = []
+    seen = set()
+    if not container:
+        return params
+
+    # Вариант 1: Таблица <tr>
+    for row in container.select('tr'):
+        cells = row.find_all(['th', 'td'], recursive=False)
+        if len(cells) >= 2:
+            k = cells[0].get_text(" ", strip=True).rstrip(':').strip()
+            v = cells[1].get_text(" ", strip=True).strip()
+            if k and v and len(k) < 100 and (k, v) not in seen:
+                seen.add((k, v))
+                params.append((k, v))
+    if params:
+        return params
+
+    # Вариант 2: Список определений <dt>/<dd>
+    dts = container.find_all('dt')
+    dds = container.find_all('dd')
+    if dts and len(dts) == len(dds):
+        for dt, dd in zip(dts, dds):
+            k = dt.get_text(" ", strip=True).rstrip(':').strip()
+            v = dd.get_text(" ", strip=True).strip()
+            if k and v and len(k) < 100 and (k, v) not in seen:
+                seen.add((k, v))
+                params.append((k, v))
+        if params:
+            return params
+
+    # Вариант 3: Блочные строки (<div> / <li>), внутри которых 2 дочерних элемента (ключ и значение)
+    direct_children = [c for c in container.find_all(recursive=False) if c.get_text(strip=True)]
+    for row in direct_children:
+        cols = [c for c in row.find_all(recursive=False) if c.get_text(strip=True)]
+        if len(cols) == 2:
+            k = cols[0].get_text(" ", strip=True).rstrip(':').strip()
+            v = cols[1].get_text(" ", strip=True).strip()
+            if k and v and len(k) < 100 and len(v) < 250 and (k, v) not in seen:
+                seen.add((k, v))
+                params.append((k, v))
+    if params:
+        return params
+
+    # Вариант 4: Плоская CSS-сетка (парные <div>Ключ</div><div>Значение</div> подряд)
+    if 2 <= len(direct_children) <= 60 and len(direct_children) % 2 == 0:
+        pair_params = []
+        valid_pairs = True
+        for i in range(0, len(direct_children), 2):
+            k = direct_children[i].get_text(" ", strip=True).rstrip(':').strip()
+            v = direct_children[i + 1].get_text(" ", strip=True).strip()
+            if not k or not v or len(k) > 80 or len(v) > 200:
+                valid_pairs = False
+                break
+            pair_params.append((k, v))
+        if valid_pairs and pair_params:
+            return pair_params
+
+    return params
+
+def format_clean_description(elem):
+    if not elem:
+        return ""
+    clone = BeautifulSoup(str(elem), 'html.parser')
+    for garbage in clone.select('script, style, button, form, svg, iframe'):
+        garbage.decompose()
+    for br in clone.find_all('br'):
+        br.replace_with('\n')
+    for li in clone.find_all('li'):
+        li_text = li.get_text(" ", strip=True)
+        if li_text:
+            li.replace_with(f"\n- {li_text}")
+    for block in clone.find_all(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']):
+        block.append('\n')
+
+    lines = [re.sub(r'[ \t]+', ' ', line).strip() for line in clone.get_text().splitlines()]
+    lines = [line for line in lines if line]
+    if lines and lines[0].lower().rstrip(':') in ('опис', 'описание', 'опис товару', 'описание товара'):
+        lines = lines[1:]
+    return "\n".join(lines).strip()
+
 def parse_product_details(session, url):
     description = ""
     params = []
+    vendor_code = ""
     if not url:
-        return description, params
+        return description, params, vendor_code
 
     try:
         res = fetch_page(session, url)
         if res.status_code != 200:
-            return description, params
+            return description, params, vendor_code
 
         soup = BeautifulSoup(res.text, 'html.parser')
 
-        # 1. Характеристики товара (таблицы и списки Хорошопа)
-        seen_params = set()
-        spec_containers = soup.select(
-            '.product-features, .product-characteristics, .product-params, '
-            '[class*="feature"], [class*="characteristic"], [class*="param"], '
-            '#characteristics, [data-tab="characteristics"]'
-        )
-        for container in spec_containers:
-            for row in container.select('tr'):
-                cells = row.find_all(['th', 'td'], recursive=False)
-                if len(cells) >= 2:
-                    k = cells[0].get_text(" ", strip=True).rstrip(':').strip()
-                    v = cells[1].get_text(" ", strip=True).strip()
-                    if k and v and len(k) < 100 and (k, v) not in seen_params:
-                        seen_params.add((k, v))
-                        params.append((k, v))
+        # 0. Артикул товара
+        art_node = soup.find(string=re.compile(r'Артикул\s*:', re.I))
+        if art_node:
+            parent_txt = art_node.parent.get_text(" ", strip=True)
+            art_m = re.search(r'Артикул\s*:\s*([^\s|,;]+)', parent_txt, re.I)
+            if art_m:
+                vendor_code = art_m.group(1).strip()
 
-            if not params:
-                for dt, dd in zip(container.find_all('dt'), container.find_all('dd')):
-                    k = dt.get_text(" ", strip=True).rstrip(':').strip()
-                    v = dd.get_text(" ", strip=True).strip()
-                    if k and v and len(k) < 100 and (k, v) not in seen_params:
-                        seen_params.add((k, v))
-                        params.append((k, v))
+        # 1. Ищем заголовок "Характеристики" на странице и извлекаем соседний блок со списком
+        spec_box = None
+        for text_node in soup.find_all(string=re.compile(r'^\s*характеристики\s*:?\s*$', re.I)):
+            heading_el = text_node.parent
+            if not heading_el or heading_el.name in ('script', 'style', 'title'):
+                continue
+            if heading_el.name in ('span', 'strong', 'b', 'em') and not heading_el.find_next_sibling():
+                heading_el = heading_el.parent
 
-        # Резервный поиск по таблицам характеристик на странице товара
-        if not params:
-            for table in soup.select('table'):
-                for row in table.select('tr'):
-                    cells = row.find_all(['th', 'td'], recursive=False)
-                    if len(cells) == 2:
-                        k = cells[0].get_text(" ", strip=True).rstrip(':').strip()
-                        v = cells[1].get_text(" ", strip=True).strip()
-                        if k and v and len(k) < 80 and (k, v) not in seen_params:
-                            seen_params.add((k, v))
-                            params.append((k, v))
+            candidates = []
+            if heading_el:
+                sib = heading_el.find_next_sibling()
+                if sib:
+                    candidates.append(sib)
+                if heading_el.parent:
+                    p_sib = heading_el.parent.find_next_sibling()
+                    if p_sib:
+                        candidates.append(p_sib)
 
-        # 2. Описание товара
-        desc_elem = soup.select_one(
+            for cand in candidates:
+                extracted = extract_specs_from_container(cand)
+                if extracted:
+                    params = extracted
+                    spec_box = cand
+                    break
+            if params:
+                break
+
+        # 2. Описание товара: сначала структурно (блок сразу после блока характеристик), затем по классам
+        desc_candidates = []
+        if spec_box:
+            if spec_box.find_next_sibling():
+                desc_candidates.append(spec_box.find_next_sibling())
+            if spec_box.parent and spec_box.parent.find_next_sibling():
+                desc_candidates.append(spec_box.parent.find_next_sibling())
+
+        desc_candidates.extend(soup.select(
             '[itemprop="description"], .product-description, .product__description, '
             '.product-about__description, .product-info__description, '
-            '.j-product-description, #description, [data-tab="description"]'
-        )
-        if desc_elem:
-            for garbage in desc_elem.select('table, script, style, .product-features, .product-characteristics'):
-                garbage.decompose()
-            lines = [line.strip() for line in desc_elem.get_text("\n").splitlines() if line.strip()]
-            if lines and lines[0].lower() in ('опис', 'описание', 'опис товару', 'описание товара'):
-                lines = lines[1:]
-            description = "\n".join(lines).strip()
+            '.user-content, .ck-content, .editor-content, .text-editor, '
+            '.product-text, .product__text, [class*="product-desc"], [class*="product__desc"], '
+            '#description, [data-tab="description"]'
+        ))
 
-        if not description:
-            meta_desc = soup.find('meta', attrs={'name': re.compile(r'^description$', re.I)})
-            if meta_desc and meta_desc.get('content'):
-                description = meta_desc['content'].strip()
+        for cand in desc_candidates:
+            if not cand or cand == spec_box:
+                continue
+            cand_text = cand.get_text(" ", strip=True)
+            if len(cand_text) < 40:
+                continue
+            if any(stop in cand_text for stop in ('Залиште свій відгук', 'КУПИТИ', 'Купить')):
+                continue
+            if params and cand_text.startswith(params[0][0]):
+                continue
+
+            formatted = format_clean_description(cand)
+            if len(formatted) >= 40:
+                description = formatted
+                break
 
     except Exception as e:
         print(f"      ⚠️ Не удалось спарсить детали {url}: {e}")
 
-    return description, params
+    return description, params, vendor_code
 
 session = requests.Session()
 session.headers.update(HEADERS)
@@ -279,10 +374,11 @@ total_collected = 0
 total_skipped = 0
 current_url = BASE_URL
 
-print(f"🚀 Старт полного парсинга 100grn.com.ua (макс. страниц: {MAX_PAGES})...")
+mode_label = f"ТЕСТОВЫЙ РЕЖИМ (лимит: {TEST_LIMIT} шт.)" if TEST_LIMIT else f"ПОЛНЫЙ ПАРСИНГ (макс. страниц: {MAX_PAGES})"
+print(f"🚀 Старт 100grn.com.ua — {mode_label}...")
 
 for page in range(1, MAX_PAGES + 1):
-    if not current_url:
+    if not current_url or (TEST_LIMIT and total_collected >= TEST_LIMIT):
         break
 
     try:
@@ -303,6 +399,9 @@ for page in range(1, MAX_PAGES + 1):
 
         page_added = 0
         for idx, item in enumerate(items):
+            if TEST_LIMIT and total_collected >= TEST_LIMIT:
+                break
+
             # 1. Фото
             img_src = ""
             img_alt = ""
@@ -372,13 +471,14 @@ for page in range(1, MAX_PAGES + 1):
                 continue
 
             if price != "0" and name:
-                # 5. Заходим на страницу товара за описанием и характеристиками
-                description, params = parse_product_details(session, link)
+                # 5. Заходим на страницу товара за описанием, характеристиками и артикулом
+                description, params, vendor_code = parse_product_details(session, link)
                 time.sleep(0.3)
 
-                if idx == 0 and page in (1, 2):
-                    print(f"   🔎 Пример стр. {page}: id='{prod_id}' | name='{name}' | price='{price}' | опис={len(description)} симв. | хар-к={len(params)}")
+                if TEST_LIMIT or (idx == 0 and page in (1, 2)):
+                    print(f"   🔎 Товар #{total_collected + 1}: id='{prod_id}' | арт='{vendor_code}' | опис={len(description)} симв. | хар-к={len(params)}")
 
+                vendor_xml = f"\n            <vendorCode>{html.escape(vendor_code)}</vendorCode>" if vendor_code else ""
                 desc_xml = f"\n            <description>{html.escape(description)}</description>" if description else ""
                 params_xml = ""
                 for p_name, p_val in params:
@@ -390,12 +490,16 @@ for page in range(1, MAX_PAGES + 1):
             <url>{html.escape(link)}</url>
             <price>{price}</price>
             <picture>{html.escape(img_src)}</picture>
-            <name>{html.escape(name)}</name>{desc_xml}{params_xml}
+            <name>{html.escape(name)}</name>{vendor_xml}{desc_xml}{params_xml}
         </offer>"""
                 total_collected += 1
                 page_added += 1
 
         print(f"   📦 Добавлено уникальных со стр. {page}: {page_added} (Всего: {total_collected} | Отсеяно: {total_skipped})")
+
+        if TEST_LIMIT and total_collected >= TEST_LIMIT:
+            print(f"   🛑 Достигнут тестовый лимит ({TEST_LIMIT} шт.). Останавливаем обход.")
+            break
 
         if page < MAX_PAGES:
             next_page_num = page + 1
@@ -436,3 +540,7 @@ with open("feed.xml", "w", encoding="utf-8") as f:
     f.write(final_xml)
 
 print(f"\n🎉 Парсинг завершен! Собрано товаров: {total_collected} | Отсеяно (одежда/обувь): {total_skipped}")
+
+if TEST_LIMIT:
+    print("\n--- РЕЗУЛЬТАТ ТЕСТОВОГО XML ---")
+    print(offers_xml)
