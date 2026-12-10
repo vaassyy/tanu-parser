@@ -219,14 +219,14 @@ def extract_specs_from_container(container):
         return params
 
     def add_pair(k, v):
-        k = re.sub(r'\s+', ' ', k).rstrip(':').strip()
-        v = re.sub(r'\s+', ' ', v).strip()
+        k = re.sub(r'\s+', ' ', k).strip(' :;—–-•')
+        v = re.sub(r'\s+', ' ', v).strip(' ;')
         if not k or not v:
             return
-        if k.lower() in ('артикул', 'код товару', 'код'):
+        if k.lower() in ('артикул', 'код товару', 'код', 'ціна', 'цена', 'наявність', 'наличие'):
             return
-        if len(k) < 100 and len(v) < 250 and (k, v) not in seen:
-            seen.add((k, v))
+        if len(k) < 100 and len(v) < 250 and k.lower() not in seen:
+            seen.add(k.lower())
             params.append((k, v))
 
     # Вариант 1: Таблица <tr>
@@ -246,7 +246,7 @@ def extract_specs_from_container(container):
         if params:
             return params
 
-    # Вариант 3: Блочные строки (<div> / <li>), внутри которых 2 или 3 дочерних элемента (с разделителем посередине)
+    # Вариант 3: Блочные строки (<div> / <li>), внутри которых 2 или 3 дочерних элемента
     direct_children = [c for c in container.find_all(recursive=False) if c.get_text(strip=True)]
     for row in direct_children:
         cols = [c for c in row.find_all(recursive=False)]
@@ -275,14 +275,24 @@ def extract_specs_from_container(container):
             if params:
                 return params
 
-    # Вариант 5: Текстовые строки формата "Ключ: Значение" внутри <li> или <p>
-    for el in container.find_all(['li', 'p']):
-        if el.find('a'):
+    # Вариант 5: Текстовые строки формата "Ключ: Значение" или "Ключ — Значение" внутри <li> / <p> / <div>
+    for el in container.find_all(['li', 'p', 'div']):
+        if el.find(['ul', 'ol', 'table', 'p', 'div']):
+            continue
+        # Пропускаем элементы, которые целиком являются ссылкой-кнопкой
+        direct_a = el.find('a', recursive=False)
+        if direct_a and direct_a.get_text(strip=True) == el.get_text(strip=True):
             continue
         txt = el.get_text(" ", strip=True)
-        if ':' in txt and len(txt) < 220:
+        if len(txt) > 220:
+            continue
+        if ':' in txt:
             k, v = txt.split(':', 1)
-            if 2 <= len(k.strip()) <= 60 and 1 <= len(v.strip()) <= 160:
+            if 2 <= len(k.strip()) <= 65 and 1 <= len(v.strip()) <= 160:
+                add_pair(k, v)
+        elif re.search(r'\s[—–-]\s', txt):
+            k, v = re.split(r'\s[—–-]\s', txt, maxsplit=1)
+            if 2 <= len(k.strip()) <= 65 and 1 <= len(v.strip()) <= 160:
                 add_pair(k, v)
     if len(params) >= 2:
         return params
@@ -312,13 +322,36 @@ def format_clean_description(elem):
     return "\n".join(lines).strip()
 
 def get_product_root(soup):
-    # Берём весь основной контент страницы (<main> или <body> без шапки и футера),
-    # чтобы не отрезать нижние вкладки с описанием и характеристиками
     main_el = soup.find('main')
     if main_el:
         return main_el
     body_el = soup.find('body')
     return body_el if body_el else soup
+
+def is_safe_desc_container(el):
+    if not el or el.name in ('body', 'html', 'main', 'section'):
+        return False
+    if el.find('h1'):
+        return False
+    txt = el.get_text(" ", strip=True)
+    if len(txt) < 40 or len(txt) > 15000:
+        return False
+    if '₴' in txt:
+        return False
+    if re.search(r'(?:купити|купить|в\s*кошик|в\s*корзину|швидке\s*замовлення)', txt, re.I):
+        return False
+    return True
+
+def climb_to_desc_wrapper(node):
+    curr = node if getattr(node, 'name', None) else node.parent
+    best = None
+    for _ in range(5):
+        if not curr or curr.name in ('body', 'html', 'main'):
+            break
+        if is_safe_desc_container(curr):
+            best = curr
+        curr = curr.parent
+    return best
 
 def parse_product_details(session, url, product_name="", fallback_img="", debug_index=0):
     details = {
@@ -419,7 +452,7 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
                 if art_m:
                     details["vendor_code"] = art_m.group(1).strip()
 
-        # 3. Наличие в HTML (если нет кнопки купить)
+        # 3. Наличие в HTML
         has_buy_btn = product_root.find(string=re.compile(r'^\s*(?:купити|купить|в\s*кошик|в\s*корзину)\s*$', re.I)) is not None
         root_lower = product_root.get_text(" ", strip=True).lower()
         if not has_buy_btn and any(phrase in root_lower for phrase in ('немає в наявності', 'нет в наличии', 'товар закінчився', 'очікується надходження')):
@@ -469,9 +502,22 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             images.append(fallback_img)
         details["images"] = images
 
-        # 5. Характеристики
-        spec_box = None
-        for text_node in product_root.find_all(string=re.compile(r'^\s*(?:основні\s+|додаткові\s+)?характеристики(?:\s+товару)?\s*:?\s*$', re.I)):
+        # 5. Характеристики (собираем из всех блоков/таблиц характеристик на странице)
+        merged_params = []
+        seen_param_keys = set()
+        spec_boxes = []
+
+        def merge_specs(pairs, box=None):
+            if not pairs:
+                return
+            if box is not None:
+                spec_boxes.append(box)
+            for k, v in pairs:
+                if k.lower() not in seen_param_keys:
+                    seen_param_keys.add(k.lower())
+                    merged_params.append((k, v))
+
+        for text_node in product_root.find_all(string=re.compile(r'^\s*(?:основні\s+|додаткові\s+|технічні\s+)?характеристики(?:\s+товару)?\s*:?\s*$', re.I)):
             heading_el = text_node.parent
             if not heading_el or heading_el.name in ('script', 'style', 'title'):
                 continue
@@ -503,25 +549,36 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             for cand in candidates:
                 extracted = extract_specs_from_container(cand)
                 if extracted:
-                    details["params"] = extracted
-                    spec_box = cand
-                    break
-            if details["params"]:
-                break
+                    merge_specs(extracted, cand)
 
-        if not details["params"]:
-            for cand in product_root.select(
-                '[class*="feature"], [class*="spec"], [class*="char"], '
-                '[class*="param"], [class*="attr"], [class*="prop"], table'
-            ):
-                extracted = extract_specs_from_container(cand)
-                if len(extracted) >= 2:
-                    details["params"] = extracted
-                    spec_box = cand
-                    break
+        for cand in product_root.select(
+            '[class*="feature"], [class*="spec"], [class*="char"], '
+            '[class*="param"], [class*="attr"], [class*="prop"], table'
+        ):
+            extracted = extract_specs_from_container(cand)
+            if len(extracted) >= 2:
+                merge_specs(extracted, cand)
 
-        # 6. Описание товара
+        details["params"] = merged_params
+
+        # 6. Описание товара (включая "Переваги", "Комплектація" и вводный текст)
         desc_candidates = []
+
+        # Приоритет 1: контейнеры, содержащие маркеры "Переваги" / "Комплектація" / "Особливості"
+        for marker_node in product_root.find_all(string=re.compile(r'(?:переваги|преимущества|комплектація|комплектация|особливості|особенности)\s*:?', re.I)):
+            if marker_node.parent and marker_node.parent.name in ('script', 'style', 'title'):
+                continue
+            wrapper = climb_to_desc_wrapper(marker_node)
+            if wrapper and wrapper not in desc_candidates:
+                desc_candidates.append(wrapper)
+
+        # Приоритет 2: родительский контейнер найденного блока характеристик (когда характеристики вшиты в текст описания)
+        for sb in spec_boxes:
+            wrapper = climb_to_desc_wrapper(sb)
+            if wrapper and wrapper not in desc_candidates:
+                desc_candidates.append(wrapper)
+
+        # Приоритет 3: вкладки и заголовки "Опис" / "Опис товару"
         for text_node in product_root.find_all(string=re.compile(r'^\s*опис(?:\s+товару)?\s*:?\s*$', re.I)):
             h_el = text_node.parent
             if not h_el or h_el.name in ('script', 'style', 'title'):
@@ -546,12 +603,7 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
             if h_el and h_el.parent and h_el.parent.find_next_sibling():
                 desc_candidates.append(h_el.parent.find_next_sibling())
 
-        if spec_box:
-            if spec_box.find_next_sibling():
-                desc_candidates.append(spec_box.find_next_sibling())
-            if spec_box.parent and spec_box.parent.find_next_sibling():
-                desc_candidates.append(spec_box.parent.find_next_sibling())
-
+        # Приоритет 4: стандартные классы описания
         desc_candidates.extend(product_root.select(
             '[itemprop="description"], .product-description, .product__description, '
             '.product-about__description, .product-info__description, '
@@ -561,14 +613,15 @@ def parse_product_details(session, url, product_name="", fallback_img="", debug_
         ))
 
         for cand in desc_candidates:
-            if not cand or cand == spec_box:
+            if not cand:
                 continue
             cand_text = cand.get_text(" ", strip=True)
             if len(cand_text) < 40:
                 continue
             if cand_text.lower() == clean_prod_name:
                 continue
-            if details["params"] and cand_text.startswith(details["params"][0][0]):
+            # Пропускаем чистую таблицу характеристик без вводного текста или блока переваг
+            if cand in spec_boxes and not re.search(r'(?:переваги|преимущества|комплектація|комплектация)', cand_text, re.I):
                 continue
             formatted = format_clean_description(cand)
             if len(formatted) >= 40 and formatted.lower() != clean_prod_name:
