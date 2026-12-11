@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-10 23:27">
+<yml_catalog date="2026-12-11 19:34">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -339,22 +339,23 @@
             <category id="329" parentId="328">Ласти</category>
         </categories>
         <offers>
-        <offer id="8696317" available="true">
+        <offer id="8692917" available="true">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-shtora-rosa-zavisa-ma742--33-m-z-300-led-usb-pult-arsh/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>4</categoryId>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%9C%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%BE%D0%BB%D1%96%D1%80/%D0%9F%D1%8F%D1%82%D0%B02.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%9C%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%BE%D0%BB%D1%96%D1%80/01_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/%D0%9F%D1%8F%D1%82%D0%B03.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/02_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/03_bilyi_fon_pult_usb.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/03_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/07_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/06_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
-            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/04_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%91%D0%86%D0%BB%D0%B8%D0%B9/%D0%9F%D1%8F%D1%82%D0%B04.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%91%D0%86%D0%BB%D0%B8%D0%B9/01_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/%D0%9F%D1%8F%D1%82%D0%B01.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/02_%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_%D1%84%D0%BE%D0%BD.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/03_bilyi_fon_pult_usb.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/03_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/07_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/06_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/05_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522372/%D0%A1%D0%B8%D0%BD%D1%96%D0%B9/04_%D0%B6%D0%B8%D0%B2%D0%B5_%D1%84%D0%BE%D1%82%D0%BE.png</picture>
             <name>Світлодіодна гірлянда-штора роса “Завіса” MA742 , 3×3 м з 300 LED, USB, пульт</name>
-            <vendorCode>12k01p175v2</vendorCode>
+            <vendorCode>12k01p175v4</vendorCode>
             <description>Гірлянда-штора “Завіса” Роса 3×3 м — це стильний світлодіодний декор, який створює м’яке сяйво та атмосферу затишку в будь-якому просторі. Завдяки 300 яскравим LED-лампам вона виглядає ефектно як у темний час доби, так і під час святкового оформлення. Гірлянда легко розміщується на вікнах, стінах, арках, шторах чи фотозонах, перетворюючи звичайне приміщення на атмосферний простір.
 Живлення від USB робить використання максимально зручним — можна під’єднати до павербанка, адаптера або ноутбука, не прив’язуючись до розеток. У комплекті є пульт дистанційного керування, що дозволяє перемикати режими світіння, регулювати інтенсивність та створювати потрібний настрій без зайвих зусиль. Енергоощадні LED-лампи не нагріваються та безпечні для тривалого використання.
 Гірлянда підходить для святкових подій, фотозон, оформлення дитячих кімнат, вечірок, терас та кафе. Її можна використовувати щодня як декоративне підсвічування або як елемент святкового декору, що створює відчуття тепла та магічної атмосфери.
@@ -381,13 +382,13 @@
             <param name="Світло">синє (blue), мультиколір</param>
             <param name="Модель">MA742</param>
             <param name="Джерело живлення">USB</param>
-            <param name="Колір світіння">Теплий білий</param>
+            <param name="Колір світіння">Синій</param>
             <param name="Вид">Гірлянди-завіси (Curtain-light)</param>
             <param name="Висота">3 м</param>
             <param name="Призначення">На вікно</param>
-            <param name="Особливості">C пультом ДК</param>
             <param name="Колір проводу">Сріблястий</param>
             <param name="Кількість джерел світла, шт">300</param>
+            <param name="Кількість кольорів">1</param>
         </offer>
         <offer id="8693138" available="true">
             <url>https://100grn.com.ua/shop/lihtar-perenosniy-svitlodiodniy-almina--z-poverbankom-220v/</url>
