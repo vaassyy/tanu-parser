@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-11 19:34">
+<yml_catalog date="2026-12-12 12:48">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -56594,7 +56594,7 @@ Chongming CM96 – це інструмент, який підходить дл�
 Характеристики:
 - Матеріал: Текстиль.</description>
         </offer>
-        <offer id="8685342" available="true">
+        <offer id="8685342" available="false">
             <url>https://100grn.com.ua/shop/detskaya-igrushka-letayuschiy-svetyaschiysya-sharik-flynova-pro-flying-spinner-ha-450/</url>
             <price>155.00</price>
             <currencyId>UAH</currencyId>
@@ -72719,7 +72719,7 @@ Baby Carriers виготовляється з поліестеру та має �
             <param name="Колір">Зелений</param>
             <param name="Матеріал">тканина</param>
         </offer>
-        <offer id="8681632" available="true">
+        <offer id="8681632" available="false">
             <url>https://100grn.com.ua/shop/masazher-shaber-dragonteeth-iz-polimeru-dlya-shkiri-golovi-ta-mittya-volossya-8-sm-chorno-biliy/</url>
             <price>88.00</price>
             <currencyId>UAH</currencyId>
