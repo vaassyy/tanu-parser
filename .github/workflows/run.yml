@@ -2,11 +2,24 @@ name: Daily Parser
 
 on:
   schedule:
-    - cron: '0 3 * * *' # Запуск каждый день в 03:00 ночи (по UTC)
-  workflow_dispatch: # Позволяет запускать скрипт вручную кнопкой!
+    # Быстрое обновление цен, наличия и новинок 3 раза в день (05:00, 11:00, 17:00 UTC = 07:00, 13:00, 19:00 по Киеву)
+    - cron: '0 5,11,17 * * *'
+    # Полное обновление описаний и фото всех товаров 1 раз в неделю (воскресенье 02:00 UTC = 04:00 по Киеву)
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+    inputs:
+      full_refresh:
+        description: 'Полный перепарсинг всех карточек (галочка = 45 мин, без галочки = быстрый 3 мин)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: write # Дает скрипту право сохранять файл feed.xml обратно в папку
+  contents: write
+
+concurrency:
+  group: parser-feed
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,6 +37,8 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Запускаем парсер!
+        env:
+          FULL_REFRESH: ${{ (github.event.schedule == '0 2 * * 0' || inputs.full_refresh == true || inputs.full_refresh == 'true') && '1' || '0' }}
         run: python parser.py
 
       - name: Сохраняем готовый XML
@@ -32,4 +47,5 @@ jobs:
           git config --global user.email "action@github.com"
           git add feed.xml
           git commit -m "Авто-обновление прайса" || exit 0
+          git pull --rebase
           git push
