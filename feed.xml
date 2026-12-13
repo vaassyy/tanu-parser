@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-12 12:48">
+<yml_catalog date="2026-12-13 06:57">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -990,7 +990,7 @@
             <param name="Діаметр, см">5</param>
             <param name="Кількість у наборі, шт">12</param>
         </offer>
-        <offer id="8696808" available="true">
+        <offer id="8696808" available="false">
             <url>https://100grn.com.ua/shop/novorichni-prikrasi-na-yalinku-matovi-glyantsevi-nabir-yalinkovih-kul-36-sht-o-6-sm-6-vidiv-x730/</url>
             <price>499.00</price>
             <currencyId>UAH</currencyId>
@@ -7181,7 +7181,7 @@
             <param name="Кількість джерел світла, шт">800</param>
             <param name="Кількість кольорів">1</param>
         </offer>
-        <offer id="8692919" available="true">
+        <offer id="8692919" available="false">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-shtora-rosa-zavisa-ma743--36-m-z-600-led-usb-pult-arsh/</url>
             <price>399.00</price>
             <currencyId>UAH</currencyId>
@@ -11080,7 +11080,7 @@ Pop It «Веселкова долонька» стане цікавим доп�
         </offer>
         <offer id="5516943" available="true">
             <url>https://100grn.com.ua/shop/portativniy-gazoviy-obigrivach-plita-2v1-yanchuan-yc-808b/</url>
-            <price>1399.00</price>
+            <price>1280.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>8</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct35/5516943/shablon-1003-alena-kostenko-3.jpg</picture>
@@ -12737,7 +12737,7 @@ Pop It «Веселкова долонька» стане цікавим доп�
         </offer>
         <offer id="8695358" available="true">
             <url>https://100grn.com.ua/shop/flynova-pro-ha-450-scho-litae-svititsya-z-rgb-pidsvichuvannyam-i-usb-zaryadkoyu-interaktivna-igrashka-2103213618/</url>
-            <price>147.00</price>
+            <price>118.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>120</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct116/5523058/Layer_40.jpg</picture>
@@ -23759,7 +23759,7 @@ OLD Ghost відомий серед любителів азійської тех
         </offer>
         <offer id="5515506" available="true">
             <url>https://100grn.com.ua/shop/invertor-peretvoryuvach-naprugi-modifikovana-sinusoidalna-hvilya-tommatech-ms1500-12v-1500w--amn/</url>
-            <price>7500.00</price>
+            <price>4250.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>215</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct23/5515506/1.jpg</picture>
@@ -47988,7 +47988,7 @@ Glider значно полегшує процес миття та забезпе
             <param name="Об&#x27;єм">20 л</param>
             <param name="Витримує навантаження">20 кг</param>
         </offer>
-        <offer id="5518823" available="true">
+        <offer id="5518823" available="false">
             <url>https://100grn.com.ua/shop/elektrichniy-payalnik-electronic-use-40vt-model-840-zhya/</url>
             <price>180.00</price>
             <currencyId>UAH</currencyId>
@@ -52947,7 +52947,7 @@ MiPods A6S забезпечують бездоганний звук і комф�
             <param name="Розмір">122х25 мм.</param>
             <param name="Вага">0,043 кг.</param>
         </offer>
-        <offer id="5517878" available="true">
+        <offer id="5517878" available="false">
             <url>https://100grn.com.ua/shop/schitka-dlya-chischennya-kashemiru-266-sm/</url>
             <price>45.00</price>
             <currencyId>UAH</currencyId>
@@ -72167,7 +72167,7 @@ CAMP SHOWER складається з герметичного резервуа
         </offer>
         <offer id="8681834" available="true">
             <url>https://100grn.com.ua/shop/nastilna-lampa-kvitochka-z-akumulyatorom-zaryadka-vid-usb-ha-33/</url>
-            <price>355.00</price>
+            <price>115.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>8</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct9/5514526/1.jpg</picture>
@@ -73106,7 +73106,7 @@ Baby Carriers виготовляється з поліестеру та має �
         </offer>
         <offer id="5514341" available="true">
             <url>https://100grn.com.ua/shop/sistema-osvitlennya-na-sonyachniy-energii-3-lampochki-solar-power-light-system-at-9022/</url>
-            <price>1250.00</price>
+            <price>940.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>8</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct6/5514341/050.png</picture>
@@ -89581,6 +89581,120 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Матеріал">пластик, дерево, текстиль, картон (залежно від іграшки)</param>
             <param name="Упаковка">подарункова, асорті</param>
             <param name="Особливості">кожен набір унікальний, склад відрізняється</param>
+        </offer>
+        <offer id="8696809" available="true">
+            <url>https://100grn.com.ua/shop/novorichni-prikrasi-na-yalinku-matovi-glyantsevi-nabir-yalinkovih-kul-36-sht-o-6-sm-6-vidiv-x730/</url>
+            <price>499.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>4</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9/100_1.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9/01_white_box.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/100_2.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/03_live_hanging_hands.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/07_live_hand_scale.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/10_live_mantel_garland.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/04_live_tree_closeup.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/09_live_family_decorating.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/08_live_table_centerpiece.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/05_live_full_tree.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523369/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%B9/06_live_table_unboxing.jpg</picture>
+            <name>Новорічні прикраси на ялинку матові глянцеві набір ялинкових куль 36 шт Ø 6 см 6 видів (X730)</name>
+            <vendorCode>12k04p067v1</vendorCode>
+            <description>Новорічні кульки Milash Decor допоможуть оформити ялинку в одному кольорі без необхідності підбирати окремі прикраси за відтінком та розміром. У комплекті 36 іграшок класичної кулястої форми діаметром 60 мм. Основна відмінність між ними полягає у декоративному покритті: від спокійної матової поверхні до виразних дзеркальних відблисків та об&#x27;ємних візерунків.
+Гладенькі кульки можна розмістити ближче до гірлянди, де їхня поверхня відбиватиме світло, а прикраси з блискітками та фігурним рельєфом – на кінчиках гілок. Різна фактура іграшок добре проглядається навіть при однотонному оформленні ялинки. Усі кульки мають стандартне верхнє кріплення, за допомогою якого їх можна підвісити на потрібній висоті.
+Доступні чотири самостійні комплекти: насичений червоний, теплий золотистий, холодний сріблястий та яскравий синій. Можна оформити ялинку в одному відтінку або замовити декілька наборів для створення власної колірної композиції.
+Особливості:
+- Єдиний розмір прикрас – діаметр кожної кульки становить 60 мм, що дозволяє планувати розташування іграшок з урахуванням густоти та довжини ялинкових гілок;
+- Шість різновидів дизайну в межах одного комплекту роблять оформлення різноманітним без використання сторонніх кольорових акцентів;
+- Дзеркально-глянцеві кульки мають гладеньку поверхню, на якій відображаються вогники гірлянди та навколишні елементи декору;
+- Матові моделі вирізняються рівномірним кольоровим покриттям і створюють візуальний контраст із блискучими іграшками;
+- Дрібні декоративні блискітки формують зернисту на вигляд поверхню, яка мерехтить при зміні кута освітлення;
+- Фігурні кульки з гранованим оформленням відбивають світло під різними кутами, завдяки чому їхній зовнішній вигляд змінюється залежно від розташування на ялинці;
+- Рельєфний візерунок із невеликих виступів рівномірно розподілений по сферичній поверхні окремих прикрас;
+- Моделі зі спіральними ребрами мають об&#x27;ємний декоративний малюнок, який добре проглядається з різних сторін;
+- Ковпачки з вушками у верхній частині куль дозволяють використовувати різні способи підвішування та підбирати довжину підвісу самостійно;
+- Компактне розташування іграшок у прямокутній упаковці спрощує організацію сезонного зберігання;
+- Кількість прикрас у наборі дозволяє використовувати його як основну колекцію однотонних куль або доповнення до вже наявних новорічних іграшок.
+Характеристики:
+- Тип товару: Новорічні прикраси;
+- Виробнича назва: Milash Decor;
+- Вид: Набір ялинкових іграшок;
+- Форма іграшок: Куля;
+- Розмір: 60 мм;
+- Кількість предметів: 36 шт.;
+- Кількість варіантів дизайну: 6;
+- Виконання: Однотонне;
+- Декоративне покриття: Комбіноване за фактурою;
+- Рельєф поверхні: Гладкий, гранований, фігурний;
+- Спосіб розміщення: Підвісний;
+- Кріплення: Вушко;
+- Доступні кольори: Червоний, золотистий, сріблястий, синій;
+- Упаковка: Прямокутна коробка з прозорою кришкою.
+Комплектація:
+- Набір новорічних куль діаметром 6 см – 36 шт.;
+- Коробка для зберігання – 1 шт.</description>
+            <param name="Тип товару">Новорічні прикраси</param>
+            <param name="Виробнича назва">Milash Decor</param>
+            <param name="Вид">Набір ялинкових іграшок</param>
+            <param name="Форма іграшок">Куля</param>
+            <param name="Розмір">60 мм</param>
+            <param name="Кількість предметів">36 шт.</param>
+            <param name="Кількість варіантів дизайну">6</param>
+            <param name="Виконання">Однотонне</param>
+            <param name="Декоративне покриття">Комбіноване за фактурою</param>
+            <param name="Рельєф поверхні">Гладкий, гранований, фігурний</param>
+            <param name="Спосіб розміщення">Підвісний</param>
+            <param name="Кріплення">Вушко</param>
+            <param name="Доступні кольори">Червоний, золотистий, сріблястий, синій</param>
+            <param name="Упаковка">Прямокутна коробка з прозорою кришкою.</param>
+            <param name="Колір">Золотистий</param>
+            <param name="Діаметр, см">6</param>
+            <param name="Кількість у наборі, шт">36</param>
+        </offer>
+        <offer id="8692920" available="true">
+            <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-shtora-rosa-zavisa-ma743--36-m-z-600-led-usb-pult-arsh/</url>
+            <price>399.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>4</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522373/003-3.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522373/003-2.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522373/002.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct104/5522373/002-5.jpg</picture>
+            <name>Світлодіодна гірлянда-штора роса “Завіса” MA743 , 3×6 м з 600 LED, USB, пульт (ARSH)</name>
+            <vendorCode>12k01p176v3</vendorCode>
+            <description>Гірлянда-штора “Завіса” Роса 3×6 м — це стильний світлодіодний декор, який створює м’яке сяйво та атмосферу затишку в будь-якому просторі. Завдяки 600 яскравим LED-лампам вона виглядає ефектно як у темний час доби, так і під час святкового оформлення. Гірлянда легко розміщується на вікнах, стінах, арках, шторах чи фотозонах, перетворюючи звичайне приміщення на атмосферний простір.
+Живлення від USB робить використання максимально зручним — можна під’єднати до павербанка, адаптера або ноутбука, не прив’язуючись до розеток. У комплекті є пульт дистанційного керування, що дозволяє перемикати режими світіння, регулювати інтенсивність та створювати потрібний настрій без зайвих зусиль. Енергоощадні LED-лампи не нагріваються та безпечні для тривалого використання.
+Гірлянда підходить для святкових подій, фотозон, оформлення дитячих кімнат, вечірок, терас та кафе. Її можна використовувати щодня як декоративне підсвічування або як елемент святкового декору, що створює відчуття тепла та магічної атмосфери.
+Це універсальне рішення для тих, хто хоче легко додати простору яскравості та ефектності без складного монтажу.
+Переваги:
+- 600 LED-ламп створюють насичене сяйво. Це додає простору глибини та святкового настрою.
+- USB-живлення забезпечує зручність використання. Це дозволяє підключати гірлянду в будь-якому місці.
+- Пульт дистанційного керування розширює можливості налаштування. Це робить керування світлом легким і комфортним.
+- Розмір 3×6 м підходить для великих площ. Це дозволяє оформлювати стіни, вікна та фотозони.
+- Енергоощадні LED-лампи безпечні та довговічні. Це забезпечує тривале використання без перегріву.
+Характеристики:
+- Тип: гірлянда-штора “Завіса”
+- Розмір: 3×6 м
+- Кількість LED: 600 шт
+- Живлення: USB
+- Керування: пульт дистанційний
+- Світло: білий, теплий білий, мультиколір
+- Модель: MA743</description>
+            <param name="Тип">гірлянда-штора “Завіса”</param>
+            <param name="Розмір">3×6 м</param>
+            <param name="Кількість LED">600 шт</param>
+            <param name="Живлення">USB</param>
+            <param name="Керування">пульт дистанційний</param>
+            <param name="Світло">білий, теплий білий, мультиколір</param>
+            <param name="Модель">MA743</param>
+            <param name="Джерело живлення">USB</param>
+            <param name="Колір світіння">Різнобарвний (RGB)</param>
+            <param name="Вид">Гірлянди-завіси (Curtain-light)</param>
+            <param name="Висота">6 м</param>
+            <param name="Призначення">На вікно</param>
+            <param name="Особливості">C пультом ДК</param>
+            <param name="Колір проводу">Сріблястий</param>
+            <param name="Кількість джерел світла, шт">600</param>
         </offer>
         </offers>
     </shop>
