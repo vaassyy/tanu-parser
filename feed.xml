@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-16 01:08">
+<yml_catalog date="2026-12-16 16:01">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -23270,7 +23270,7 @@ OLD Ghost відомий серед любителів азійської тех
         </offer>
         <offer id="5355136" available="true">
             <url>https://100grn.com.ua/shop/gazoviy-karbyurator-iz-reduktorom-dlya-benzinovogo-generatoramotobloka-168f170f-vid-1-kvt-do-45-kvt/</url>
-            <price>880.00</price>
+            <price>665.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>216</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5355136/1.jpg</picture>
@@ -32052,7 +32052,7 @@ SNR: 65 дБ
 Сезон: літо
 Вага: ~260–280 г</description>
         </offer>
-        <offer id="8690594" available="true">
+        <offer id="8690594" available="false">
             <url>https://100grn.com.ua/shop/gazova-forsunka-gorilka-ozkan-2038--z-pezopidpalom-15-kvt-js/</url>
             <price>1350.00</price>
             <currencyId>UAH</currencyId>
