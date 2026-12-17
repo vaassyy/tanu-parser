@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-17 11:40">
+<yml_catalog date="2026-12-17 21:09">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -5133,7 +5133,7 @@
             <param name="Швидкість потоку повітря, м/с">91</param>
             <param name="Потужність, кВт">0,6</param>
         </offer>
-        <offer id="8696297" available="true">
+        <offer id="8696297" available="false">
             <url>https://100grn.com.ua/shop/girlyanda-mishura-rosa-50m-1000led-8-rezhimiv-pult-220v-na-kotushtsi-arshlu1002/</url>
             <price>625.00</price>
             <currencyId>UAH</currencyId>
@@ -7405,7 +7405,7 @@
             <param name="Кількість джерел світла, шт">800</param>
             <param name="Кількість кольорів">1</param>
         </offer>
-        <offer id="8692920" available="true">
+        <offer id="8692920" available="false">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-shtora-rosa-zavisa-ma743--36-m-z-600-led-usb-pult-arsh/</url>
             <price>399.00</price>
             <currencyId>UAH</currencyId>
@@ -27809,7 +27809,7 @@ PowerBank має сонячну батарею на лицьовій сторо�
             <param name="Матеріал">Пластик</param>
             <param name="Стать дитини">Дівчинка</param>
         </offer>
-        <offer id="8692744" available="true">
+        <offer id="8692744" available="false">
             <url>https://100grn.com.ua/shop/dityachiy-igrashkoviy-nabir-stilista-perukarya-dzerkaltse-fen-v-keysi-fashion-princess-bl8803pb-8-predmetiv-ahmd/</url>
             <price>295.00</price>
             <currencyId>UAH</currencyId>
@@ -29130,7 +29130,7 @@ Power Bank 10000mAh - це сучасний та надійний зовнішн
             <param name="Матеріал">Пластик</param>
             <param name="Стать дитини">Дівчинка</param>
         </offer>
-        <offer id="8692675" available="true">
+        <offer id="8692675" available="false">
             <url>https://100grn.com.ua/shop/dityachiy-igroviy-nabir-dvopoverhoviy-lyalkoviy-budinochok-dlya-igrashok-beauty-my-house-my-dream-bs866-ahmd/</url>
             <price>690.00</price>
             <currencyId>UAH</currencyId>
@@ -36800,7 +36800,7 @@ FM-модулятор TM90:
             <param name="Розмір іграшки">Середні (до 50 см)</param>
             <param name="Стать дитини">Хлопчик , Дівчинка</param>
         </offer>
-        <offer id="8689582" available="true">
+        <offer id="8689582" available="false">
             <url>https://100grn.com.ua/shop/dityacha-myaka-plyusheva-igrashka-tung-tung-tung-sahur-tung-sahur-ax/</url>
             <price>350.00</price>
             <currencyId>UAH</currencyId>
@@ -47888,7 +47888,7 @@ Glider значно полегшує процес миття та забезпе
 - Вага: 295 г
 - Сезон: весна/літо/осінь Рукоятка зліва</description>
         </offer>
-        <offer id="5518872" available="true">
+        <offer id="5518872" available="false">
             <url>https://100grn.com.ua/shop/gazoviy-palnik-z-pezopidpalom---900/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -64477,7 +64477,7 @@ Mastertool — надійне рішення для точних і акурат
 - Стійкість і довговічність: наклейки не вицвітають, не лущаться і не втрачають яскравості, залишаючись бездоганними протягом тривалого часу.
 Наклейки на водній основі – це ідеальний вибір для створення яскравого, стильного манікюру без зайвих зусиль. Вони не тільки додають образу витонченості, а й дозволяють експериментувати з різними стилями, завжди залишаючись у тренді.</description>
         </offer>
-        <offer id="5516465" available="true">
+        <offer id="5516465" available="false">
             <url>https://100grn.com.ua/shop/ridka-matova-pomada-kylie-liquid-matte-lipstick-ahmd/</url>
             <price>395.00</price>
             <currencyId>UAH</currencyId>
@@ -64545,7 +64545,7 @@ Mastertool — надійне рішення для точних і акурат
 - Ідеально підходить для подачі льоду під час святкових заходів або вечірок.
 Це відро для льоду — вишуканий аксесуар, який підкреслить вашу увагу до деталей і додасть вишуканості будь-якій події.</description>
         </offer>
-        <offer id="5516450" available="true">
+        <offer id="5516450" available="false">
             <url>https://100grn.com.ua/shop/vaza-z-universalnim-dizaynom--a-one-crystal/</url>
             <price>395.00</price>
             <currencyId>UAH</currencyId>
@@ -71189,7 +71189,7 @@ CAMP SHOWER складається з герметичного резервуа
             <param name="Матеріал">ПВХ</param>
             <param name="Декор">клітинка</param>
         </offer>
-        <offer id="8682170" available="true">
+        <offer id="8682170" available="false">
             <url>https://100grn.com.ua/shop/detsky-mzykalnyy-gorshok-mashinka-s-kryshkoy-na-kolesikah-irak-plastik-baby-car/</url>
             <price>580.00</price>
             <currencyId>UAH</currencyId>
@@ -76349,7 +76349,7 @@ Baby Carriers виготовляється з поліестеру та має �
             <param name="Матеріал">Нержавіюча сталь.</param>
             <param name="Розмір">43,5х35х6 см</param>
         </offer>
-        <offer id="5519654" available="true">
+        <offer id="5519654" available="false">
             <url>https://100grn.com.ua/shop/elektrichna-akumulyatorna-mashinka-trimer-dlya-strizhki-volossya-ta-borodi-sokany-sk-16019-zoloto/</url>
             <price>435.00</price>
             <currencyId>UAH</currencyId>
@@ -89732,7 +89732,7 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <categoryId>33</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523315/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82_(2).jpg</picture>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523315/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/%D0%9B%D0%B5%D0%B4%D1%8F%D0%BD%D0%BE%D0%B5_%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%BD%D1%8F%D0%BD%D0%BE%D0%B9_%D1%88%D1%82%D0%BE%D1%80%D0%B5-9.png</picture>
-            <name>Гірлянда Мішура 1500 LED 50 м зелений провід, пульт, 8 режимів, IP65, 6W, 220/60V, Теплий білий / Білий(VIG)</name>
+            <name>Гірлянда Мішура 1500 LED 50 м зелений провід, пульт, 8 режимів, IP65, 6W, 220/60V, Теплий білий / Білий(VIG)VIG/M-51Z</name>
             <vendorCode>12k01p238v1</vendorCode>
             <description>Коли на ялинці запалюються сотні маленьких вогників, навіть знайома кімната набуває святкового настрою. Гірлянда «Мішура» з 1500 LED допоможе зробити освітлення виразною частиною декору. Її можна розмістити серед гілок, обвести навколо святкової композиції або використати для оформлення вікна.
 Довжина 50 м дає простір для прикрашання великої ялинки та протяжних декоративних елементів. Зелений провід візуально поєднується з хвоєю, тому увагу привертають насамперед вогники. Теплий білий варіант додає оформленню м’якості, а білий підкреслює світлі прикраси та сріблясті деталі. Для зміни світлового оформлення передбачено 8 режимів і пульт дистанційного керування. Заявлена потужність гірлянди становить 6 Вт, маркування напруги — 220/60 В. Модель має ступінь захисту IP65.
@@ -89913,6 +89913,68 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Напруга">3.7 В</param>
             <param name="Кількість в упаковці">2 шт</param>
             <param name="Упаковка">Кейс для зручного зберігання і транспортування</param>
+        </offer>
+        <offer id="8693604" available="true">
+            <url>https://100grn.com.ua/shop/tehnichniy-endoskop-dlya-avtomobilya-2-metroviy-kabel-vodozahischeniy-t-4-3-kamera-5-5-mm/</url>
+            <price>995.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>39</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct109/5522626/%D0%9F%D1%8F%D1%82%D0%B0.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct109/5522626/6.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct109/5522626/4.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct109/5522626/3.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct109/5522626/2.jpg</picture>
+            <name>Технічний ендоскоп для автомобіля 2-метровий кабель, водозахищений т 4.3&quot;, камера 5.5 мм (226)</name>
+            <vendorCode>04k03p284</vendorCode>
+            <description>Автомобільний ендоскоп із власним 4,3-дюймовим екраном — це зручний інструмент для огляду важкодоступних зон без потреби підключення до смартфона чи комп’ютера. Компактний корпус із гумовими вставками добре лежить у руці, а гнучкий кабель дозволяє дістатися до вузьких отворів, каналів і механізмів. Пристрій стане у пригоді як для автолюбителів, так і для майстрів, які працюють із технікою або комунікаціями. Завдяки вбудованому дисплею вся картинка одразу відображається перед очима, що значно спрощує процес діагностики та огляду.
+Детально продумана конструкція робить цей ендоскоп практичним у повсякденному використанні, де важлива точність і швидкість перевірки без зайвих налаштувань.
+Особливості:
+- Вбудований кольоровий дисплей 4,3 дюйма забезпечує чітке відображення деталей навіть у складних умовах огляду
+- Гнучкий кабель з камерою дозволяє проникати у вузькі отвори, вигини та закриті простори без демонтажу
+- Світлодіодне підсвічування на кінці камери допомагає роздивитися об’єкти у темних місцях
+- Автономна робота завдяки акумулятору ємністю 2600 мАг забезпечує тривалий огляд без частого підзаряджання
+- Просте керування кнопками на корпусі дозволяє швидко змінювати параметри без складних налаштувань
+- USB-інтерфейс дає можливість підключення для заряджання або передачі даних Міцний корпус із захистом від ковзання забезпечує комфорт навіть при тривалому використанні
+- Компактні розміри дозволяють легко транспортувати пристрій та зберігати його в інструментальному наборі
+Характеристики:
+- HD 1080P відео та чіткі фото
+- Кольоровий 4,3” LCD екран
+- Водонепроникна камера 5,5 мм
+- 6 LED + ліхтарик для темних умов
+- Протиударний корпус
+- Акумулятор 2600 мАг (~4 години роботи)
+- Простий у використанні
+- Універсальне застосування: автосервіси, ЖКГ, промисловість</description>
+            <param name="Діаметр головки камери, мм">5,5</param>
+            <param name="Виведення зображення">Екран</param>
+            <param name="Підсвітка камери">З підсвіткою</param>
+            <param name="Живлення">Літій-іонний акумулятор</param>
+        </offer>
+        <offer id="8682173" available="true">
+            <url>https://100grn.com.ua/shop/detsky-mzykalnyy-gorshok-mashinka-s-kryshkoy-na-kolesikah-irak-plastik-baby-car/</url>
+            <price>580.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>5</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct12/5514748/%D0%A1%D1%96%D1%80%D0%BE-%D0%B1%D0%BB%D0%B0%D0%BA%D0%B8%D1%82%D0%BD%D0%B8%D0%B9/1.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct12/5514748/%D0%A1%D1%96%D1%80%D0%BE-%D0%B1%D0%BB%D0%B0%D0%BA%D0%B8%D1%82%D0%BD%D0%B8%D0%B9/unnamed.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct12/5514748/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%BE-%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9/2.jpg</picture>
+            <name>Дитячий музичний горщик-машинка з кришкою на коліщатках Irak Plastik &quot;Baby car&quot;</name>
+            <vendorCode>03k17p043v3</vendorCode>
+            <description>Дитячий музичний горщик-машинка - це дивовижний пристрій, який поєднує в собі функціональність і розвагу для малюків. Цей милий горщик не тільки допомагає дітям освоїти навички використання горщика, а й пропонує їм веселу музичну атмосферу.
+Поєднуючи в собі елементи гри та навчання, цей горщик-машинка прикрашений яскравими кольорами, що привертає увагу малечі та робить процес навчання більш захопливим.  Завдяки своїй мобільній конструкції, горщик-машинка легко пересувається по будинку, що робить його зручним для використання в різних приміщеннях. А музичні функції роблять процес звикання до горщика більш приємним і стимулюючим для малюків. Цей дитячий музичний горщик-машинка не тільки допомагає в процесі привчання до горщика, а й стимулює розвиток музичних здібностей і координації рухів у малюків, створюючи радісне і позитивне оточення для їхнього розвитку.
+Особливості:
+- Він представлений у яскравих кольорах із кумедними малюнками або деталями, які привертають увагу малюків і роблять процес навчання цікавішим.
+- Горщик-машинка легко пересувається по дому завдяки своїй компактній і мобільній конструкції. Це дає змогу батькам використовувати його в різних приміщеннях і з легкістю переносити туди, де в цей момент перебуває дитина.
+- Крім основної функції навчання використанню горщика, музичні можливості горщика-машинки сприяють розвитку слухового сприйняття, моторики і координації рухів у малюків.
+- Іграшка виготовлена з безпечних матеріалів, щоб забезпечити безпеку дітей. Крім того, вона зазвичай має міцну конструкцію, здатну витримувати ігрові навантаження маленьких активних дітей.
+Характеристики:
+- Горщик для дітей від 10-11 міс;
+- Розмір: 27х32х27 см;
+- Матеріал: пластик;
+- Особливості: кришка, музика, знімна чаша.</description>
+            <param name="Розмір">27х32х27 см</param>
+            <param name="Матеріал">пластик</param>
+            <param name="Особливості">кришка, музика, знімна чаша.</param>
         </offer>
         </offers>
     </shop>
