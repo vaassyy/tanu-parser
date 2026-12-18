@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-18 16:52">
+<yml_catalog date="2026-12-18 21:08">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -1847,7 +1847,7 @@
             <param name="Особливості">П&#x27;єзопідпалювання , Вітрозахист , З регулятором температури</param>
             <param name="Потужність, Вт">3850</param>
         </offer>
-        <offer id="5523356" available="true">
+        <offer id="5523356" available="false">
             <url>https://100grn.com.ua/shop/smart-okulyari-ovfle-ai-smart-glasses-brown-case-z-kameroyu-8-mp-i-perekladachem-561012199/</url>
             <price>4299.00</price>
             <currencyId>UAH</currencyId>
