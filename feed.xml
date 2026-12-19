@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-19 10:41">
+<yml_catalog date="2026-12-19 15:54">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -1333,7 +1333,7 @@
             <param name="Діаметр, см">3</param>
             <param name="Кількість у наборі, шт">12</param>
         </offer>
-        <offer id="8696789" available="true">
+        <offer id="8696789" available="false">
             <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-bite-sklo-4-sht-o-8-sm-bliskuchi-prikrasi-dlya-yalinki-x730/</url>
             <price>160.00</price>
             <currencyId>UAH</currencyId>
@@ -40366,7 +40366,7 @@ FM-модулятор TM90:
             <param name="Довжина">3 м</param>
             <param name="Матеріал">Сталь + алюміній</param>
         </offer>
-        <offer id="8689059" available="true">
+        <offer id="8689059" available="false">
             <url>https://100grn.com.ua/shop/akumulyatorna-lantsyugova-pilka-z-2-akumulyatorami--keys-v-komplekty-12-48v-50/</url>
             <price>2040.00</price>
             <currencyId>UAH</currencyId>
@@ -48775,7 +48775,7 @@ Glider значно полегшує процес миття та забезпе
             <param name="Колір">жовтий</param>
             <param name="Матеріал">пластик.</param>
         </offer>
-        <offer id="5518692" available="true">
+        <offer id="5518692" available="false">
             <url>https://100grn.com.ua/shop/batareyka-maximus-lr541130-alkalinova-batareyka-tabletkovogo-tipu-1504974755/</url>
             <price>16.00</price>
             <currencyId>UAH</currencyId>
@@ -49033,7 +49033,7 @@ Glider значно полегшує процес миття та забезпе
             <param name="Вага">612 г</param>
             <param name="Особливості">герметична, з трубочкою та ручкою, підходить для авто</param>
         </offer>
-        <offer id="5518645" available="true">
+        <offer id="5518645" available="false">
             <url>https://100grn.com.ua/shop/batareyka-maximus-lr541130-alkalinova-batareyka-tabletkovogo-tipu/</url>
             <price>160.00</price>
             <currencyId>UAH</currencyId>
@@ -61414,7 +61414,7 @@ Mastertool — надійне рішення для точних і акурат
 - Стимулювання творчості: Діти можуть самостійно обирати, де і як розмістити наліпки, що розвиває їхню творчість і уяву.
 - Універсальність використання: Підходять для декору стін, меблів та улюблених речей.</description>
         </offer>
-        <offer id="5516786" available="true">
+        <offer id="5516786" available="false">
             <url>https://100grn.com.ua/shop/rozvivayuchiy-magnitniy-3d-konstruktor-magical-magnet-40-detaley/</url>
             <price>400.00</price>
             <currencyId>UAH</currencyId>
@@ -67591,7 +67591,7 @@ FM Модулятор KD-88 — це ідеальне рішення для ти
 - Компактні розміри роблять їх ідеальними для прикраси навіть невеликих приміщень або кутів.
 - Ці прикраси можуть стати чудовим подарунком для любителів природи та оригінальних аксесуарів.</description>
         </offer>
-        <offer id="5515854" available="true">
+        <offer id="5515854" available="false">
             <url>https://100grn.com.ua/shop/myaka-igrashka-povtoryushka-lemur-17-sm-pomarancheviy-bot/</url>
             <price>150.00</price>
             <currencyId>UAH</currencyId>
@@ -89950,7 +89950,7 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Підсвітка камери">З підсвіткою</param>
             <param name="Живлення">Літій-іонний акумулятор</param>
         </offer>
-        <offer id="8682173" available="true">
+        <offer id="8682173" available="false">
             <url>https://100grn.com.ua/shop/detsky-mzykalnyy-gorshok-mashinka-s-kryshkoy-na-kolesikah-irak-plastik-baby-car/</url>
             <price>580.00</price>
             <currencyId>UAH</currencyId>
@@ -90154,6 +90154,44 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Тип">Хапуги</param>
             <param name="Призначення">Для вилову мирної риби , Для вилову хижої риби</param>
             <param name="Сезон">Зима</param>
+        </offer>
+        <offer id="8696790" available="true">
+            <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-bite-sklo-4-sht-o-8-sm-bliskuchi-prikrasi-dlya-yalinki-x730/</url>
+            <price>160.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>14</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523366/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9/001-%D0%BF%D1%8F%D1%82%D0%B0_(2).png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523366/%D0%A7%D0%B5%D1%80%D0%B2%D0%BE%D0%BD%D0%B8%D0%B9/red--_(7).png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523366/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/%D0%B1%D1%96%D0%BB%D0%B8%D0%B9_(11).png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523366/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/%D0%A7%D0%B5%D1%82%D1%8B%D1%80%D0%B5_%D0%B1%D0%B5%D0%BB%D1%8B%D1%85_%D1%91%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D1%85_%D1%88%D0%B0%D1%80%D0%B0_%D0%B2_%D0%BF%D1%80%D0%BE%D0%B7%D1%80%D0%B0%D1%87%D0%BD%D0%BE%D0%B9_%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BA%D0%B5-9.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct121/5523366/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/%D0%A7%D0%B5%D1%82%D1%8B%D1%80%D0%B5_%D0%B1%D0%B5%D0%BB%D0%BE%D1%81%D0%BD%D0%B5%D0%B6%D0%BD%D1%8B%D1%85_%D1%88%D0%B0%D1%80%D0%B0_%D1%81_%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D1%8B%D0%BC%D0%B8_%D0%BA%D0%BE%D0%BB%D0%BF%D0%B0%D1%87%D0%BA%D0%B0%D0%BC%D0%B8-6.png</picture>
+            <name>Набір ялинкових куль «Бите скло», 4 шт., Ø 8 см блискучі прикраси для ялинки (X730)</name>
+            <vendorCode>12k04p063v1</vendorCode>
+            <description>Набір із чотирьох ялинкових куль «Бите скло» діаметром 8 см прикрасить оселю й додасть їй святкового настрою. Кулі можна повісити на ялинку, вплести у різдвяний вінок або закріпити на хвойній гірлянді над каміном. При денному світлі добре видно фактуру декору, а ввечері на блискучих гранях відбиваються вогники гірлянди. Навіть якщо на ялинці лише кілька таких куль, їхні переливи помітні серед хвої. Для домашньої ялинки з улюбленими іграшками цей набір може стати об’єднавчою деталлю. Розвісьте кулі на різній висоті між фігурками, стрічками та прикрасами з попередніх років. Повторення одного кольору допоможе зібрати різні за стилем іграшки в цілісну композицію.
+Переваги:
+- Грані декору по-різному відбивають світло залежно від кута огляду. Коли проходите повз ялинку, відблиски на кулях змінюються.
+- Діаметр 8 см дає змогу добре роздивитися фактуру навіть на густих гілках. Кулі можна повісити окремо одну від одної, щоб блиск був помітний по всій ялинці.
+- Класична кругла форма добре поєднується з іграшками різних силуетів. Поруч із кулями доречно виглядають витягнуті бурульки, зірки й невеликі фігурки.
+- Чотири кулі зручно розмістити на різних рівнях ялинки. Так улюблений відтінок повториться від верхівки до нижніх гілок.
+- Для камерної композиції достатньо кількох хвойних гілок у вазі й куль із набору. Такий декор легко розмістити на комоді або на полиці у вітальні.
+Характеристики:
+- Тип — набір ялинкових прикрас
+- Форма — куля
+- Декор — «Бите скло»
+- Діаметр кулі — 8 см
+- Кількість у наборі — 4 шт.
+- Колір — червоний, білий, білий у веселку, золотистий, сріблястий Комплектація:
+- Набір ялинкових куль «Бите скло» — 4 шт.
+- Заводське пакування</description>
+            <param name="Тип">набір ялинкових прикрас</param>
+            <param name="Форма">куля</param>
+            <param name="Декор">«Бите скло»</param>
+            <param name="Діаметр кулі">8 см</param>
+            <param name="Кількість у наборі">4 шт.</param>
+            <param name="Колір">Білий</param>
+            <param name="Діаметр, см">8</param>
+            <param name="Кількість у наборі, шт">4</param>
+            <param name="Вид">Набір іграшок</param>
         </offer>
         </offers>
     </shop>
