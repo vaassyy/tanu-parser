@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-18 21:08">
+<yml_catalog date="2026-12-19 10:41">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -622,7 +622,7 @@
         </offer>
         <offer id="8693138" available="true">
             <url>https://100grn.com.ua/shop/lihtar-perenosniy-svitlodiodniy-almina--z-poverbankom-220v/</url>
-            <price>399.00</price>
+            <price>350.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>2</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct2/5298230/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/shablon-1003-alena-kostenko-2%20(1).jpg</picture>
@@ -10247,7 +10247,7 @@ Pop It «Веселкова долонька» стане цікавим доп�
             <param name="Колірна температура">6800-7300 К</param>
             <param name="Світловий потік">1М-1050LX</param>
         </offer>
-        <offer id="8687851" available="true">
+        <offer id="8687851" available="false">
             <url>https://100grn.com.ua/shop/pled-pokrivalo-180h200-sm-kolir-miks/</url>
             <price>285.00</price>
             <currencyId>UAH</currencyId>
@@ -20495,7 +20495,7 @@ Sonic X9 має вбудований акумулятор і заряджаєт�
             <param name="Середня">діаметр - 12,5 см, висота - 10,5 см</param>
             <param name="Маленька">діаметр - 10 см, висота - 8,4 см</param>
         </offer>
-        <offer id="8693833" available="true">
+        <offer id="8693833" available="false">
             <url>https://100grn.com.ua/shop/eholot-fish-finder-portativniy-providniy-dlya-ribolovli-glibina-do-100-m-lcd-displey-datchik-7-62-m/</url>
             <price>1400.00</price>
             <currencyId>UAH</currencyId>
@@ -90044,6 +90044,116 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
 - Розмір: 23х23 см.</description>
             <param name="Кількість сторінок">6.</param>
             <param name="Розмір">23х23 см.</param>
+        </offer>
+        <offer id="8697141" available="true">
+            <url>https://100grn.com.ua/shop/hapuga-dlya-ribolovli-kvadratna-120h120-sm-4-grani-ribalska-pidyomna-sitka-z-nitki-z-rebrami-iz-zhilki-vichko-30-mm-sd/</url>
+            <price>1499.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>80</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523456/70/hapuga_vichko_70mm.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523456/16/hapuga_vichko_16mm.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523456/hapuga_zyma__(4).png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523456/hapuga_zyma__(3).jpg</picture>
+            <name>Хапуга для риболовлі квадратна 120х120 см 4 грані, рибальська підйомна сітка з нитки з ребрами із жилки (SD)</name>
+            <vendorCode>02k04p664v8</vendorCode>
+            <description>Рибальська хапуга 120х120 см являє собою конструкцію з чотирма сітчастими гранями, які утворюють єдиний об&#x27;ємний простір. Для виготовлення основного полотна використовується нитка, а ребра виконані з жилки, що надає виробу необхідної гнучкості. Особливістю моделі є квадратна основа з однаковою довжиною сторін. Сітка має рівномірну структуру, не перешкоджає проходженню води та забезпечує її природне стікання під час піднімання пристосування. Продумане поєднання ниткового полотна та ребер із жилки робить конструкцію зручною у поводженні. У складеному стані сітка займає небагато місця, що дозволяє перевозити її разом з іншим рибальським інвентарем. Модель не вимагає трудомісткого обслуговування та спеціальних умов зберігання. Використовувати пристосування слід відповідно до правил рибальства конкретної водойми.
+Переваги:
+- Чотири сітчасті грані утворюють об&#x27;ємну конструкцію з квадратною основою. Така форма забезпечує рівномірне розташування полотна в розгорнутому стані.
+- Нитковий матеріал відрізняється м&#x27;якістю та гнучкістю. Сітку зручно розправляти, складати та просушувати після контакту з водою.
+- Ребра виготовлені з жилки, яка не обтяжує сітчасте полотно. Вони допомагають підтримувати конфігурацію виробу.
+- Однаковий розмір вічок забезпечує однорідність структури сітки. Вода безперешкодно проходить крізь полотно, не затримуючись усередині конструкції.
+- Габарити 120х120 см дозволяють отримати робочу площу основи 1,44 м². Симетрична будова сприяє рівномірному розподілу натягу сітки.
+- Складана конструкція робить виріб зручним для перевезення та сезонного зберігання. У складеному вигляді хапуга не потребує багато вільного простору.
+Характеристики:
+- Вид товару: хапуга рибальська
+- Принцип роботи: підйомний
+- Форма: квадратна
+- Кількість граней: 4
+- Довжина: 120 см
+- Ширина: 120 см
+- Площа основи: 1,44 м²
+- Величина вічка: 16 мм, 20 мм, 25 мм, 30 мм, 45 мм, 50 мм, 55 мм, 60 мм, 70 мм.
+- Матеріал полотна: нитка
+- Матеріал ребер: жилка
+- Тип конструкції: складана
+- Колір: білий
+Комплектація:
+- Хапуга рибальська 120х120 см
+- Заводське упакування</description>
+            <param name="Вид товару">хапуга рибальська</param>
+            <param name="Принцип роботи">підйомний</param>
+            <param name="Форма">квадратна</param>
+            <param name="Кількість граней">4</param>
+            <param name="Довжина">120 см</param>
+            <param name="Ширина">120 см</param>
+            <param name="Площа основи">1,44 м²</param>
+            <param name="Величина вічка">16 мм, 20 мм, 25 мм, 30 мм, 45 мм, 50 мм, 55 мм, 60 мм, 70 мм.</param>
+            <param name="Матеріал полотна">нитка</param>
+            <param name="Матеріал ребер">жилка</param>
+            <param name="Тип конструкції">складана</param>
+            <param name="Колір">білий</param>
+            <param name="Кількість у наборі, шт.">1</param>
+            <param name="Розмір вічка">16 мм</param>
+            <param name="Розмір">120 х 120 см</param>
+            <param name="Тип">Різне</param>
+            <param name="Призначення">Для вилову мирної риби , Для вилову хижої риби</param>
+            <param name="Сезон">Всі сезони</param>
+        </offer>
+        <offer id="8697132" available="true">
+            <url>https://100grn.com.ua/shop/hapuga-skladana-chotirigranna-z-metalevim-karkasom-nitka-ta-grani-z-volosini-150h150-sm-vichko-1620253045-mm-sd/</url>
+            <price>1699.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>250</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/16%D0%BC%D0%BC.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/0.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/%D0%A0%D1%8B%D0%B1%D0%B0%D0%BA_%D1%81_%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D0%BF%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%BE%D0%B9_%D1%81%D0%B5%D1%82%D1%8C%D1%8E_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/07_lowering_ice_hole.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/%D0%A0%D1%8B%D0%B1%D0%B0%D0%BA_%D1%81_%D1%81%D0%B5%D1%82%D1%8C%D1%8E_%D1%83_%D0%B7%D0%B8%D0%BC%D0%BD%D0%B5%D0%B9_%D0%BF%D1%80%D0%BE%D1%80%D1%83%D0%B1%D0%B8.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/%D0%9F%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C_%D0%B2_%D0%B7%D0%B8%D0%BC%D0%BD%D0%B5%D0%B9_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%BA%D0%B5.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/%D0%9F%D1%80%D0%BE%D0%B7%D1%80%D0%B0%D1%87%D0%BD%D0%BE%D0%B5_%D1%80%D0%B5%D0%B1%D1%80%D0%BE_%D0%BF%D0%BE%D0%B4%D1%8A%D1%91%D0%BC%D0%BD%D0%BE%D0%B9_%D1%81%D0%B5%D1%82%D0%B8_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/%D0%9A%D1%80%D1%83%D0%BF%D0%BD%D1%8B%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD_%D0%BF%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BF%D0%BE%D0%B4%D0%BB%D0%B5%D0%B4%D0%BD%D0%BE%D0%B9_%D1%81%D0%B5%D1%82%D0%B8.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/%D0%A1%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D1%8B%D0%B9_%D1%83%D0%B7%D0%B5%D0%BB_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D1%91%D1%85%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%BD%D0%B5%D0%B9_%D1%81%D0%B5%D1%82%D0%B8_%D0%BD%D0%B0_%D0%BB%D1%8C%D0%B4%D1%83.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5523454/16%20%D0%BC%D0%BC/05_macro_apex_float.png</picture>
+            <name>Хапуга складана чотиригранна з металевим каркасом, нитка та грані з волосіні 150х150 см, вічко 16/20/25/30/45 мм (SD)</name>
+            <vendorCode>02k04p665v5</vendorCode>
+            <description>Конструктивною особливістю цієї хапуги є використання двох різних видів сіткового матеріалу. Нижня частина виготовлена з нитки, а для бічних граней використовується волосінь. Основою виробу служить металевий складаний каркас розміром 150 × 150 см.
+Сіткове полотно має м&#x27;яку структуру та може складатися без демонтажу окремих секцій. У лінійці представлені моделі як із дрібними, так і з великими вічками. Кожна модифікація має однакові габарити основи.
+Особливості:
+- Металеві елементи каркаса задають форму та розміри виробу;
+- Чотири бічні грані виготовлені з тонкої напівпрозорої волосіні;
+- Нитяне полотно нижньої частини відрізняється гнучкою структурою плетіння;
+- Складана будова дозволяє зменшити габарити виробу без повного розбирання конструкції;
+- Сітчаста поверхня не перешкоджає проходженню води крізь вічка;
+- Різноманітність розмірів вічка дозволяє підібрати необхідну модифікацію за технічними параметрами;
+- Усі п&#x27;ять різновидів мають однакову чотиригранну геометрію.
+Характеристики:
+- Вид виробу: Сіткова конструкція «Хапуга»;
+- Кількість бічних секцій: 4;
+- Ширина: 150 см;
+- Довжина: 150 см;
+- Тип каркаса: Складаний;
+- Матеріал основи: Нитка;
+- Матеріал граней: Волосінь;
+- Вічко: 16, 20, 25, 30 або 45 мм;
+- Колір полотна: Білий.
+Комплектація:
+- Чотиригранна хапуга — 1 шт.</description>
+            <param name="Вид виробу">Сіткова конструкція «Хапуга»</param>
+            <param name="Кількість бічних секцій">4</param>
+            <param name="Ширина">150 см</param>
+            <param name="Довжина">150 см</param>
+            <param name="Тип каркаса">Складаний</param>
+            <param name="Матеріал основи">Нитка</param>
+            <param name="Матеріал граней">Волосінь</param>
+            <param name="Вічко">16, 20, 25, 30 або 45 мм</param>
+            <param name="Колір полотна">Білий.</param>
+            <param name="Кількість у наборі, шт.">1</param>
+            <param name="Розмір вічка">16 мм</param>
+            <param name="Розмір">150 х 150 см</param>
+            <param name="Колір">Білий</param>
+            <param name="Тип">Хапуги</param>
+            <param name="Призначення">Для вилову мирної риби , Для вилову хижої риби</param>
+            <param name="Сезон">Зима</param>
         </offer>
         </offers>
     </shop>
