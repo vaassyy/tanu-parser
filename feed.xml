@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-20 10:48">
+<yml_catalog date="2026-12-20 16:07">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -5486,7 +5486,7 @@
             <param name="Крепление">Гачок</param>
             <param name="Тип лампы">Светодиодная</param>
         </offer>
-        <offer id="8696277" available="true">
+        <offer id="8696277" available="false">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-rosa-60-m-600-led-usb-pult-dk-zeleniy-provid-arshlu989/</url>
             <price>350.00</price>
             <currencyId>UAH</currencyId>
@@ -10167,7 +10167,7 @@ Pop It «Веселкова долонька» стане цікавим доп�
         </offer>
         <offer id="5522321" available="true">
             <url>https://100grn.com.ua/shop/lampochka-led-fae-3920-s-2-akkumulyatorami-18650-amn/</url>
-            <price>150.00</price>
+            <price>135.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>19</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct33/5516170/005-2.jpg</picture>
@@ -67965,7 +67965,7 @@ Clic Lux 18W — надійний вибір для тих, хто цінує я
             <param name="Працює від мережі">220-240 В</param>
             <param name="Наявність антипригарного покриття">так</param>
         </offer>
-        <offer id="5515467" available="true">
+        <offer id="5515467" available="false">
             <url>https://100grn.com.ua/shop/bagatofunktsionalna-mini-elektroskovoroda-haeger-hg-501-20-sm-750-vt-biliy/</url>
             <price>800.00</price>
             <currencyId>UAH</currencyId>
@@ -69861,7 +69861,7 @@ Clic Lux 18W — надійний вибір для тих, хто цінує я
             <param name="Тип випарника">ультразвуковий</param>
             <param name="Матеріал">ABS, PP без запаху</param>
         </offer>
-        <offer id="8682748" available="true">
+        <offer id="8682748" available="false">
             <url>https://100grn.com.ua/shop/proektsiyniy-ultrazvukoviy-zvolozhuvach-povitrya-nichnik-205/</url>
             <price>255.00</price>
             <currencyId>UAH</currencyId>
@@ -73967,7 +73967,7 @@ Baby Carriers виготовляється з поліестеру та має �
             <param name="Матеріал">м&#x27;який фліс</param>
             <param name="Розмір">24х28 см</param>
         </offer>
-        <offer id="5515523" available="true">
+        <offer id="5515523" available="false">
             <url>https://100grn.com.ua/shop/bezdrotovi-navushniki-cat-stn-28-scho-svityatsya-z-kotyachimi-vushkami/</url>
             <price>395.00</price>
             <currencyId>UAH</currencyId>
@@ -88706,6 +88706,113 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Напруга">1.5 В.</param>
             <param name="Тип живлення">алкалінове.</param>
             <param name="Призначення">годинники, медичні пристрої, калькулятори, дитячі іграшки, електронні гаджети.</param>
+        </offer>
+        <offer id="8696946" available="true">
+            <url>https://100grn.com.ua/shop/avariyna-led-lampochka-fae-3920-e27-20-vt-z-akumulyatorom-18650-dlya-osvitlennya-pid-chas-vidklyuchen/</url>
+            <price>135.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>58</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%A1%D0%B2%D0%B5%D1%82%D0%BE%D0%B4%D0%B8%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0_%D1%81_%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%BC_%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%BE%D0%BC-3.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%9B%D0%B0%D0%BC%D0%BF%D0%B0_%D1%81_%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D1%8B%D0%BC_%D1%86%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BC_%D0%B8_%D0%BA%D1%80%D1%8B%D1%88%D0%BA%D0%BE%D0%B9-1(1).jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%9E%D0%B4%D0%BD%D0%B0_%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0_%D1%81_%D0%B1%D0%B0%D1%82%D0%B0%D1%80%D0%B5%D0%B5%D0%B9_%D0%B8_%D0%BA%D1%80%D1%8B%D1%88%D0%BA%D0%BE%D0%B9-4.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%9B%D0%B0%D0%BC%D0%BF%D0%B0_%D0%B8_%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%80%D0%B0%D0%BD%D0%B4%D0%B5-4.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%9B%D0%B0%D0%BC%D0%BF%D0%B0_FAE-3920_%D1%81_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%BC_%D0%B1%D0%B0%D1%82%D0%B0%D1%80%D0%B5%D0%B9%D0%BD%D1%8B%D0%BC_%D0%BE%D1%82%D1%81%D0%B5%D0%BA%D0%BE%D0%BC-3.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%A1%D0%B2%D0%B5%D1%82%D1%8F%D1%89%D0%B0%D1%8F%D1%81%D1%8F_%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0_%D0%B8_%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-1.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct122/Folder/%D0%A2%D1%91%D0%BF%D0%BB%D1%8B%D0%B9_%D1%81%D0%B2%D0%B5%D1%82_%D0%B8_%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0(1).jpg</picture>
+            <name>Аварійна LED-лампочка FAE-3920 E27 20 Вт з акумулятором 18650 для освітлення під час відключень</name>
+            <vendorCode>02k11p154v7</vendorCode>
+            <description>Аварійна світлодіодна лампа FAE-3920 поєднує функції звичайної лампочки та резервного джерела освітлення. Під час відключення електроенергії вона автоматично переходить на живлення від акумулятора, дозволяючи продовжувати повсякденні справи навіть за відсутності електрики. Модель підійде для освітлення кухні, спальні, коридору, гаража або дачного будинку. Її можна встановити, наприклад, у стельовий світильник над обіднім столом або в торшер біля дивана. Лампа оснащена стандартним цоколем E27 і працює від мережі з напругою 90–265 В. В аварійному режимі потужність знижується до 3 Вт, завдяки чому заряд акумулятора витрачається економніше.
+Переваги:
+- Автоматичне перемикання на резервне живлення відбувається при зникненні електроенергії. Освітлення залишається доступним без необхідності шукати ліхтарик у темряві.
+- У звичайному режимі лампа працює з потужністю 20 Вт. Її можна використовувати щодня як основне джерело світла у відповідному світильнику.
+- Змінний акумулятор розташований у спеціальному відсіку на корпусі. Завдяки знімній кришці його можна замінити після завершення терміну служби.
+- Холодне біле світло підходить для освітлення робочих поверхонь і побутових приміщень. Матовий розсіювач допомагає рівномірніше розподіляти світло.
+- Стандартний різьбовий цоколь сумісний із багатьма домашніми світильниками. Для встановлення не потрібно змінювати електропроводку або купувати спеціальний патрон.
+- Повна зарядка акумулятора займає приблизно 2 години. Заявлений час автономної роботи становить 2–3 години та залежить від стану акумулятора й фактичної потужності світіння.
+Характеристики:
+- Модель — FAE-3920
+- Тип — аварійна світлодіодна лампа
+- Тип цоколя — E27
+- Номінальна потужність — 20 Вт
+- Потужність в аварійному режимі — 3 Вт
+- Робоча напруга — AC 90–265 В
+- Частота — 50/60 Гц
+- Тип акумулятора — Li-ion 18650
+- Напруга акумулятора — 3,7 В
+- Кількість акумуляторів — 1 шт.
+- Час автономної роботи —  близько 2–3 години
+- Час заряджання — близько 2 годин
+- Колірна температура — 6800–7300 К
+- Колір світіння — холодний білий
+- Заявлений ресурс роботи — до 50 000 годин
+- Колір корпусу — білий
+Комплектація:
+- LED-лампа FAE-3920 з акумулятором 18650 — 1 шт.
+- Заводське упакування.</description>
+            <param name="Модель">FAE-3920</param>
+            <param name="Тип">аварійна світлодіодна лампа</param>
+            <param name="Тип цоколя">E27</param>
+            <param name="Номінальна потужність">20 Вт</param>
+            <param name="Потужність в аварійному режимі">3 Вт</param>
+            <param name="Робоча напруга">AC 90–265 В</param>
+            <param name="Частота">50/60 Гц</param>
+            <param name="Тип акумулятора">Li-ion 18650</param>
+            <param name="Напруга акумулятора">3,7 В</param>
+            <param name="Кількість акумуляторів">1 шт.</param>
+            <param name="Час автономної роботи">близько 2–3 години</param>
+            <param name="Час заряджання">близько 2 годин</param>
+            <param name="Колірна температура">6800–7300 К</param>
+            <param name="Колір світіння">холодний білий</param>
+            <param name="Заявлений ресурс роботи">до 50 000 годин</param>
+            <param name="Колір корпусу">білий</param>
+            <param name="Комплектація">Без гачка</param>
+            <param name="Колір світіння / Колірна температура">Холодний (6000 - 9000K)</param>
+            <param name="Форма колби">Стандартна (груша)</param>
+            <param name="Призначення">Для стельових світильників , Для настільної лампи</param>
+            <param name="Особливості">З акумулятором</param>
+            <param name="Цоколь">E27</param>
+            <param name="Потужність, Вт">20</param>
+        </offer>
+        <offer id="8696278" available="true">
+            <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-rosa-60-m-600-led-usb-pult-dk-zeleniy-provid-arshlu989/</url>
+            <price>350.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>34</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct119/5523276/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/002.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct119/5523276/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9%20%D0%B1%D1%96%D0%BB%D0%B8%D0%B9/001_(16).png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct119/5523276/%D0%A0%D1%96%D0%B7%D0%BD%D0%BE%D0%BA%D0%BE%D0%BB%D1%8C%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D0%B9/002_(12).png</picture>
+            <name>Світлодіодна гірлянда «Роса» 60 м, 600 LED, USB, пульт ДК, зелений провід (ARSH/LU989)</name>
+            <vendorCode>12k01p221v1</vendorCode>
+            <description>Гірлянда «Роса» додає простору затишку та святкового настрою. Мініатюрні світлодіоди нагадують краплі роси й створюють делікатні світлові акценти в декорі. На дроті завдовжки 60 метрів розміщено 600 LED-світлодіодів. Така довжина дає змогу оформлювати протяжні композиції, прикрашати ялинку або поєднувати кілька декоративних зон однією гірляндою. Зелений дріт менш помітний серед хвойних гілок, тому увага залишається на вогниках. Модель оснащена USB-підключенням і пультом дистанційного керування. Гірлянда підійде для новорічного оформлення та затишних інтер’єрних композицій, де хочеться підкреслити деталі м’яким теплим світлом.
+Переваги:
+- Довжина 60 метрів дає простір для масштабного декорування. Одну гірлянду можна використати для протяжної світлової композиції.
+- 600 LED-світлодіодів створюють безліч світлових акцентів. Мініатюрні вогники підкреслюють форму та деталі прикрашених предметів.
+- Гірлянда гармонійно доповнює затишний інтер’єр. Воно поєднується з натуральною деревиною, текстилем і традиційним святковим декором.
+- Зелений дріт візуально губиться серед хвойних гілок. Завдяки цьому на ялинці помітнішими залишаються самі вогники, а не основа гірлянди.
+- USB-підключення робить гірлянду зручною для оформлення простору біля сумісного джерела живлення. Перед розміщенням достатньо передбачити доступ до USB-підключення.
+- Пульт ДК дозволяє керувати гірляндою на відстані. Це зручно, коли вона вже розміщена серед гілок або стала частиною декоративної композиції.
+Характеристики:
+- Тип: світлодіодна гірлянда «Роса»
+- Довжина: 60 м
+- Кількість світлодіодів: 600 LED
+- Колір світіння: теплий білий/різнобарвний
+- Колір дроту: зелений
+- Тип живлення: USB
+- Керування: пульт дистанційного керування</description>
+            <param name="Тип">світлодіодна гірлянда «Роса»</param>
+            <param name="Довжина">60 м</param>
+            <param name="Кількість світлодіодів">600 LED</param>
+            <param name="Колір світіння">теплий білий/різнобарвний</param>
+            <param name="Колір дроту">зелений</param>
+            <param name="Тип живлення">USB</param>
+            <param name="Керування">пульт дистанційного керування</param>
+            <param name="Джерело живлення">USB</param>
+            <param name="Вид">Гірлянди-нитки (String-light)</param>
+            <param name="Призначення">На вікно , На стовпи , На дерево , На будинок , На ялинку , На дах , На фасад , На камин</param>
+            <param name="Особливості">C пультом ДК</param>
+            <param name="Колір проводу">Зелений</param>
+            <param name="Кількість джерел світла, шт">600</param>
+            <param name="Кількість кольорів">1</param>
         </offer>
         </offers>
     </shop>
