@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-20 08:27">
+<yml_catalog date="2026-12-20 10:48">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -889,7 +889,7 @@
             <param name="Універсальність">підходить як для дітей, так і для дорослих, може бути використана вдома, в подорожах чи офісі.</param>
             <param name="Екологічність">виготовлена з безпечних і нетоксичних матеріалів, які відповідають сучасним стандартам якості.</param>
         </offer>
-        <offer id="8696936" available="true">
+        <offer id="8696936" available="false">
             <url>https://100grn.com.ua/shop/yalinkova-igrashka-snizhinka-velika-26-sm-pidvisna-prikrasa-dlya-yalinki-ta-rizdvyanogo-vinka-x730/</url>
             <price>50.00</price>
             <currencyId>UAH</currencyId>
@@ -25940,7 +25940,7 @@ PowerBank має сонячну батарею на лицьовій сторо�
             <param name="Матеріал">ПВХ , Плюш</param>
             <param name="Виробник">Labubu</param>
         </offer>
-        <offer id="8689757" available="true">
+        <offer id="8689757" available="false">
             <url>https://100grn.com.ua/shop/myaka-igrashka-kraybeybi-brelok-kolektsiyna-crybaby-crying-again-secret/</url>
             <price>485.00</price>
             <currencyId>UAH</currencyId>
@@ -26567,7 +26567,7 @@ PowerBank має сонячну батарею на лицьовій сторо�
         </offer>
         <offer id="8692859" available="true">
             <url>https://100grn.com.ua/shop/avtonomniy-dizelniy-obigrivach-oscar-v2010-2-8kw-chervoniy-isml/</url>
-            <price>4800.00</price>
+            <price>3850.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>217</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct118/5522312/%D0%A1%D0%B2%D1%96%D1%82%D0%BB%D0%B8%D0%B9%20%D1%87%D0%BE%D1%80%D0%BD%D0%B8%D0%B9/100_2.png</picture>
