@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21 12:53">
+<yml_catalog date="2026-12-21 23:39">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -3366,7 +3366,7 @@
         </offer>
         <offer id="8696491" available="true">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-mishura-30-m-900-led-biliy-provid-ip65-8-rezhimiv-pult-dk-tepliy-biliy-vigm30-mp/</url>
-            <price>519.00</price>
+            <price>500.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>34</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523326/%D0%92%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D0%B8%D1%81%D1%82%D1%8B%D0%B9_%D0%BF%D1%83%D0%BB%D1%8C%D1%82_%D0%BD%D0%B0_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%B5_(2).png</picture>
@@ -3487,7 +3487,7 @@
         </offer>
         <offer id="8696486" available="true">
             <url>https://100grn.com.ua/shop/girlyanda-mishura-usb-12v-50-m-1500-led-ip65-z-pultom-biliy-provid-8-rezhimiv-dlya-svyatkovogo-oformlennya-vig/</url>
-            <price>699.00</price>
+            <price>650.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>34</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523325/%D0%91%D1%96%D0%BB%D0%B8%D0%B9/%D0%A5%D0%BE%D0%BB%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D1%81%D0%B2%D0%B5%D1%82_%D0%B3%D0%B8%D1%80%D0%BB%D1%8F%D0%BD%D0%B4_%D0%B2_%D1%82%D1%91%D0%BF%D0%BB%D0%BE%D0%BC_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B5-4.png</picture>
@@ -3780,7 +3780,7 @@
         </offer>
         <offer id="8696480" available="true">
             <url>https://100grn.com.ua/shop/girlyanda-mishura-900-led-30-m-zeleniy-provid-pult-8-rezhimiv-ip65-6w-22040v-biliy-vigm-50z/</url>
-            <price>491.00</price>
+            <price>500.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>34</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523318/%D0%9A%D0%B0%D1%82%D1%83%D1%88%D0%BA%D0%B0_%D1%81_%D0%BF%D0%BE%D0%B4%D1%81%D0%B2%D0%B5%D1%82%D0%BA%D0%BE%D0%B9_%D0%B8_%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D1%8F%D0%BD%D1%8B%D0%B9_%D0%BF%D1%83%D0%BB%D1%8C%D1%82.png</picture>
@@ -3837,7 +3837,7 @@
         </offer>
         <offer id="8696471" available="true">
             <url>https://100grn.com.ua/shop/girlyanda-mishura-1500-led-50-m-zeleniy-provid-pult-8-rezhimiv-ip65-6w-22060v-tepliy-biliy-biliyvig/</url>
-            <price>606.00</price>
+            <price>650.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>34</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523315/%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D0%B9/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82_(2).jpg</picture>
@@ -4173,7 +4173,7 @@
         </offer>
         <offer id="8696453" available="true">
             <url>https://100grn.com.ua/shop/paverbank-dlya-girlyandi-31w-iz-sonyachnoyu-panellyu-akumulyatorom-1200-magod-zaryadkoyu-cherez-usb-type-c-ta-pultom-vigm74/</url>
-            <price>550.00</price>
+            <price>450.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>47</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct120/5523309/%D0%94%D0%B2%D0%B0_%D1%81%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D1%85_%D0%B0%D0%BA%D0%BA%D1%83%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%B0_%D1%83_%D0%BE%D0%BA%D0%BD%D0%B0-3.png</picture>
@@ -88935,6 +88935,127 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Витрата палива">0,23–0,51 л/год</param>
             <param name="Тип перемикача">РК-дисплей / світлодіод</param>
             <param name="Вага">9,5 кг</param>
+        </offer>
+        <offer id="8697154" available="true">
+            <url>https://100grn.com.ua/shop/avtonomniy-dizelniy-obigrivach-eko-2911-8-kvt-do-80-m-4-sopla-1224220-v-z-pultom-siniy/</url>
+            <price>4500.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>217</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%96%D0%BE%D0%B2%D1%82%D0%B8%D0%B9/%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%B8%D1%81%D1%82%D1%8B%D0%B9_%D0%BE%D0%B1%D0%BE%D0%B3%D1%80%D0%B5%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D1%83_%D1%81%D0%BD%D0%B5%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE_%D0%BA%D0%B5%D0%BC%D0%BF%D0%B5%D1%80%D0%B0-9.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%96%D0%BE%D0%B2%D1%82%D0%B8%D0%B9/%D0%96%D1%91%D0%BB%D1%82%D1%8B%D0%B9_%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%BE%D0%BD%D0%B0%D0%B3%D1%80%D0%B5%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D1%81_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D1%8C%D0%BC%D1%8F_%D1%81%D0%BE%D0%BF%D0%BB%D0%B0%D0%BC%D0%B8.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9_EKO_%D1%83_%D0%B7%D0%B8%D0%BC%D0%BD%D0%B5%D0%B3%D0%BE_%D0%BA%D0%B5%D0%BC%D0%BF%D0%B5%D1%80%D0%B0.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9_%D0%B0%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82_%D0%BD%D0%B0_%D0%B1%D0%B5%D0%BB%D0%BE%D0%BC_%D1%84%D0%BE%D0%BD%D0%B5.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9_%D0%BF%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82_%D1%81_%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%BC_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%D0%BE%D0%BC.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9_%D0%BF%D1%80%D0%B8%D0%B1%D0%BE%D1%80_%D1%81_%D0%B7%D0%B5%D0%BB%D1%91%D0%BD%D1%8B%D0%BC_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%D0%BE%D0%BC.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9_%D0%B0%D0%BF%D0%BF%D0%B0%D1%80%D0%B0%D1%82_%D1%81_%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%D1%8E_%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%9E%D0%BA%D0%BD%D0%BE_%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D1%8F_%D1%82%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%B0_%D1%81%D0%B8%D0%BD%D0%B5%D0%B3%D0%BE_EKO_%D0%B2_%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B9.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A1%D0%B8%D0%BD%D0%B8%D0%B9_EKO_2911_%D0%B2_%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B9.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%97%D0%B0%D0%B4%D0%BD%D1%8F%D1%8F_%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C_EKO_2911_%D0%BD%D0%B0_%D0%B2%D0%B5%D1%80%D1%81%D1%82%D0%B0%D0%BA%D0%B5.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%92%D0%B5%D1%80%D1%85%D0%BD%D0%B8%D0%B9_%D1%80%D0%B0%D0%BA%D1%83%D1%80%D1%81_%D1%81%D0%B8%D0%BD%D0%B5%D0%B3%D0%BE_%D0%BE%D0%B1%D0%BE%D0%B3%D1%80%D0%B5%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F_EKO.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523460/%D0%A7%D0%B8%D1%81%D1%82%D1%8B%D0%B5_%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D0%B8%D1%81%D1%82%D1%8B%D0%B5_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%BE%D0%B2%D0%BE%D0%B4%D1%8B.png</picture>
+            <name>Автономний дизельний обігрівач EKO 2911 8 кВт до 80 м², 4 сопла, 12/24/220 В, з пультом</name>
+            <vendorCode>01k07p229v2</vendorCode>
+            <description>Дизельний обігрівач EKO 2911 — портативний повітряний нагрівач потужністю 8 кВт із чотирма вихідними соплами. Конструкція дозволяє під&#x27;єднувати повітроводи для розподілу нагрітого повітря між різними ділянками приміщення. Прилад стане в пригоді в гаражі, автомайстерні або господарській будівлі без централізованого опалення. Наприклад, з його допомогою можна організувати подавання теплого повітря до верстака та місця обслуговування автомобіля.
+Обігрівач працює на дизельному пальному та потребує електроживлення від відповідного джерела напругою 12, 24 або 220 В. Заявлена площа обігріву становить до 80 м² і залежить від теплоізоляції приміщення. Під час встановлення необхідно передбачити відведення вихлопних газів назовні згідно з інструкцією.
+Переваги:
+- Чотири сопла дозволяють розподіляти тепле повітря між кількома робочими зонами. Напрямок потоків можна організувати за допомогою відповідних повітроводів.
+- Робочі параметри відображаються на цифровому екрані. Для зміни налаштувань передбачені кнопки на передній панелі.
+- Дистанційний пульт дає можливість керувати приладом на відстані. Це зручно, коли обігрівач розташований в іншій частині приміщення.
+- Підтримка різних варіантів електроживлення розширює можливості підключення. Прилад можна використовувати за наявності відповідного джерела живлення.
+- Верхня ручка спрощує перенесення обігрівача. Після вимкнення та повного охолодження його можна перемістити до іншого місця використання.
+- Заливна горловина паливного бака знаходиться зверху. Для заправлення не потрібно розбирати корпус або знімати бічні панелі.
+Характеристики:
+- Бренд: EKO
+- Модель: 2911
+- Тип: автономний повітряний обігрівач
+- Пальне: дизельне
+- Потужність: 8 кВт
+- Заявлена площа обігріву: до 80 м²
+- Напруга живлення: 12/24/220 В
+- Робоча температура: від −50 до +50 °C
+- Кількість вихідних сопел: 4
+- Керування: кнопкове, дистанційне
+- Дисплей: є
+- Матеріал корпусу: алюміній
+- Ручка для перенесення: є
+- Розташування паливної горловини: верхнє
+- Розміри: 41,5 × 24,5 × 30 см
+- Колір: синій, жовтий
+Комплектація:
+- Дизельний обігрівач EKO 2911
+- Заводське упакування</description>
+            <param name="Бренд">EKO</param>
+            <param name="Модель">2911</param>
+            <param name="Тип">автономний повітряний обігрівач</param>
+            <param name="Пальне">дизельне</param>
+            <param name="Потужність">8 кВт</param>
+            <param name="Заявлена площа обігріву">до 80 м²</param>
+            <param name="Напруга живлення">12/24/220 В</param>
+            <param name="Робоча температура">від −50 до +50 °C</param>
+            <param name="Кількість вихідних сопел">4</param>
+            <param name="Керування">кнопкове, дистанційне</param>
+            <param name="Дисплей">є</param>
+            <param name="Матеріал корпусу">алюміній</param>
+            <param name="Ручка для перенесення">є</param>
+            <param name="Розташування паливної горловини">верхнє</param>
+            <param name="Розміри">41,5 × 24,5 × 30 см</param>
+            <param name="Колір">синій, жовтий</param>
+            <param name="Номінальна напруга, В">12 , 24 , 220</param>
+            <param name="Опалювальна потужність, кВт">8</param>
+        </offer>
+        <offer id="8697150" available="true">
+            <url>https://100grn.com.ua/shop/avariyna-led-lampa-dlya-domu-ta-kempingu-z-gachkom-dlya-pidvishuvannya-fae-3920-e27-20-vt-z-1-akumulyatorom-18650-ta-usb/</url>
+            <price>135.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>103</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/%D0%9F%D1%8F%D1%82%D0%B0.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/generated-image-bfe5281d-f722-4d42-b5e5-471cc4d72530.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/generated-image-a8d3edec-8882-4d77-9342-6e5d27e76a7e.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/generated-image-a37820e0-6142-4d4d-8b9f-a86947606669.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/generated-image-ea265085-9b34-48e9-ab87-d5600fab2516.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/generated-image-50ffb5d5-29ea-4810-9fa3-4b85489bf2fc.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct123/5523457/generated-image-3b15bf63-a91e-4541-b312-5405bf1cf4ff.png</picture>
+            <name>Аварійна LED-лампа для дому та кемпінгу з гачком для підвішування FAE-3920 20 Вт з 1 акумулятором 18650 та USB</name>
+            <vendorCode>02k11p154v8</vendorCode>
+            <description>Переносна LED-лампа FAE-3920 із USB-заряджанням забезпечує освітлення в місцях, де немає доступу до електромережі. Завдяки акумуляторному живленню її можна використовувати в гаражі, майстерні, туристичному наметі або підсобному приміщенні.
+Конструкція передбачає знімний елемент живлення формату 18650, розташований в окремому відсіку. У нижній частині корпусу встановлений металевий гачок, за допомогою якого лампу можна закріпити на перекладині, петлі або іншій відповідній опорі, залишивши руки вільними для роботи.
+Особливості:
+- Робота від зарядженого акумулятора без підключення до розетки;
+- USB-інтерфейс для поповнення заряду;
+- Матова колба для розсіяного освітлення;
+- Холодне біле світіння для виконання побутових завдань;
+- Змінна конструкція акумулятора спрощує обслуговування лампочки;
+Характеристики:
+- Модель: FAE-3920;
+- Вид лампи: світлодіодна;
+- Призначення: аварійне та переносне освітлення;
+- Номінальна потужність: 20 Вт;
+- Живлення: акумулятор Li-Ion 18650;
+- Комплектність акумуляторів: 1 шт.;
+- Інтерфейс заряджання: USB;
+- Колір світла: холодний білий;
+- Колір: білий;
+- Гачок для підвішування: так;
+Комплектація:
+- Акумуляторна лампа FAE-3920;
+- Акумулятор 18650 — 1 шт.;
+- Гачок;
+- USB-кабель;</description>
+            <param name="Модель">FAE-3920</param>
+            <param name="Вид лампи">світлодіодна</param>
+            <param name="Призначення">аварійне та переносне освітлення</param>
+            <param name="Номінальна потужність">20 Вт</param>
+            <param name="Живлення">акумулятор Li-Ion 18650</param>
+            <param name="Комплектність акумуляторів">1 шт.</param>
+            <param name="Інтерфейс заряджання">USB</param>
+            <param name="Колір світла">холодний білий</param>
+            <param name="Колір">білий</param>
+            <param name="Гачок для підвішування">так</param>
+            <param name="Комплектація">З гачком</param>
+            <param name="Колір світіння / Колірна температура">Холодний (6000 - 9000K)</param>
+            <param name="Форма колби">Стандартна (груша)</param>
+            <param name="Особливості">З акумулятором</param>
+            <param name="Потужність, Вт">20</param>
         </offer>
         </offers>
     </shop>
