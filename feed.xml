@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-21 23:39">
+<yml_catalog date="2026-12-22 12:38">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -56599,7 +56599,7 @@ Chongming CM96 – це інструмент, який підходить дл�
             <param name="Джерело живлення">240 В, змінний струм 50 ~ 60 Гц.</param>
             <param name="Особливості">не потребує хімічних засобів, вакуумний механізм для збору паразитів.</param>
         </offer>
-        <offer id="5517334" available="true">
+        <offer id="5517334" available="false">
             <url>https://100grn.com.ua/shop/portativne-rozkladne-potriyne-dzerkalo-dlya-makiyazhu-z-led-pidsvichuvannyam-22-lampi-biliy/</url>
             <price>295.00</price>
             <currencyId>UAH</currencyId>
@@ -65846,7 +65846,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розміри в упаковці">20 x 13 x 4.5 см</param>
             <param name="Матеріал">Пластик</param>
         </offer>
-        <offer id="8684299" available="true">
+        <offer id="8684299" available="false">
             <url>https://100grn.com.ua/shop/magnitna-mashinka-transformer-screechers-skricher-2-2014-magnus-pomarancheviy/</url>
             <price>150.00</price>
             <currencyId>UAH</currencyId>
