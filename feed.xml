@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-23 12:12">
+<yml_catalog date="2026-12-23 22:01">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -2845,7 +2845,7 @@
             <param name="Довжина драбини">140 см</param>
             <param name="Застосування">оформлення приміщень до зимових свят</param>
         </offer>
-        <offer id="8696559" available="true">
+        <offer id="8696559" available="false">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-mishura-200-m-6000-led-ip65-8-rezhimiv-zeleniy-provid-pult-dk-tepliy-biliy-vigm-53z/</url>
             <price>2099.00</price>
             <currencyId>UAH</currencyId>
@@ -25754,7 +25754,7 @@ PowerBank має сонячну батарею на лицьовій сторо�
             <param name="Різновид">Брелоки</param>
             <param name="Стать дитини">Хлопчик , Дівчинка</param>
         </offer>
-        <offer id="8692898" available="true">
+        <offer id="8692898" available="false">
             <url>https://100grn.com.ua/shop/brelok-syurpriz-labubu-kolektsiyniy-rayduzhniy-17sm-seriya-6-ox/</url>
             <price>355.00</price>
             <currencyId>UAH</currencyId>
@@ -42887,7 +42887,7 @@ PC-2803 ідеально підходить як для побутового, т
             <param name="Вид">Маски</param>
             <param name="Захист від перегріву">Так</param>
         </offer>
-        <offer id="8688675" available="true">
+        <offer id="8688675" available="false">
             <url>https://100grn.com.ua/shop/dityachi-naduvni-narukavniki-sonechko-dlya-plavannya-v-baseyni-ta-na-plyazhi/</url>
             <price>48.00</price>
             <currencyId>UAH</currencyId>
@@ -61046,7 +61046,7 @@ Mastertool — надійне рішення для точних і акурат
 - Матеріали легко чистяться, що дозволяє зберегти свіжий зовнішній вигляд без складних процедур.
 - Ідеально поєднується з різними стилями інтер&#x27;єру, додаючи шарм і особливий настрій.</description>
         </offer>
-        <offer id="5515963" available="true">
+        <offer id="5515963" available="false">
             <url>https://100grn.com.ua/shop/smart-godinnik-smart-watch-y68-krokomir-pidrahunok-kaloriy-koloroviy-ekran-chorniy/</url>
             <price>150.00</price>
             <currencyId>UAH</currencyId>
@@ -85186,7 +85186,7 @@ LED-підсвітка та нічний режим
         </offer>
         <offer id="8691760" available="true">
             <url>https://100grn.com.ua/shop/korobka-organayzer-dlya-nazhivki-5-v-1-27x17x26-sm-chervoniy/</url>
-            <price>650.00</price>
+            <price>920.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>318</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/_imports/6790557508_korobka-organajzer-dlya.jpg</picture>
@@ -85215,7 +85215,7 @@ LED-підсвітка та нічний режим
         </offer>
         <offer id="8691759" available="true">
             <url>https://100grn.com.ua/shop/korobka-organayzer-dlya-nazhivki-5-v-1-27x17x26-sm-zhovtiy/</url>
-            <price>650.00</price>
+            <price>920.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>318</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/_imports/6790556007_korobka-organajzer-dlya.jpg</picture>
@@ -85244,7 +85244,7 @@ LED-підсвітка та нічний режим
         </offer>
         <offer id="8691758" available="true">
             <url>https://100grn.com.ua/shop/korobka-organayzer-dlya-nazhivki-5-v-1-27x17x26-sm-temno-siniy/</url>
-            <price>965.00</price>
+            <price>920.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>318</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/_imports/6790554678_korobka-organajzer-dlya.jpg</picture>
