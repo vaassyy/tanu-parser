@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-24 12:22">
+<yml_catalog date="2026-12-24 22:02">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -9272,7 +9272,7 @@ Pop It «Веселкова долонька» стане цікавим доп�
             <param name="Колір">Випадкові</param>
             <param name="Матеріал верху">Екошкіра</param>
         </offer>
-        <offer id="8693583" available="true">
+        <offer id="8693583" available="false">
             <url>https://100grn.com.ua/shop/regulovani-ganteli-z-regulovanoyu-vagoyu-do-24--48-kg-226/</url>
             <price>4300.00</price>
             <currencyId>UAH</currencyId>
@@ -45453,7 +45453,7 @@ PC-2803 ідеально підходить як для побутового, т
             <param name="Максимальний тиск">100 PSI</param>
             <param name="Сумісність клапанів">FV (Presta), AV (Schrader)</param>
         </offer>
-        <offer id="8686734" available="true">
+        <offer id="8686734" available="false">
             <url>https://100grn.com.ua/shop/karusel-dlya-spetsiy-spice-carousel-kuhonniy-organayzer-pidstavka-dlya-pryanoschiv/</url>
             <price>550.00</price>
             <currencyId>UAH</currencyId>
@@ -49535,7 +49535,7 @@ Glider значно полегшує процес миття та забезпе
             <param name="Матеріал">плюш</param>
             <param name="Розмір">110×160 см</param>
         </offer>
-        <offer id="5518262" available="true">
+        <offer id="5518262" available="false">
             <url>https://100grn.com.ua/shop/universalniy-banniy-nabir-rushnikiv-z-povyazkoyu-ta-mochalkoyu-malloory-home-6635610200-70h140-pomarancheviy-vot/</url>
             <price>550.00</price>
             <currencyId>UAH</currencyId>
@@ -55941,7 +55941,7 @@ Chongming CM96 – це інструмент, який підходить дл�
             <param name="Матеріал леза">Нержавіюча сталь.</param>
             <param name="Розмір">22 см.</param>
         </offer>
-        <offer id="5515182" available="true">
+        <offer id="5515182" available="false">
             <url>https://100grn.com.ua/shop/karusel-dlya-spetsiy-spice-carousel-kuhonniy-organayzer-pidstavka-dlya-pryanoschiv-16-emnostey/</url>
             <price>715.00</price>
             <currencyId>UAH</currencyId>
@@ -89180,6 +89180,77 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Розміри">13 x 10 x 4.5 см</param>
             <param name="Кількість джойстиків">2</param>
             <param name="Вага">0,509 кг</param>
+        </offer>
+        <offer id="8693584" available="true">
+            <url>https://100grn.com.ua/shop/regulovani-ganteli-z-regulovanoyu-vagoyu-do-24--48-kg-226/</url>
+            <price>5999.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>91</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/%D0%9F%D1%8F%D1%82%D0%B01.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/8.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/40%20%D0%BA%D0%B3/%D0%9F%D1%8F%D1%82%D0%B02.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/2.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/7.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/6.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/3.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/4.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct108/5522622/24%20%D0%BA%D0%B3/5.jpg</picture>
+            <name>Регульована автоматична набірна гантеля з регульованою вагою (226)</name>
+            <vendorCode>02k06p071v1</vendorCode>
+            <description>Регульовані гантелі до 40 кг створені для тих, хто цінує контроль над навантаженням без зайвого простору в кімнаті. Конструкція виглядає цілісною та продуманою: компактна підставка утримує всі вагові блоки в чіткому порядку, а самі гантелі мають сучасний, масивний вигляд із плавними лініями. Вага змінюється одним рухом руки — це добре видно по поворотному механізму з маркуванням, що дозволяє швидко підібрати потрібне навантаження під вправу. Такий формат зручний як для домашніх тренувань, так і для невеликих залів, де важлива економія місця та швидкість переходу між підходами.
+Особливості:
+- Кожен диск інтегрований у систему фіксації, що дозволяє змінювати вагу без зняття або додавання окремих млинців вручну
+- Поворотний селектор із чіткими позначками забезпечує швидке перемикання навантаження прямо під час тренування
+- Компактна база утримує гантелі стабільно, зменшуючи ризик випадкового зміщення або падіння
+- Рукоятка має рифлену металеву поверхню, яка покращує зчеплення навіть при інтенсивних підходах
+- Конструкція корпусу дисків виконана з ударостійкого матеріалу, що знижує шум при контакті з підставкою
+- Система блокування не дозволяє випадково змінити вагу під час виконання вправ
+- Форма дисків оптимізована так, щоб гантелі не котилися по підлозі
+- Механізм зміни ваги працює плавно, без заїдань, що помітно під час регулярного використання
+- Максимальне навантаження до 40 кг дозволяє охопити широкий спектр вправ — від легких розминок до силових підходів
+Характеристики:
+- Вага набору: 24 / 40 кг
+- Тип регулювання: поворотний механізм (селекторна система)</description>
+            <param name="Вага набору">24 / 40 кг</param>
+            <param name="Тип регулювання">поворотний механізм (селекторна система)</param>
+            <param name="Вага, кг">40</param>
+            <param name="Тип">Набірні</param>
+            <param name="Клас">Домашні , Професійні</param>
+            <param name="Вид замка">Автоматичний</param>
+        </offer>
+        <offer id="8686735" available="true">
+            <url>https://100grn.com.ua/shop/karusel-dlya-spetsiy-spice-carousel-kuhonniy-organayzer-pidstavka-dlya-pryanoschiv/</url>
+            <price>645.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>19</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct81/5519094/novyjproekt-2024-11-13t135453.849.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct81/5519094/shablon-1003-alena-kostenko-1%20(2).jpg</picture>
+            <name>Карусель для спецій Spice Carousel кухонний органайзер, підставка для прянощів</name>
+            <vendorCode>10k10p029v1</vendorCode>
+            <description>Підставка карусель для зберігання спецій Spice Carousel допоможе позбавитися неспокійного пошуку потрібної спеції в кухонній шафі! Тепер під рукою у вас будуть найважливіші ароматні спеції. Підставка містить скляні ємності для інгредієнтів від анісу до кориці. Баночки щільно і надійно закриваються, а всередині кожного є дозатор. Кожна баночка вкладається в комірку з гумовим захистом. Основна конструкція виконана з нержавіючої сталі, а основа підставки забезпечена нековзними ніжками.
+Підставка для спецій, що обертається, мають міцну конструкцію і дозволяють економити простір. Якісні матеріали забезпечують приємний зовнішній вигляд та довговічність. Розмір баночок: 9,5 х 4,5 см.
+Переваги каруселі для спецій Spice Carousel:
+- З підставкою для спецій всі необхідні приправи будуть під рукою
+- Завдяки прозорості ємностей можна побачити вміст і переконатися, що ви взяли саме те, що хотіли.
+- Якщо зберігати приправу в відкритих пакетиках, то з часом вона втрачає свій аромат. Скляні баночки для приправ зберігають їх смак і аромат.
+Характеристика 12 ємностей:
+- Висота підставки: 21 см.
+- Діаметр підставки: 20 см.
+- Матеріал ємностей: скло/нержавіюча сталь.
+- Матеріал підставки: нержавіюча сталь.
+- Місткість: 12 шт.
+Характеристика 16 ємностей:
+- Висота: 30 см.
+- Діаметр: 20 см.
+- Матеріал ємностей: скло/нержавіюча сталь.
+- Матеріал підставки: нержавіюча сталь.
+- Місткість: 16 шт.
+Характеристика 20 ємностей:
+- Висота підставки: 33,5 см.
+- Діаметр підставки: 20 см.
+- Матеріал ємностей: скло/нержавіюча сталь.
+- Матеріал підставки: нержавіюча сталь.
+- Місткість: 20 шт.</description>
         </offer>
         </offers>
     </shop>
