@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-25 12:04">
+<yml_catalog date="2026-12-25 21:56">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -59073,7 +59073,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір колеса">5,5 см</param>
             <param name="Матеріал">Нейлон, Поліпропілен, Алюміній</param>
         </offer>
-        <offer id="5516958" available="false">
+        <offer id="5516958" available="true">
             <url>https://100grn.com.ua/shop/karabin-z-gvintovoyu-muftoyu-177-z-fiksatorom-8/</url>
             <price>28.00</price>
             <currencyId>UAH</currencyId>
@@ -59083,7 +59083,7 @@ Mastertool — надійне рішення для точних і акурат
             <name>Карабін з гвинтовою муфтою №177 (з фіксатором) №8</name>
             <vendorCode>04k02p037v4</vendorCode>
         </offer>
-        <offer id="5516956" available="false">
+        <offer id="5516956" available="true">
             <url>https://100grn.com.ua/shop/vyazaniy-polipropilenoviy-shnur-motok--55-diametr-4-mm-15-metriv-2021/</url>
             <price>120.00</price>
             <currencyId>UAH</currencyId>
@@ -59121,7 +59121,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Питома густина">0,91.</param>
             <param name="Вироби досить морозостійкі">можуть вільно експлуатуватися при температурах до -60°С.</param>
         </offer>
-        <offer id="5516954" available="false">
+        <offer id="5516954" available="true">
             <url>https://100grn.com.ua/shop/bezdrotovi-navushniki-cat-stn-28-scho-svityatsya-z-kotyachimi-vushkami-biryuzoviy/</url>
             <price>395.00</price>
             <currencyId>UAH</currencyId>
@@ -59187,7 +59187,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір">175 x 200 x 75 мм</param>
             <param name="Вага">240 гр.</param>
         </offer>
-        <offer id="5516953" available="false">
+        <offer id="5516953" available="true">
             <url>https://100grn.com.ua/shop/bezdrotovi-navushniki-cat-stn-28-scho-svityatsya-z-kotyachimi-vushkami-chorniy/</url>
             <price>395.00</price>
             <currencyId>UAH</currencyId>
@@ -59254,7 +59254,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір">175 x 200 x 75 мм</param>
             <param name="Вага">240 гр.</param>
         </offer>
-        <offer id="5516615" available="false">
+        <offer id="5516615" available="true">
             <url>https://100grn.com.ua/shop/dityacha-igrashka-antistres-lapka-skvish-2409-22-v-asortimenti/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59281,7 +59281,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір">6*5*2.2 см</param>
             <param name="Вага">35 г</param>
         </offer>
-        <offer id="5516614" available="false">
+        <offer id="5516614" available="true">
             <url>https://100grn.com.ua/shop/dityacha-igrashka-antistres-lapka-skvish-2409-21-v-asortimenti/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59309,7 +59309,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір">7,5 см</param>
             <param name="Вага">55 г.</param>
         </offer>
-        <offer id="5516613" available="false">
+        <offer id="5516613" available="true">
             <url>https://100grn.com.ua/shop/dityacha-igrashka-antistres-lapka-skvish--2409-23-v-asortimenti/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59338,7 +59338,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір">7,5 см</param>
             <param name="Вага">45 г</param>
         </offer>
-        <offer id="8684882" available="false">
+        <offer id="8684882" available="true">
             <url>https://100grn.com.ua/shop/dityacha-igrashka-antistres-lapka-skvish-2409-21-z-bantikom/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59364,7 +59364,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Вага">55 г</param>
             <param name="Матеріал">гіпоалергенний, безпечний для дітей</param>
         </offer>
-        <offer id="8684878" available="false">
+        <offer id="8684878" available="true">
             <url>https://100grn.com.ua/shop/dityacha-igrashka-antistres-lapka-skvish--2409-23/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59396,7 +59396,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір">7,5 см</param>
             <param name="Вага">45 г.</param>
         </offer>
-        <offer id="8684841" available="false">
+        <offer id="8684841" available="true">
             <url>https://100grn.com.ua/shop/dityacha-igrashka-antistres-lapka-skvish-2409-22-75-sm/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59421,7 +59421,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Матеріал">Силікон</param>
             <param name="Розмір">7,5 см</param>
         </offer>
-        <offer id="8684945" available="false">
+        <offer id="8684945" available="true">
             <url>https://100grn.com.ua/shop/svitlodiodna-usb-led-girlyanda-xmas-rosa-10-metriv-k-217/</url>
             <price>120.00</price>
             <currencyId>UAH</currencyId>
@@ -59456,7 +59456,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Термін служби світлодіодів">до 20 000 годин.</param>
             <param name="Температура експлуатації">від -10°C до +40°C.</param>
         </offer>
-        <offer id="8684943" available="false">
+        <offer id="8684943" available="true">
             <url>https://100grn.com.ua/shop/svitlodiodna-usb-led-girlyanda-xmas-rosa-5-metriv-k-213/</url>
             <price>100.00</price>
             <currencyId>UAH</currencyId>
@@ -59491,7 +59491,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Термін служби світлодіодів">до 20 000 годин.</param>
             <param name="Температура експлуатації">від -10°C до +40°C.</param>
         </offer>
-        <offer id="8684941" available="false">
+        <offer id="8684941" available="true">
             <url>https://100grn.com.ua/shop/svitlodiodna-usb-led-girlyanda-xmas-rosa-3-metri-k-213/</url>
             <price>90.00</price>
             <currencyId>UAH</currencyId>
@@ -59528,7 +59528,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Термін служби світлодіодів">до 20 000 годин.</param>
             <param name="Температура експлуатації">від -10°C до +40°C.</param>
         </offer>
-        <offer id="5516771" available="false">
+        <offer id="5516771" available="true">
             <url>https://100grn.com.ua/shop/chayna-figurka-pisyayuchiy-hlopchik/</url>
             <price>10.00</price>
             <currencyId>UAH</currencyId>
@@ -59543,7 +59543,7 @@ Mastertool — надійне рішення для точних і акурат
 - Виготовлена з якісної кераміки.
 - Стане оригінальним подарунком для колекціонерів і любителів чаю.</description>
         </offer>
-        <offer id="5516794" available="false">
+        <offer id="5516794" available="true">
             <url>https://100grn.com.ua/shop/konstruktor-sluban-m38-b0921-transport-i-figurka-vid-111-detaley/</url>
             <price>250.00</price>
             <currencyId>UAH</currencyId>
@@ -59572,7 +59572,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Упаковка">коробка.</param>
             <param name="Розмір упаковки">24 х 14 х 4,5 см.</param>
         </offer>
-        <offer id="5516799" available="false">
+        <offer id="5516799" available="true">
             <url>https://100grn.com.ua/shop/gra-veseliy-tramplin-6846-2v1-mashinki-u-nabori-2-kolori/</url>
             <price>690.00</price>
             <currencyId>UAH</currencyId>
@@ -59599,7 +59599,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Розмір іграшки">39,8 х 44,6 х 19,5 см</param>
             <param name="Розмір коробки">43,7 х 11 х 30,6 см</param>
         </offer>
-        <offer id="5516946" available="false">
+        <offer id="5516946" available="true">
             <url>https://100grn.com.ua/shop/dityacha-zaspokiyliva-myaka-igrashka-nichnik-dlya-snu-z-funktsieyu-dihannya-kazkova-vidra-svitlo-siriy-ha-400/</url>
             <price>100.00</price>
             <currencyId>UAH</currencyId>
@@ -59623,7 +59623,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Тип">М&#x27;яка іграшка</param>
             <param name="Висота іграшки, см">20</param>
         </offer>
-        <offer id="5516944" available="false">
+        <offer id="5516944" available="true">
             <url>https://100grn.com.ua/shop/dityacha-zaspokiyliva-myaka-igrashka-nichnik-dlya-snu-z-funktsieyu-dihannya-kazkova-vidra-siriy-ha-400/</url>
             <price>100.00</price>
             <currencyId>UAH</currencyId>
@@ -59647,7 +59647,7 @@ Mastertool — надійне рішення для точних і акурат
             <param name="Тип">М&#x27;яка іграшка</param>
             <param name="Висота іграшки, см">20</param>
         </offer>
-        <offer id="5516942" available="false">
+        <offer id="5516942" available="true">
             <url>https://100grn.com.ua/shop/dityacha-rozvivayucha-kreativna-mozaika-stikerna-my-mosaics-divchinka-zi-skakalkoyu/</url>
             <price>90.00</price>
             <currencyId>UAH</currencyId>
@@ -59673,7 +59673,7 @@ Mastertool — надійне рішення для точних і акурат
 Характеристики:
 - Розмір: 0,3 х 22 х 29 см</description>
         </offer>
-        <offer id="5516941" available="false">
+        <offer id="5516941" available="true">
             <url>https://100grn.com.ua/shop/dityacha-rozvivayucha-kreativna-mozaika-stikerna-my-mosaics-straus/</url>
             <price>90.00</price>
             <currencyId>UAH</currencyId>
