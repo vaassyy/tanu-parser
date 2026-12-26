@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-26 11:40">
+<yml_catalog date="2026-12-26 20:49">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -1124,7 +1124,7 @@
             <param name="Вид спального мішка">Ковдра</param>
             <param name="Особливості">З підголівником</param>
         </offer>
-        <offer id="8696886" available="true">
+        <offer id="8696886" available="false">
             <url>https://100grn.com.ua/shop/nabir-yalinkovih-igrashok-12-sht-7-sm-kuli-3-vidiv-z-matovim-glyantsevim-pokrittyam-ta-bliskitkami-x730/</url>
             <price>299.00</price>
             <currencyId>UAH</currencyId>
@@ -44251,7 +44251,7 @@ PC-2803 ідеально підходить як для побутового, т
             <param name="Вид конструктору">№8031</param>
             <param name="Кількість деталей">138</param>
         </offer>
-        <offer id="5519239" available="true">
+        <offer id="5519239" available="false">
             <url>https://100grn.com.ua/shop/mashinka-dlya-strizhki-volossya-profesiyna-vgr-v-925-bezdrotova-akumulyatorna/</url>
             <price>395.00</price>
             <currencyId>UAH</currencyId>
