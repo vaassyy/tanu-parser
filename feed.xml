@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-27 21:27">
+<yml_catalog date="2026-12-28 14:08">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -1690,7 +1690,7 @@
             <param name="Час роботи від акумулятора">до 80 годин</param>
             <param name="Матеріал">пластик</param>
         </offer>
-        <offer id="8686478" available="true">
+        <offer id="8686478" available="false">
             <url>https://100grn.com.ua/shop/myaka-plyusheva-igrashka-podushka-obiymashka-gusak/</url>
             <price>245.00</price>
             <currencyId>UAH</currencyId>
@@ -2102,7 +2102,7 @@
             <param name="Кількість у наборі, шт">12</param>
             <param name="Вид">Набір іграшок</param>
         </offer>
-        <offer id="8696820" available="true">
+        <offer id="8696820" available="false">
             <url>https://100grn.com.ua/shop/yalinkovi-prikrasi-novorichniy-dekor-igrashki-na-yalinku-nabir-kul-3-vidi-12-sht-o5-sm-x730/</url>
             <price>145.00</price>
             <currencyId>UAH</currencyId>
@@ -2235,7 +2235,7 @@
             <param name="Діаметр, см">6</param>
             <param name="Кількість у наборі, шт">36</param>
         </offer>
-        <offer id="8696834" available="true">
+        <offer id="8696834" available="false">
             <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-dlya-svyatkovogo-dekoru-12-sht-o-3-sm-3-vidi-pokrittya-myaka-upakovka-x730/</url>
             <price>68.00</price>
             <currencyId>UAH</currencyId>
@@ -2279,7 +2279,7 @@
             <param name="Діаметр, см">3</param>
             <param name="Кількість у наборі, шт">12</param>
         </offer>
-        <offer id="8696790" available="true">
+        <offer id="8696790" available="false">
             <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-bite-sklo-4-sht-o-8-sm-bliskuchi-prikrasi-dlya-yalinki-x730/</url>
             <price>160.00</price>
             <currencyId>UAH</currencyId>
@@ -2317,7 +2317,7 @@
             <param name="Кількість у наборі, шт">4</param>
             <param name="Вид">Набір іграшок</param>
         </offer>
-        <offer id="8696838" available="true">
+        <offer id="8696838" available="false">
             <url>https://100grn.com.ua/shop/nabir-yalinkovih-kul-luska-3-sht-o-10-sm-z-bliskuchoyu-relefnoyu-poverhneyu-dlya-svyatkovogo-dekoru-chervoniy-x730/</url>
             <price>180.00</price>
             <currencyId>UAH</currencyId>
@@ -2362,7 +2362,7 @@
             <param name="Діаметр, см">10</param>
             <param name="Кількість у наборі, шт">3</param>
         </offer>
-        <offer id="8696785" available="true">
+        <offer id="8696785" available="false">
             <url>https://100grn.com.ua/shop/yalinkovi-kuli-z-dribnim-fakturnim-dekorom-10-sm-nabir-3-sht-chervoniy-x730/</url>
             <price>180.00</price>
             <currencyId>UAH</currencyId>
@@ -6248,7 +6248,7 @@
             <param name="Температурне застосування">Без нагрівання.</param>
             <param name="Кількість в упаковці, шт">50</param>
         </offer>
-        <offer id="8686673" available="true">
+        <offer id="8686673" available="false">
             <url>https://100grn.com.ua/shop/rozkladachka-turistichna--chohol-nato--1806045-sm/</url>
             <price>1200.00</price>
             <currencyId>UAH</currencyId>
@@ -22332,7 +22332,7 @@ OLD Ghost відомий серед любителів азійської тех
             <param name="Сезон">всесезонний</param>
             <param name="Колір">Сірий</param>
         </offer>
-        <offer id="8693325" available="true">
+        <offer id="8693325" available="false">
             <url>https://100grn.com.ua/shop/paroochisnik-4000vt-zepline-zp-7782-zhovtiy-h38/</url>
             <price>3750.00</price>
             <currencyId>UAH</currencyId>
@@ -44144,7 +44144,7 @@ PC-2803 ідеально підходить як для побутового, т
         </offer>
         <offer id="5518338" available="true">
             <url>https://100grn.com.ua/shop/ruchniy-zanuryuvalniy-blender-zepline-zp-118-6v1-na-pidstavtsi-1500-vt-chervoniy/</url>
-            <price>1075.00</price>
+            <price>1350.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>19</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct68/5518338/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20-%202025-02-19T111840.358.jpg</picture>
@@ -46966,7 +46966,7 @@ PC-2803 ідеально підходить як для побутового, т
             <param name="Розмір">145×23×45 мм</param>
             <param name="Колір">Чорний</param>
         </offer>
-        <offer id="5518904" available="true">
+        <offer id="5518904" available="false">
             <url>https://100grn.com.ua/shop/vulichna-ip-wi-fi-kamera-videosposterezhennya-miniatyurna-povorotna-ip66-qc2201/</url>
             <price>1000.00</price>
             <currencyId>UAH</currencyId>
@@ -49030,7 +49030,7 @@ Glider значно полегшує процес миття та забезпе
         </offer>
         <offer id="5518339" available="true">
             <url>https://100grn.com.ua/shop/ruchniy-zanuryuvalniy-blender-zepline-zp-117-6v1-na-pidstavtsi-1500-vt-chorniy/</url>
-            <price>1075.00</price>
+            <price>1350.00</price>
             <currencyId>UAH</currencyId>
             <categoryId>19</categoryId>
             <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct68/5518339/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20-%202025-02-19T120228.027.jpg</picture>
@@ -56261,7 +56261,7 @@ Chongming CM96 – це інструмент, який підходить дл�
             <param name="Розміри">13 × 10 × 16 см</param>
             <param name="Вага">0,5 кг</param>
         </offer>
-        <offer id="5517347" available="true">
+        <offer id="5517347" available="false">
             <url>https://100grn.com.ua/shop/ruchna-portativna-shveyna-mashinka-na-batareykah-handy-stitch-cs-101b/</url>
             <price>180.00</price>
             <currencyId>UAH</currencyId>
@@ -88171,6 +88171,67 @@ HIBOY J3‑50FR — це робота без компромісів: кожен 
             <param name="Матеріал">пластик, дерево, текстиль, картон (залежно від іграшки)</param>
             <param name="Упаковка">подарункова, асорті</param>
             <param name="Особливості">кожен набір унікальний, склад відрізняється</param>
+        </offer>
+        <offer id="8686479" available="true">
+            <url>https://100grn.com.ua/shop/myaka-plyusheva-igrashka-podushka-obiymashka-gusak/</url>
+            <price>335.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>33</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct56/5517543/1.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct56/5517543/2.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct56/5517543/i-gigapixel-hq-scale-2_00x_result.png</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct56/5517543/6597084296-gigapixel-hq-scale-2_00x.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct56/5517543/2-gigapixel-hq-scale-2_00x_result.png</picture>
+            <name>М&#x27;яка плюшева іграшка-подушка обіймашка «Гусак»</name>
+            <vendorCode>03k01p061v5</vendorCode>
+            <description>М&#x27;яка плюшева іграшка-подушка у вигляді гусака — це справжній витвір для затишку та комфорту, який поєднує в собі особливу теплоту та неповторний шарм. Цей милий і дбайливо створений персонаж здатен стати улюбленим аксесуаром для відпочинку, приємним доповненням до інтер’єру чи просто компаньйоном для душевних вечорів. Завдяки своїй унікальній формі, іграшка створює приємні тактильні відчуття, що неодмінно принесуть радість як дітям, так і дорослим. Легкий настрій, що випромінює цей гусак, привносить нотки затишку в повсякденні моменти, перетворюючи звичайні дні на трохи тепліші та ніжніші.
+Особливості:
+- Виготовлена з високоякісного плюшу, текстура поверхні м’яка та шовковиста на дотик.
+- Наповнення з екологічного матеріалу забезпечує ідеальну форму та зручність використання, незалежно від обраного способу застосування.
+- Іграшка має довжину 55 см, що дозволяє використовувати її як подушку для відпочинку, елемент для підтримки спини чи навіть стильний декор.
+- Ретельно прошиті шви гарантують тривалість експлуатації та збереження естетичності з часом.
+- Легкість у догляді дозволяє підтримувати її свіжість, забезпечуючи тривалий термін служби без втрати первинного вигляду.
+Характеристики:
+- Матеріал виготовлення: високоякісний м’який плюш, приємний на дотик і стійкий до зношування.
+- Наповнювач: гіпоалергенний синтетичний матеріал, що зберігає форму та забезпечує комфорт.
+- Розмір: довжина 55 см / 100 см / 120 см / 155 см — оптимальна для використання як подушки або декоративного елемента.
+- Колір: теплий білий з реалістичними акцентами на дзьобі та лапках.
+- Деталі дизайну: ретельно вишиті очі та міцні шви для тривалого використання.
+- Догляд: можна прати вручну або в делікатному режимі машинного прання за температури не вище 30°C.
+- Універсальність: підходить як для дітей, так і для дорослих, може бути використана вдома, в подорожах чи офісі.
+- Екологічність: виготовлена з безпечних і нетоксичних матеріалів, які відповідають сучасним стандартам якості.</description>
+            <param name="Матеріал виготовлення">високоякісний м’який плюш, приємний на дотик і стійкий до зношування.</param>
+            <param name="Наповнювач">гіпоалергенний синтетичний матеріал, що зберігає форму та забезпечує комфорт.</param>
+            <param name="Розмір">довжина 55 см / 100 см / 120 см / 155 см — оптимальна для використання як подушки або декоративного елемента.</param>
+            <param name="Колір">теплий білий з реалістичними акцентами на дзьобі та лапках.</param>
+            <param name="Деталі дизайну">ретельно вишиті очі та міцні шви для тривалого використання.</param>
+            <param name="Догляд">можна прати вручну або в делікатному режимі машинного прання за температури не вище 30°C.</param>
+            <param name="Універсальність">підходить як для дітей, так і для дорослих, може бути використана вдома, в подорожах чи офісі.</param>
+            <param name="Екологічність">виготовлена з безпечних і нетоксичних матеріалів, які відповідають сучасним стандартам якості.</param>
+        </offer>
+        <offer id="5516353" available="true">
+            <url>https://100grn.com.ua/shop/pidstavka-dlya-noutbuka-plansheta-skladna-regulovana-laptop-stand/</url>
+            <price>112.00</price>
+            <currencyId>UAH</currencyId>
+            <categoryId>19</categoryId>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct36/5516353/6-jpg-3.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct36/5516353/4-jpg-2.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct36/5516353/3-jpg-1.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct36/5516353/2-jpg-5.jpg</picture>
+            <picture>https://100grn.com.ua/Media/shop-19797/FotoProduct36/5516353/1-jpg-4.jpg</picture>
+            <name>Регульована складна пластикова підставка для ноутбука та планшета Multi Position Рожевий (X05/1241)</name>
+            <vendorCode>11k04p006v3</vendorCode>
+            <description>Регульована підставка Multi Position — це продумане рішення для комфортної роботи за ноутбуком, планшетом чи книгою. Конструкція поєднує легкість, міцність і функціональність, забезпечуючи стабільне розміщення пристрою під зручним кутом. Основна частина виготовлена з ударостійкого технічного пластику з армованими елементами, що гарантує стійкість при постійному навантаженні. Поверхня підставки оснащена антиковзними вставками, які запобігають руху пристрою навіть під час інтенсивного набору тексту або торкання екрана.
+Особливості:
+- Підставка має регульований механізм нахилу — користувач може обрати один із кількох рівнів висоти для комфортного положення екрана.  Це дозволяє налаштувати робоче місце відповідно до індивідуальних потреб — для роботи, перегляду відео чи онлайн-навчання.
+- Механізм фіксації працює плавно, без люфтів, забезпечуючи надійну стійкість у вибраному положенні.
+- Дизайн підставки ергономічний і практичний: основа має прорізи для вентиляції, що сприяє природному охолодженню ноутбука та запобігає перегріву під час тривалої роботи.
+- Конструкція складна , тому після використання виріб можна компактно скласти і зберігати навіть у рюкзаку або сумці разом із ноутбуком.
+Характеристики:
+- Розміри у розкритому положенні: 23х15х16 см
+- Матеріал: пластик, силікон</description>
+            <param name="Розміри у розкритому положенні">23х15х16 см</param>
+            <param name="Матеріал">пластик, силікон</param>
         </offer>
         </offers>
     </shop>
