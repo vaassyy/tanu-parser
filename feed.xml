@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-28 14:08">
+<yml_catalog date="2026-12-29 01:01">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -62710,7 +62710,7 @@ Mastertool — надійне рішення для точних і акурат
 - Завдяки універсальному розміру, миска ідеально підходить як для котів, так і для собак, забезпечуючи однаковий рівень комфорту для всіх.
 - Виготовлена з матеріалів, що можуть бути перероблені, миска підходить для власників, які дбають про навколишнє середовище.</description>
         </offer>
-        <offer id="5516589" available="true">
+        <offer id="5516589" available="false">
             <url>https://100grn.com.ua/shop/universalnaya-manikyurna-schitka-dlya-manikyuru-v-asortimenti/</url>
             <price>7.00</price>
             <currencyId>UAH</currencyId>
