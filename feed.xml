@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-30 12:46">
+<yml_catalog date="2026-12-30 22:51">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -5812,7 +5812,7 @@
             <param name="Крепление">Гачок</param>
             <param name="Тип лампы">Светодиодная</param>
         </offer>
-        <offer id="8696278" available="true">
+        <offer id="8696278" available="false">
             <url>https://100grn.com.ua/shop/svitlodiodna-girlyanda-rosa-60-m-600-led-usb-pult-dk-zeleniy-provid-arshlu989/</url>
             <price>350.00</price>
             <currencyId>UAH</currencyId>
@@ -13787,7 +13787,7 @@ Pop It «Веселкова долонька» стане цікавим доп�
             <param name="Тип">Тент</param>
             <param name="Розмір">3х4,5 м</param>
         </offer>
-        <offer id="8682043" available="true">
+        <offer id="8682043" available="false">
             <url>https://100grn.com.ua/shop/dah-dlya-torgovogo-nametu-tent-dlya-pavilyonu-3h3-m/</url>
             <price>995.00</price>
             <currencyId>UAH</currencyId>
@@ -71911,7 +71911,7 @@ Baby Carriers виготовляється з поліестеру та має �
 - Додатково: USB-зарядний пристрій для мобільних пристроїв.
 - Розмір виробу: 180х185х135 мм.</description>
         </offer>
-        <offer id="5514337" available="true">
+        <offer id="5514337" available="false">
             <url>https://100grn.com.ua/shop/avtonomna-sistema-sonyachnoi-energii-solar-power-light-system-at-888/</url>
             <price>885.00</price>
             <currencyId>UAH</currencyId>
