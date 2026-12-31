@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<yml_catalog date="2026-12-30 22:51">
+<yml_catalog date="2026-12-31 13:04">
     <shop>
         <name>100GRN</name>
         <company>100GRN</company>
@@ -834,7 +834,7 @@
             <param name="Призначення">На вікно , На стовпи , На дерево , На будинок , На ялинку , На дах , На фасад , На камин</param>
             <param name="Особливості">C пультом ДК</param>
         </offer>
-        <offer id="8692859" available="true">
+        <offer id="8692859" available="false">
             <url>https://100grn.com.ua/shop/avtonomniy-dizelniy-obigrivach-oscar-v2010-2-8kw-chervoniy-isml/</url>
             <price>4500.00</price>
             <currencyId>UAH</currencyId>
